@@ -29,7 +29,7 @@ export function HeroSection() {
             Report it in under a minute, alert people nearby, and see sightings on a map you can share with the police.
           </p>
 
-          <div className="mt-10 flex flex-col items-center gap-4 lg:flex-row lg:items-center">
+          <div className="mt-10 flex flex-col items-center gap-4 lg:items-start">
             <a
               href="#how-it-works"
               className="inline-flex h-12 shrink-0 items-center rounded-full bg-primary px-7 text-base font-medium text-primary-foreground transition-opacity hover:opacity-85"

@@ -53,7 +53,7 @@ export function FaqSection() {
     <section id="faq" className="scroll-mt-12 px-4 py-24 sm:py-32">
       <div className="mx-auto grid max-w-5xl items-start gap-12 lg:grid-cols-[1fr_1.15fr] lg:gap-8">
         <Reveal className="band-dark rounded-3xl px-8 py-16 text-center lg:sticky lg:top-20">
-          <h2 id="download" className="text-4xl font-semibold leading-tight tracking-[-0.02em] sm:text-5xl">
+          <h2 id="download" className="text-3xl font-semibold leading-tight tracking-[-0.02em] text-balance sm:text-4xl">
             TrackItDown is coming
             <br />
             <span className="text-muted-foreground">to iPhone and Android</span>
