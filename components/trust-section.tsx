@@ -25,10 +25,10 @@ const safetyPoints = [
 
 export function TrustSection() {
   return (
-    <section className="bg-card px-4 py-24 sm:py-32">
+    <section id="safety" className="scroll-mt-12 bg-card px-4 py-24 sm:py-32">
       <div className="mx-auto max-w-5xl">
         <Reveal className="text-center">
-          <h2 className="text-4xl font-semibold tracking-[-0.02em] text-foreground sm:text-6xl">Safety first.</h2>
+          <h2 className="text-4xl font-semibold tracking-[-0.02em] text-foreground sm:text-6xl">Safety first</h2>
           <p className="mx-auto mt-4 max-w-2xl text-lg leading-relaxed text-muted-foreground sm:text-xl">
             TrackItDown is built with safety at its core. We encourage responsible reporting and always prioritise personal safety over vehicle recovery.
           </p>
