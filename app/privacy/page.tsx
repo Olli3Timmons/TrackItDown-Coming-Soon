@@ -1,12 +1,11 @@
 import type { Metadata } from "next"
-import { Footer } from "@/components/footer"
+import { CONTACT_EMAIL } from "@/lib/site"
 
 export const metadata: Metadata = {
   title: "Privacy",
   description: "How Trackitdown Ltd handles data on trackitdown.co.uk.",
 }
 
-const CONTACT_EMAIL = "trackitdowwnn@gmail.com"
 
 export default function PrivacyPage() {
   return (
@@ -66,7 +65,6 @@ export default function PrivacyPage() {
         <h2>Changes</h2>
         <p>If we change this notice we will update the date at the top of this page.</p>
       </article>
-      <Footer />
     </main>
   )
 }

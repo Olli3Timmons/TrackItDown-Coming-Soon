@@ -2,7 +2,6 @@ import { HeroSection } from "@/components/hero-section"
 import { HowItWorksSection } from "@/components/how-it-works-section"
 import { TrustSection } from "@/components/trust-section"
 import { FaqSection, faqs } from "@/components/faq-section"
-import { Footer } from "@/components/footer"
 
 const SITE = "https://www.trackitdown.co.uk"
 
@@ -40,7 +39,6 @@ export default function HomePage() {
       <HowItWorksSection />
       <TrustSection />
       <FaqSection />
-      <Footer />
     </main>
   )
 }
