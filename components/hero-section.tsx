@@ -1,5 +1,7 @@
 import { HeroPhone } from "@/components/hero-phone"
 import { Reveal } from "@/components/reveal"
+import { SafetyNote } from "@/components/safety-note"
+import { StoreBadges } from "@/components/store-badges"
 
 const stats = [
   { title: "Under a minute", sub: "To report" },
@@ -27,12 +29,17 @@ export function HeroSection() {
             Report it in under a minute, alert people nearby, and see sightings on a map you can share with the police.
           </p>
 
-          <a
-            href="#how-it-works"
-            className="mt-10 inline-flex h-12 items-center rounded-full bg-primary px-7 text-base font-medium text-primary-foreground transition-opacity hover:opacity-85"
-          >
-            See how it works
-          </a>
+          <div className="mt-10 flex flex-col items-center gap-4 lg:flex-row lg:items-center">
+            <a
+              href="#how-it-works"
+              className="inline-flex h-12 shrink-0 items-center rounded-full bg-primary px-7 text-base font-medium text-primary-foreground transition-opacity hover:opacity-85"
+            >
+              See how it works
+            </a>
+            <StoreBadges />
+          </div>
+
+          <SafetyNote className="mx-auto mt-6 max-w-md lg:mx-0" />
 
           <p className="mx-auto mt-5 max-w-2xl text-sm text-muted-foreground lg:mx-0">
             {trust.map((t, i) => (

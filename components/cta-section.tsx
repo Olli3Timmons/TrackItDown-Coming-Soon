@@ -1,4 +1,5 @@
 import { Reveal } from "@/components/reveal"
+import { StoreBadges } from "@/components/store-badges"
 
 export function CtaSection() {
   return (
@@ -10,8 +11,9 @@ export function CtaSection() {
           <span className="text-muted-foreground">to iPhone and Android.</span>
         </h2>
         <p className="mx-auto mt-6 max-w-xl text-lg text-muted-foreground sm:text-xl">
-          Report a stolen vehicle in under a minute and let people nearby help you find it. Coming soon to the App Store and Google Play.
+          Report a stolen vehicle in under a minute and let people nearby help you find it.
         </p>
+        <StoreBadges className="mt-8 lg:justify-center" />
       </Reveal>
     </section>
   )
