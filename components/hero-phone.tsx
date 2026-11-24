@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react"
 import Image from "next/image"
-import { AnimatePresence, m } from "framer-motion"
+import { AnimatePresence, m, useReducedMotion } from "framer-motion"
 import { BellRing, Car, MapPin, Pause, Play } from "lucide-react"
 import { PhoneFrame } from "@/components/phone-frame"
 
@@ -23,12 +23,10 @@ const alerts = [
 
 export function HeroPhone() {
   const [frame, setFrame] = useState(0)
-  const [playing, setPlaying] = useState(true)
-
+  const [paused, setPaused] = useState(false)
   // Reduced motion: stay still on the first screen, which is what the server rendered, so nothing swaps
-  useEffect(() => {
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) setPlaying(false)
-  }, [])
+  const reduceMotion = useReducedMotion()
+  const playing = !paused && !reduceMotion
 
   // Advance the story; loops back to the start
   useEffect(() => {
@@ -53,7 +51,7 @@ export function HeroPhone() {
         {/* Hidden, not removed, with reduced motion so the layout doesn't shift. One control pauses story, cards and glow. */}
         <button
           type="button"
-          onClick={() => setPlaying((p) => !p)}
+          onClick={() => setPaused((p) => !p)}
           aria-label={playing ? "Pause animation" : "Play animation"}
           className="flex h-11 w-11 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-card hover:text-foreground motion-reduce:invisible"
         >
