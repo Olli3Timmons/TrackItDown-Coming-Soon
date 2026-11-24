@@ -3,6 +3,11 @@ import { HowItWorksSection } from "@/components/how-it-works-section"
 import { TrustSection } from "@/components/trust-section"
 import { FaqSection, faqs } from "@/components/faq-section"
 
+import type { Metadata } from "next"
+
+// Per page, not in the layout: a layout canonical would be inherited by /privacy and /terms
+export const metadata: Metadata = { alternates: { canonical: "/" } }
+
 const SITE = "https://www.trackitdown.co.uk"
 
 // Structured data for search engines. The FAQ entries come from the same array the page renders.

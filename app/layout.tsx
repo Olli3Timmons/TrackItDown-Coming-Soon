@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   // www is the primary domain on Vercel (the bare domain redirects to it)
   metadataBase: new URL('https://www.trackitdown.co.uk'),
   title: {
-    default: 'TrackItDown - Community-Powered Stolen Vehicle Recovery',
+    default: 'TrackItDown — Community-Powered Stolen Vehicle Recovery',
     template: '%s | TrackItDown',
   },
   description: 'Report stolen vehicles, alert nearby communities, and increase recovery chances through safe crowdsourced sightings across the UK.',
@@ -41,7 +41,7 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en">
+    <html lang="en-GB">
       <body className={`${inter.variable} font-sans antialiased`}>
         <a
           href="#main-content"

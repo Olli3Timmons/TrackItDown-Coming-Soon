@@ -4,6 +4,7 @@ import { CONTACT_EMAIL } from "@/lib/site"
 export const metadata: Metadata = {
   title: "Privacy",
   description: "How Trackitdown Ltd handles data on trackitdown.co.uk.",
+  alternates: { canonical: "/privacy" },
 }
 
 
