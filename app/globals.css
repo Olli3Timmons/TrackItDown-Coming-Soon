@@ -1,6 +1,11 @@
 @import 'tailwindcss';
 @import 'tw-animate-css';
 
+/* The shadcn kit in components/ui is unused; scanning it shipped focus-outline-removing rules. Delete this line if you start using it. */
+@source not '../components/ui';
+/* start, start-1..12 are the taste-skill grid classes (public/assets/system.css), not Tailwind inset utilities */
+@source not inline('start start-{1..12}');
+
 @custom-variant dark (&:is(.dark *));
 
 /* Apple-style light palette: neutral greys, one accent (--link) for text links */
@@ -142,64 +147,11 @@
   body {
     @apply bg-background text-foreground;
   }
-  /* In the base layer so utilities (e.g. the header's translucent bg) can override it */
-  .band-dark {
-    background-color: var(--background);
-    color: var(--foreground);
+  /* Solid, offset ring: the default ring-at-50% was under 3:1 against the page */
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+    /* show at once: transition-colors would otherwise fade the ring in */
+    transition: none;
   }
-}
-
-html {
-  scroll-behavior: smooth;
-}
-
-/* Hero radar rings: continuous staggered pulses; paused with the hero's pause button */
-@keyframes hero-ping {
-  /* starts just outside the phone's width so the ring is visible, not hidden behind it */
-  from { transform: scale(1.05); opacity: 0.7; }
-  to { transform: scale(2); opacity: 0; }
-}
-.hero-ping {
-  animation: hero-ping 1.8s cubic-bezier(0, 0, 0.2, 1) infinite both;
-}
-
-/* Hero colour glow behind the phone: slow drift; paused with the hero's pause button */
-@keyframes hero-glow {
-  0%, 100% { transform: scale(1) rotate(0deg); }
-  50% { transform: scale(1.12) rotate(25deg); }
-}
-.hero-glow {
-  animation: hero-glow 12s ease-in-out infinite;
-}
-
-/* Safety tile radar */
-@keyframes radar-sweep {
-  to { transform: rotate(360deg); }
-}
-.radar-sweep {
-  animation: radar-sweep 4s linear infinite;
-}
-
-/* Respect user motion preferences: stop looping and scroll-in motion */
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    transition-delay: 0ms !important;
-    scroll-behavior: auto !important;
-  }
-}
-
-/* FAQ: animate <details> open/close where supported (Chromium); elsewhere it just snaps open */
-.faq {
-  interpolate-size: allow-keywords;
-}
-.faq::details-content {
-  block-size: 0;
-  overflow: hidden;
-  transition: block-size 0.3s ease, content-visibility 0.3s allow-discrete;
-}
-.faq[open]::details-content {
-  block-size: auto;
 }

@@ -1,12 +1,11 @@
-import { ChevronDown } from "lucide-react"
-import { Reveal } from "@/components/reveal"
-import { StoreBadges } from "@/components/store-badges"
+import { CONTACT_EMAIL } from "@/lib/site"
 
 // Facts only (see the founder-confirmed list); unknowns say so honestly and carry a TODO.
 // Also feeds the FAQPage JSON-LD in app/page.tsx, so the markup always matches what's on screen.
+// "Where does TrackItDown work?" moved to the How it works intro, leaving eight (the taste-skill FAQ takes 5 to 8).
 export const faqs = [
   {
-    q: "Is TrackItDown connected to the police?",
+    q: "Is the TrackItDown app connected to the police?",
     a: "No. TrackItDown is independent and not affiliated with any police force. Always report a theft to the police first.",
   },
   {
@@ -18,7 +17,7 @@ export const faqs = [
     a: "Never. Note where and when you saw it from a safe distance and report the sighting in the app. If a crime is happening, call 999.",
   },
   {
-    q: "How do rewards work?",
+    q: "How do rewards for sightings work?",
     // TODO(founder): how and when rewards are paid, then replace the last sentence
     a: "Owners can choose to offer a cash reward for information that helps find their vehicle. Rewards are for information only: never approach a vehicle or confront anyone to earn one. We'll explain how rewards are paid before the app launches.",
   },
@@ -37,44 +36,32 @@ export const faqs = [
     a: "The app will have its own privacy policy, published before launch, explaining what it collects and how location is used. This website doesn't ask for any personal details.",
   },
   {
-    q: "Where does TrackItDown work?",
-    a: "Across the UK, including Scotland and Northern Ireland.",
-  },
-  {
     q: "When will the app be available?",
     // TODO(founder): launch date and whether the app is free, once known
     a: "It's coming soon to iPhone and Android. We don't have a launch date yet.",
   },
 ]
 
-// Layout adapted from MotionSites "FAQ CTA": closing call-to-action card beside the accordion
+// faq (taste-skill), every answer open (no accordion): the head row, then the eight answers in two columns,
+// so the section holds one screen at 1440 (on the page's split, eight answers ran to 1.5 screens)
 export function FaqSection() {
   return (
-    <section id="faq" className="scroll-mt-12 px-4 py-24 sm:py-32">
-      <div className="mx-auto grid max-w-5xl items-start gap-12 lg:grid-cols-[1fr_1.15fr] lg:gap-8">
-        <Reveal className="band-dark rounded-3xl px-8 py-16 text-center lg:sticky lg:top-20">
-          <h2 id="download" className="text-3xl font-semibold leading-tight tracking-[-0.02em] text-balance sm:text-4xl">
-            TrackItDown is coming
-            <br />
-            <span className="text-muted-foreground">to iPhone and Android</span>
-          </h2>
-          <p className="mx-auto mt-6 max-w-sm text-lg text-muted-foreground">
-            Report a stolen vehicle in under a minute and let people nearby help you find it.
-          </p>
-          <StoreBadges className="mt-8 lg:justify-center" />
-        </Reveal>
-
-        <div>
-          <h2 className="text-3xl font-semibold tracking-[-0.02em] text-foreground sm:text-4xl">Questions</h2>
-          <div className="mt-8 space-y-3">
+    <section className="section" id="faq" style={{ "--hm": 2 } as React.CSSProperties} aria-labelledby="faq-h">
+      <div className="wrap">
+        <div className="section-head section-head--split">
+          <div>
+            <h2 id="faq-h">Questions</h2>
+            <p>About safety, rewards and when the app arrives.</p>
+          </div>
+          <a className="link" href={`mailto:${CONTACT_EMAIL}`}>Email us a question</a>
+        </div>
+        <div className="grid">
+          <div className="faq faq--cols span-12">
             {faqs.map(({ q, a }) => (
-              <details key={q} className="faq group rounded-xl border border-black/[0.06] bg-background shadow-[0_2px_8px_rgb(0_0_0/0.02)] transition-shadow open:shadow-[0_4px_12px_rgb(0_0_0/0.05)]">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 font-medium text-foreground [&::-webkit-details-marker]:hidden">
-                  {q}
-                  <ChevronDown aria-hidden="true" className="h-5 w-5 shrink-0 text-muted-foreground transition-transform duration-300 group-open:rotate-180" />
-                </summary>
-                <p className="px-5 pb-5 leading-relaxed text-muted-foreground">{a}</p>
-              </details>
+              <div key={q} className="faq__item">
+                <h3>{q}</h3>
+                <p>{a}</p>
+              </div>
             ))}
           </div>
         </div>

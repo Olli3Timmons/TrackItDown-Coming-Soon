@@ -1,5 +1,6 @@
 import { HeroSection } from "@/components/hero-section"
 import { HowItWorksSection } from "@/components/how-it-works-section"
+import { FounderSection } from "@/components/founder-section"
 import { TrustSection } from "@/components/trust-section"
 import { FaqSection, faqs } from "@/components/faq-section"
 
@@ -34,7 +35,7 @@ const jsonLd = [
 
 export default function HomePage() {
   return (
-    <main id="main-content" role="main" className="min-h-screen">
+    <main id="top">
       <script
         type="application/ld+json"
         // Escape "<" so the JSON can't close the script tag
@@ -42,6 +43,7 @@ export default function HomePage() {
       />
       <HeroSection />
       <HowItWorksSection />
+      <FounderSection />
       <TrustSection />
       <FaqSection />
     </main>
