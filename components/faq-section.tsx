@@ -42,28 +42,66 @@ export const faqs = [
   },
 ]
 
-// faq (taste-skill), every answer open (no accordion): the head row, then the eight answers in two columns,
-// so the section holds one screen at 1440 (on the page's split, eight answers ran to 1.5 screens)
+// The questions in three groups, numbered across the page in CSS (public/page.css), so the words and the JSON-LD stay as they are
+const groups = [
+  { label: "Safety", items: [0, 1, 2] },
+  { label: "Rewards and sightings", items: [3, 4, 5] },
+  { label: "The app", items: [6, 7] },
+]
+
+function FaqGroup({ label, items, className }: { label: string; items: number[]; className: string }) {
+  const id = `faq-${label.split(" ")[0].toLowerCase()}`
+  return (
+    <div className={`faq-group ${className}`} role="group" aria-labelledby={id}>
+      <p id={id} className="t-label faq-group__label">{label}</p>
+      <div className="faq">
+        {items.map((i) => (
+          <div key={faqs[i].q} className="faq__item">
+            <h3>{faqs[i].q}</h3>
+            <p>{faqs[i].a}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  )
+}
+
+// faq (taste-skill), every answer open (no accordion), two screens (--h: 2): the head with safety beside rewards, then the
+// app questions beside the 999 card. From 1280 each half takes its own screen (the kit's .g2 rows, in public/page.css);
+// below that the halves flow, since six answers cannot hold one tablet screen. The card repeats the FAQ's own facts (hidden on a phone).
 export function FaqSection() {
   return (
-    <section className="section" id="faq" style={{ "--hm": 2 } as React.CSSProperties} aria-labelledby="faq-h">
+    <section className="section" id="faq" style={{ "--h": 2, "--hm": 2 } as React.CSSProperties} aria-labelledby="faq-h">
       <div className="wrap">
-        <div className="section-head section-head--split">
-          <div>
-            <h2 id="faq-h">Questions</h2>
-            <p>About safety, rewards and when the app arrives.</p>
+        <div className="group">
+          <div className="section-head section-head--split">
+            <div>
+              <h2 id="faq-h">Questions</h2>
+              <p>About safety, rewards and when the app arrives.</p>
+            </div>
+            <a className="link" href={`mailto:${CONTACT_EMAIL}`}>Email us a question</a>
           </div>
-          <a className="link" href={`mailto:${CONTACT_EMAIL}`}>Email us a question</a>
+          <div className="grid grid--top">
+            <FaqGroup {...groups[0]} className="span-6" />
+            <FaqGroup {...groups[1]} className="span-6 start-7" />
+          </div>
         </div>
-        <div className="grid">
-          <div className="faq faq--cols span-12">
-            {faqs.map(({ q, a }) => (
-              <div key={q} className="faq__item">
-                <h3>{q}</h3>
-                <p>{a}</p>
-              </div>
-            ))}
-          </div>
+        <div className="grid fill faq-row">
+          <FaqGroup {...groups[2]} className="span-6" />
+          <aside className="emergency span-6 start-7" aria-label="If your vehicle has just been stolen">
+            <div className="emergency__head">
+              <p className="emergency__num" aria-hidden="true">999</p>
+              <p className="emergency__lead">If your vehicle has just been stolen</p>
+            </div>
+            {/* The steps of answer 02, in order */}
+            <ol className="emergency__steps">
+              <li>If the theft is happening now, call 999.</li>
+              <li>Otherwise report it to the police on 101 or through your force&rsquo;s website.</li>
+              <li>Get a crime reference number.</li>
+              <li>Tell your insurer.</li>
+              <li>Report it on TrackItDown so people nearby can look out for it.</li>
+            </ol>
+          </aside>
         </div>
       </div>
     </section>
