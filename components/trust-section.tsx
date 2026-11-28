@@ -1,61 +1,51 @@
-import { Reveal } from "@/components/reveal"
-import { AnonymousArt, CallArt, RadarArt } from "@/components/safety-illustrations"
-
-// Bento tiles: a coloured panel with a small animation, then the point in words
-const safetyPoints = [
-  {
-    title: "Always report to the police first",
-    description: "TrackItDown is independent and not affiliated with any police force. If a crime is happening, call 999.",
-    panel: "bg-[#1d1d1f]",
-    Art: CallArt,
-  },
-  {
-    title: "Never approach a stolen vehicle",
-    description: "Rewards are for information only. Observe and report from a safe distance, and never confront anyone.",
-    panel: "bg-background ring-1 ring-border",
-    Art: RadarArt,
-  },
-  {
-    title: "Report sightings anonymously",
-    description: "Turn on anonymous mode in settings and owners see the sighting, not who sent it.",
-    panel: "bg-[#0071e3]",
-    Art: AnonymousArt,
-  },
+// split-text-left (taste-skill) on the surface band (rhythm surface-pairs). The frame holds the app's sighting form
+// (the kit's toggles fragment, rewritten): where and when, from a distance, and the anonymous switch.
+const rules = [
+  "Report a theft to the police first. If a crime is happening, call 999.",
+  "Never approach a stolen vehicle or confront anyone. Watch from a safe distance.",
+  "Rewards are for information only. Turn on anonymous mode to keep your name off a sighting.",
 ]
 
 export function TrustSection() {
   return (
-    <section className="bg-card px-4 py-24 sm:py-32">
-      <div className="mx-auto max-w-5xl">
-        <Reveal className="text-center">
-          <h2 className="text-4xl font-semibold tracking-[-0.02em] text-foreground sm:text-6xl">Safety first.</h2>
-          <p className="mx-auto mt-4 max-w-2xl text-lg leading-relaxed text-muted-foreground sm:text-xl">
-            TrackItDown is built with safety at its core. We encourage responsible reporting and always prioritise personal safety over vehicle recovery.
-          </p>
-        </Reveal>
-
-        <ul className="mt-16 grid gap-10 sm:grid-cols-3 sm:gap-6">
-          {safetyPoints.map(({ title, description, panel, Art }, i) => (
-            <li key={title}>
-              <Reveal delay={i * 0.1}>
-                <div className={`flex aspect-[4/3] items-center justify-center overflow-hidden rounded-3xl ${panel}`}>
-                  <Art />
+    <section
+      className="section ground-surface"
+      id="safety"
+      aria-labelledby="safety-h"
+    >
+      <div className="wrap">
+        <div className="grid grid--top fill">
+          <div className="span-5 safety__text">
+            <h2 id="safety-h">Safety rules for every report and sighting</h2>
+            <p className="t-lead">TrackItDown is independent and not affiliated with any police force. Your safety comes before any vehicle.</p>
+            <ul className="safety__rules">
+              {rules.map((r) => <li key={r}>{r}</li>)}
+            </ul>
+            <a className="link" href="#faq">Read the safety questions</a>
+          </div>
+          <div className="frame frame--split frame--lit frame--fill span-6 start-7" role="img" aria-label="Reporting a sighting in the TrackItDown app: where and when you saw it, with anonymous mode on">
+            <div className="stage stage--fade-b">
+              <div className="at-corner fit sighting-form" aria-hidden="true">
+                <div className="ui ui-panel ui-toggles" data-ui="toggles">
+                  <div className="ui-head">
+                    <svg className="ui-icon ui-toggles__ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.8 13 4v3.6c0 3-2.1 5.4-5 6.6-2.9-1.2-5-3.6-5-6.6V4z" /><path d="m5.8 8 1.6 1.6 3-3.2" /></svg>
+                    <div className="ui-title">Report a sighting</div>
+                    <span className="ui-spacer" />
+                  </div>
+                  <ul className="ui-toggles__list">
+                    <li className="ui-tg"><span className="ui-tg__text"><span className="ui-tg__label">Where you saw it</span><span className="ui-tg__sub">Pinned on the map</span></span></li>
+                    <li className="ui-tg"><span className="ui-tg__text"><span className="ui-tg__label">When you saw it</span><span className="ui-tg__sub">Today</span></span></li>
+                    <li className="ui-tg"><span className="ui-tg__text"><span className="ui-tg__label">Seen from a safe distance</span><span className="ui-tg__sub">You never need to go closer</span></span></li>
+                    <li className="ui-tg">
+                      <span className="ui-tg__text"><span className="ui-tg__label">Anonymous mode</span><span className="ui-tg__sub">Your name stays off the sighting</span></span>
+                      <span className="ui-switch is-on"><i /></span>
+                    </li>
+                  </ul>
                 </div>
-                <h3 className="mt-6 text-lg font-semibold text-foreground">{title}</h3>
-                <p className="mt-2 leading-relaxed text-muted-foreground">{description}</p>
-              </Reveal>
-            </li>
-          ))}
-        </ul>
-
-        <Reveal>
-          <figure className="mx-auto mt-24 max-w-3xl text-center sm:mt-32">
-            <blockquote className="text-2xl font-medium leading-snug tracking-tight text-foreground text-balance sm:text-3xl">
-              &ldquo;I started TrackItDown after my own car was stolen. I know how helpless it feels — and how much faster recovery could be if communities worked together.&rdquo;
-            </blockquote>
-            <figcaption className="mt-6 text-muted-foreground">Oliver, Founder of TrackItDown</figcaption>
-          </figure>
-        </Reveal>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   )

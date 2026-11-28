@@ -1,26 +1,56 @@
 import Image from "next/image"
 import Link from "next/link"
+import { Arrow, SafetyLine } from "@/components/arrow"
+import { CONTACT_EMAIL } from "@/lib/site"
+
+// footer.closing (taste-skill): one last screen. Row 1 the dealt close-type (the main action once more, word for
+// word, with the safety rules beside it); row 2 footer-columns. "/#…" so the links also work from /privacy and /terms.
+const columns = [
+  { title: "App", links: [{ href: "/#how-it-works", label: "How it works" }, { href: "/#safety", label: "Safety rules" }] },
+  { title: "Help", links: [{ href: "/#faq", label: "Questions" }, { href: `mailto:${CONTACT_EMAIL}`, label: "Email us" }] },
+  { title: "Legal", links: [{ href: "/privacy", label: "Privacy" }, { href: "/terms", label: "Terms" }] },
+]
 
 export function Footer() {
   return (
-    <footer className="bg-card px-4 py-8 text-xs text-muted-foreground">
-      <div className="mx-auto flex max-w-5xl flex-col items-center justify-between gap-4 sm:flex-row">
-        <div className="flex items-center gap-2">
-          {/* The mark is white, so it sits on a dark app-icon tile */}
-          <span className="flex h-6 w-6 items-center justify-center rounded-[22%] bg-[#1d1d1f]">
-            <Image src="/images/logo-mark.svg" alt="" width={15} height={15} />
-          </span>
-          <span className="font-semibold text-foreground">TrackItDown</span>
+    <footer className="footer closing g2m" id="contact" aria-labelledby="close-h">
+      <div className="wrap">
+        <div className="closing__cta close--type">
+          <div className="section-head">
+            <h2 id="close-h">TrackItDown is coming to iPhone and Android</h2>
+            <p className="t-small"><SafetyLine /></p>
+          </div>
+          <Link className="btn btn--primary btn--xl btn--wide" href="/#how-it-works">See how it works<Arrow /></Link>
         </div>
-
-        <nav aria-label="Footer" className="flex">
-          <Link href="/privacy" className="px-3 py-3 hover:text-foreground hover:underline">Privacy</Link>
-          <a href="mailto:trackitdowwnn@gmail.com" className="px-3 py-3 hover:text-foreground hover:underline">Contact</a>
-        </nav>
-
-        <p className="text-center sm:text-right">
-          © 2026 Trackitdown Ltd. Registered in England &amp; Wales, company no. 17532660.
-        </p>
+        <div className="closing__links">
+          <div className="grid">
+            <div className="span-4 stack-4">
+              <Link className="nav__logo" href="/#top" aria-label="TrackItDown home">
+                <span className="logo-tile" aria-hidden="true"><Image src="/images/logo-mark.svg" alt="" width={16} height={16} /></span>
+                TrackItDown
+              </Link>
+              <p className="footer__lede">Stolen vehicle reports, shared with people nearby</p>
+            </div>
+            {columns.map(({ title, links }) => (
+              <div key={title} className="span-2 footer__col">
+                <h3>{title}</h3>
+                <ul>
+                  {links.map(({ href, label }) => <li key={label}><Link href={href}>{label}</Link></li>)}
+                </ul>
+              </div>
+            ))}
+            <div className="span-2 footer__col">
+              <h3>Stay safe</h3>
+              <p>Independent, not affiliated with any police force. If a crime is happening, call 999.</p>
+            </div>
+          </div>
+          {/* The company number is a legal requirement on UK company websites (waived in .taste-skill/waivers.json).
+              TODO(founder): add the registered office address here too (Companies Act trading disclosures). */}
+          <div className="footer__legal">
+            <span>&copy; 2026 Trackitdown Ltd. Registered in England &amp; Wales, company no. 17532660.</span>
+            <div className="socials" />
+          </div>
+        </div>
       </div>
     </footer>
   )

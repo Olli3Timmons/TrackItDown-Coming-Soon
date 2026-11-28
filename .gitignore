@@ -19,3 +19,5 @@ node_modules
 # Raw app screenshots (may contain personal data) and TypeScript build cache
 assets-incoming/
 *.tsbuildinfo
+# taste-skill build state (history, gate, checker profiles)
+.taste-skill/
