@@ -6,7 +6,8 @@ import { Header } from '@/components/header'
 import { Footer } from '@/components/footer'
 import './globals.css'
 
-// The taste-skill deal (TASTE-BRIEF.md): type instrument, palette card-pastels, radius round, ground sky,
+// The taste-skill deal (TASTE-BRIEF.md): type instrument, palette soot-pale-lime (dealt --dark, 2026-11-28: always dark,
+// the founder dropped the pink card-pastels), radius round, ground sky,
 // buttons tonal, hero collage, nav-centre, close-type, footer-columns, rhythm surface-pairs,
 // effect fluted-glass (hero frame), moment word-highlight (#founder). iris-opens was dealt first and re-dealt: its ring
 // grows by width and height, a layout shift of 0.2-0.4 on scroll (Core Web Vitals); counter-rolls, marquee-row and
@@ -15,7 +16,7 @@ import './globals.css'
 const display = Instrument_Sans({ subsets: ['latin'], axes: ['wdth'], display: 'swap', variable: '--font-instrument' })
 const mono = DM_Mono({ subsets: ['latin'], weight: ['400', '500'], display: 'swap', variable: '--font-dm-mono' })
 
-export const viewport: Viewport = { themeColor: '#f7f7f5', viewportFit: 'cover' }
+export const viewport: Viewport = { themeColor: '#0f0f0f', colorScheme: 'dark', viewportFit: 'cover' }
 
 export const metadata: Metadata = {
   // www is the primary domain on Vercel (the bare domain redirects to it)
@@ -49,10 +50,11 @@ const styles = [
 
 // The dealt palette exactly as start.mjs printed it; the faces point at next/font's self-hosted families
 const palette = `:root {
-  --p-bg: #f7f7f5; --p-surface: #ebebe8; --p-ink: #000000; --p-muted: #666662;
-  --p-accent: #d0106f; --p-accent-ink: #ffffff; --p-action: #d0106f; --p-action-ink: #ffffff;
-  --p-inv-bg: #000000; --p-inv-surface: #010101; --p-inv-ink: #f7f7f5; --p-inv-muted: #828280;
-  --p-inv-accent: #d0106f; --p-inv-accent-ink: #ffffff; --p-inv-action: #d0106f; --p-inv-action-ink: #ffffff;
+  color-scheme: dark;
+  --p-bg: #0f0f0f; --p-surface: #1a1a1a; --p-ink: #ffffff; --p-muted: #8f8f8f;
+  --p-accent: #dafa9c; --p-accent-ink: #0f0f0f; --p-action: #dafa9c; --p-action-ink: #0f0f0f;
+  --p-inv-bg: #ffffff; --p-inv-surface: #ececec; --p-inv-ink: #0f0f0f; --p-inv-muted: #5f5f5f;
+  --p-inv-accent: #0f0f0f; --p-inv-accent-ink: #ffffff; --p-inv-action: #0f0f0f; --p-inv-action-ink: #ffffff;
   --font-display: var(--font-instrument), system-ui, sans-serif;
   --font-text: var(--font-instrument), system-ui, sans-serif;
   --font-mono: var(--font-dm-mono), ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
