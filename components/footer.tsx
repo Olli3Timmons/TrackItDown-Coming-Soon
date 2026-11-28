@@ -1,3 +1,4 @@
+import { LAUNCHED, MAIN_ACTION } from "@/lib/store"
 import Image from "next/image"
 import Link from "next/link"
 import { Arrow, SafetyLine } from "@/components/arrow"
@@ -17,10 +18,10 @@ export function Footer() {
       <div className="wrap">
         <div className="closing__cta close--type">
           <div className="section-head">
-            <h2 id="close-h">TrackItDown is coming to iPhone and Android</h2>
+            <h2 id="close-h">{LAUNCHED ? "Get TrackItDown on iPhone and Android" : "TrackItDown is coming to iPhone and Android"}</h2>
             <p className="t-small"><SafetyLine /></p>
           </div>
-          <Link className="btn btn--primary btn--xl btn--wide" href="/#how-it-works">See how it works<Arrow /></Link>
+          <Link className="btn btn--primary btn--xl btn--wide" href={MAIN_ACTION.href}>{MAIN_ACTION.label}<Arrow /></Link>
         </div>
         <div className="closing__links">
           <div className="grid">

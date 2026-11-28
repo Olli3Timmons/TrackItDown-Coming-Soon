@@ -1,3 +1,4 @@
+import { MAIN_ACTION } from "@/lib/store"
 import Image from "next/image"
 import Link from "next/link"
 
@@ -29,7 +30,7 @@ export function Header() {
           ))}
         </nav>
         <div className="nav__actions">
-          <Link className="btn btn--primary" href="/#how-it-works">See how it works</Link>
+          <Link className="btn btn--primary" href={MAIN_ACTION.href}>{MAIN_ACTION.label}</Link>
         </div>
         <button className="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
           <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" /></svg>

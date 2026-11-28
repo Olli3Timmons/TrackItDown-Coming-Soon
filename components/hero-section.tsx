@@ -1,3 +1,4 @@
+import { LAUNCHED, MAIN_ACTION } from "@/lib/store"
 import Image from "next/image"
 import { Arrow, SafetyLine } from "@/components/arrow"
 
@@ -11,14 +12,14 @@ export function HeroSection() {
       <div className="wrap">
         <div className="hero-text grid hero__grid">
           <div className="hero__text span-5">
-            <p className="hero-notice">Coming soon to iPhone and Android</p>
+            <p className="hero-notice">{LAUNCHED ? "Now on iPhone and Android" : "Coming soon to iPhone and Android"}</p>
             <h1 id="hero-h">The stolen vehicle app for UK communities</h1>
             <p className="hero__lead">
               Report your stolen vehicle in under a minute. People nearby get an alert, and their sightings appear on a map
               you can share with the police.
             </p>
             <div className="btn-row">
-              <a className="btn btn--primary" href="#how-it-works">See how it works<Arrow /></a>
+              <a className="btn btn--primary" href={MAIN_ACTION.href}>{MAIN_ACTION.label}<Arrow /></a>
             </div>
             <p className="hero__proof"><SafetyLine /></p>
           </div>
