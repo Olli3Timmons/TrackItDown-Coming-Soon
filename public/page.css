@@ -123,3 +123,8 @@
 .legal-page ul { list-style: disc; padding-left: var(--s-5); margin: var(--s-3) 0 0; }
 .legal-page li { margin-top: var(--s-2); line-height: 1.6; }
 .legal-page a { text-decoration: underline; text-underline-offset: 3px; }
+
+/* close-word: "TrackItDown" is 5.4 times its font size wide, so it is set from the column width (never past it, at
+   any width) with room for the cap height, instead of the kit's fixed clamp, which overflows a phone */
+.close__word { font-size: min(216px, calc((100vw - 2 * var(--gut)) / 5.6)); line-height: 1.05; white-space: nowrap; }
+@media (max-width: 639px) { .close__word { font-size: calc((100vw - 2 * var(--gut)) / 5.6); } }
