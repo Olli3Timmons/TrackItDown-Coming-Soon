@@ -63,34 +63,47 @@
 .sighting-form { --fx-bg: #ffffff; --fx-surface: #f4f4f3; --fx-ink: #16181a; --fx-muted: #5d6268; --fx-accent: #17673f; --fx-accent-ink: #ffffff; }
 .sighting-form .ui-tg { min-height: 56px; }
 
-/* faq: three labelled groups; each question numbered in the mono face by a CSS counter (not in the page's text, so the
-   JSON-LD still matches); the 999 card beside the app group fills the second screen, and is left out on a phone */
+/* faq: an open grid, one group to a column (three from 1024, two on a tablet, one on a phone), no rules between the
+   questions; each question numbered in the mono face by a CSS counter (not in the page's text, so the JSON-LD still
+   matches) on its own line above the question, so every question starts on its column's line. */
 #faq { counter-reset: faq; }
+.faq-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: var(--s-8); align-items: stretch; }
+.faq-grid > .faq-group { display: flex; flex-direction: column; gap: var(--s-6); min-width: 0; }
 .faq-group__label { color: var(--muted); margin: 0; }
-.faq-group .faq > .faq__item:first-child { padding-top: var(--s-4); }
-.faq-group .faq__item > h3::before { counter-increment: faq; content: counter(faq, decimal-leading-zero) / ""; margin-right: var(--s-3); font: 500 var(--t-small) var(--font-mono); color: var(--accent); }
-.faq-row { align-items: stretch; margin-top: var(--s-7); }
-@media (min-width: 1280px) {
-  #faq > .wrap { display: grid; grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); row-gap: calc(var(--padt) + var(--padb) + var(--bar)); }
-  #faq > .wrap > * { min-height: 0; align-self: start; }
-  #faq > .wrap > :is(.group, .fill) { align-self: stretch; }
-  #faq .faq-row { margin-top: 0; }
-}
-/* a tablet: the number on its own line, so each question still starts on the column line */
-@media (min-width: 640px) and (max-width: 1023px) { .faq-group .faq__item > h3::before { display: block; margin: 0 0 var(--s-1); } }
-.faq-row > .faq-group { align-self: start; }
-.emergency { display: grid; gap: var(--s-7); align-content: space-between; padding: var(--s-7); border-radius: var(--r-lg); background: var(--surface); border: 1px solid var(--line); }
+.faq-grid .faq { display: grid; gap: var(--s-7); }
+.faq-grid .faq > .faq__item { padding: 0; border: 0; }
+.faq-group .faq__item > h3::before { counter-increment: faq; content: counter(faq, decimal-leading-zero) / ""; display: block; margin: 0 0 var(--s-1); font: 500 var(--t-small) var(--font-mono); color: var(--accent); }
+.emergency { display: grid; gap: var(--s-5); align-content: space-between; padding: var(--s-6); border-radius: var(--r-lg); background: var(--surface); border: 1px solid var(--line); }
+.faq-grid .emergency { margin-top: var(--s-2); }
 .emergency p { margin: 0; }
 .emergency__head { display: grid; gap: var(--s-4); }
 .emergency__steps { list-style: none; counter-reset: step; margin: 0; padding: 0; display: grid; }
 .emergency__steps li { counter-increment: step; display: grid; grid-template-columns: var(--s-7) minmax(0, 1fr); padding: var(--s-3) 0; border-top: 1px solid var(--line); }
 .emergency__steps li::before { content: counter(step) / ""; font: 500 var(--t-small)/1.6 var(--font-mono); color: var(--accent); }
-.emergency__num { font: var(--display-weight) clamp(72px, 6vw + 24px, 120px)/0.9 var(--font-mono); letter-spacing: -0.04em; color: var(--accent); }
+.emergency__num { font: var(--display-weight) 72px/0.9 var(--font-mono); letter-spacing: -0.04em; color: var(--accent); }
 .emergency__lead { font: 500 var(--t-lead)/1.4 var(--font-text); }
-/* a short tablet (768x1024): a compact card, so the eight answers and the card keep to two screens */
-@media (min-width: 640px) and (max-width: 1023px) and (max-height: 1100px) { .emergency { padding: var(--s-5); gap: var(--s-5); } .emergency__steps li { padding-block: var(--s-2); } }
-/* the card repeats answer 02: left out on a phone, where the eight answers already fill two screens */
-@media (max-width: 639px) { .emergency { display: none; } #faq .faq-row { margin-top: 0; flex: 1 0 auto; min-height: auto; } .faq > .faq__item { padding-block: var(--s-2); } .faq-group .faq__item > h3::before { content: none; } }
+/* a tablet: two columns, the app group across the second row with its questions beside the card; the number on its own
+   line, so each question still starts on the column line */
+@media (min-width: 640px) and (max-width: 1023px) {
+  .faq-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .faq-grid > .faq-group:last-child { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: var(--s-6); align-items: start; }
+  .faq-grid > .faq-group:last-child > .faq-group__label { grid-column: 1 / -1; }
+  .faq-grid > .faq-group:last-child > .emergency { grid-column: 2; grid-row: 2; margin-top: 0; }
+}
+/* a tablet held upright and tall (820x1180): the card under the app questions across both columns, so the section fills its two screens */
+@media (min-width: 640px) and (max-width: 1023px) and (min-height: 1100px) {
+  .faq-grid > .faq-group:last-child > .emergency { grid-column: 1 / -1; grid-row: auto; }
+}
+/* a phone: one column, no numbers (an inline number would start each question off the column line), and the card left
+   out, since answer 02 holds its steps; the grid grows with its answers instead of shrinking as a .fill */
+@media (max-width: 639px) {
+  .faq-grid { grid-template-columns: minmax(0, 1fr); row-gap: var(--s-6); }
+  .faq-grid > .faq-group { gap: var(--s-4); }
+  #faq .faq-grid { flex: 1 0 auto; min-height: auto; }
+  .faq-grid .faq { gap: var(--s-4); }
+  .emergency { display: none; }
+  .faq-group .faq__item > h3::before { content: none; }
+}
 
 /* the hero's pause button sits on the light lit frame: a dark focus ring there (the page's lime ring is 1.5:1 on it) */
 .hero__art :focus-visible, .hero__art button:is(.ui-pause, .loop-pause):focus-visible { outline: 2px solid #0f0f0f; outline-offset: 2px; }
