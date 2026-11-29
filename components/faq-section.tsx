@@ -49,10 +49,10 @@ const groups = [
   { label: "The app", items: [6, 7] },
 ]
 
-function FaqGroup({ label, items, className }: { label: string; items: number[]; className: string }) {
+function FaqGroup({ label, items, children }: { label: string; items: number[]; children?: React.ReactNode }) {
   const id = `faq-${label.split(" ")[0].toLowerCase()}`
   return (
-    <div className={`faq-group ${className}`} role="group" aria-labelledby={id}>
+    <div className="faq-group" role="group" aria-labelledby={id}>
       <p id={id} className="t-label faq-group__label">{label}</p>
       <div className="faq">
         {items.map((i) => (
@@ -62,46 +62,44 @@ function FaqGroup({ label, items, className }: { label: string; items: number[];
           </div>
         ))}
       </div>
+      {children}
     </div>
   )
 }
 
-// faq (taste-skill), every answer open (no accordion), two screens (--h: 2): the head with safety beside rewards, then the
-// app questions beside the 999 card. From 1280 each half takes its own screen (the kit's .g2 rows, in public/page.css);
-// below that the halves flow, since six answers cannot hold one tablet screen. The card repeats the FAQ's own facts (hidden on a phone).
+// faq (taste-skill), every answer open (no accordion), two screens. An open grid of questions, one group to a column
+// and no rules between them (Mobbin references: mymind, Miro). The 999 card closes the app column and fills it to the
+// section's foot; it repeats answer 02's steps, so a phone leaves it out.
 export function FaqSection() {
   return (
     <section className="section" id="faq" style={{ "--h": 2, "--hm": 2 } as React.CSSProperties} aria-labelledby="faq-h">
       <div className="wrap">
-        <div className="group">
-          <div className="section-head section-head--split">
-            <div>
-              <h2 id="faq-h">Questions</h2>
-              <p>About safety, rewards and when the app arrives.</p>
-            </div>
-            <a className="link" href={`mailto:${CONTACT_EMAIL}`}>Email us a question</a>
+        <div className="section-head section-head--split">
+          <div>
+            <h2 id="faq-h">Questions</h2>
+            <p>About safety, rewards and when the app arrives.</p>
           </div>
-          <div className="grid grid--top">
-            <FaqGroup {...groups[0]} className="span-6" />
-            <FaqGroup {...groups[1]} className="span-6 start-7" />
-          </div>
+          <a className="link" href={`mailto:${CONTACT_EMAIL}`}>Email us a question</a>
         </div>
-        <div className="grid fill faq-row">
-          <FaqGroup {...groups[2]} className="span-6" />
-          <aside className="emergency span-6 start-7" aria-label="If your vehicle has just been stolen">
-            <div className="emergency__head">
-              <p className="emergency__num" aria-hidden="true">999</p>
-              <p className="emergency__lead">If your vehicle has just been stolen</p>
-            </div>
-            {/* The steps of answer 02, in order */}
-            <ol className="emergency__steps">
-              <li>If the theft is happening now, call 999.</li>
-              <li>Otherwise report it to the police on 101 or through your force&rsquo;s website.</li>
-              <li>Get a crime reference number.</li>
-              <li>Tell your insurer.</li>
-              <li>Report it on TrackItDown so people nearby can look out for it.</li>
-            </ol>
-          </aside>
+        <div className="faq-grid fill">
+          <FaqGroup {...groups[0]} />
+          <FaqGroup {...groups[1]} />
+          <FaqGroup {...groups[2]}>
+            <aside className="emergency" aria-label="If your vehicle has just been stolen">
+              <div className="emergency__head">
+                <p className="emergency__num" aria-hidden="true">999</p>
+                <p className="emergency__lead">If your vehicle has just been stolen</p>
+              </div>
+              {/* The steps of answer 02, in order */}
+              <ol className="emergency__steps">
+                <li>If the theft is happening now, call 999.</li>
+                <li>Otherwise report it to the police on 101 or through your force&rsquo;s website.</li>
+                <li>Get a crime reference number.</li>
+                <li>Tell your insurer.</li>
+                <li>Report it on TrackItDown so people nearby can look out for it.</li>
+              </ol>
+            </aside>
+          </FaqGroup>
         </div>
       </div>
     </section>
