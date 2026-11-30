@@ -1,7 +1,7 @@
 import { LAUNCHED } from "@/lib/store"
 import { ImageResponse } from "next/og"
 
-export const alt = "TrackItDown — stolen vehicle? Your community can help find it."
+export const alt = "TrackItDown: stolen vehicle? Let your area look out."
 export const size = { width: 1200, height: 630 }
 export const contentType = "image/png"
 
@@ -23,7 +23,7 @@ export default function OpengraphImage() {
           <div style={{ fontSize: 40, fontWeight: 600 }}>TrackItDown</div>
         </div>
         <div style={{ fontSize: 76, fontWeight: 600, lineHeight: 1.05, letterSpacing: -2, maxWidth: 980 }}>
-          Stolen vehicle? Your community can help find it.
+          Stolen vehicle? Let your area look out.
         </div>
         <div style={{ fontSize: 32, color: token.muted }}>{LAUNCHED ? "Now on iPhone and Android" : "Coming soon to iPhone and Android"}</div>
       </div>

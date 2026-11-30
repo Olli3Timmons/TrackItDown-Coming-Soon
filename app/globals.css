@@ -8,6 +8,7 @@
 /* Hallmark · dropped /#contact, #contact · the owner removed the Contact nav link; the footer keeps id="contact" and its Email us link */
 /* Hallmark · dropped the banner ("Coming soon to iPhone and Android", "Independent, not affiliated with any police force") at the owner's request · both facts stay on the page: the close band and the Safety lead */
 /* Kindred pass 2026-11-30 (motionsites-web-builder skill) · hero rebuilt from the MotionSites "Kindred Dot Hands Hero": an LED dot-matrix canvas of a town at night, a centred two-tone head, one ink pill with an accent glow, a facts strip in place of partner logos; centred nav; the sightings-map hero removed */
+/* Hallmark · reworded "Alert nearby members to your vehicle" to "People nearby get an alert" and "Track the sightings" to "Follow the sightings" · the owner asked for simple, plain wording across the site */
 /* Hallmark · waive 44c · a Stage visual bleeding off the outer edge · the sightings map runs off the right of the screen so the town reads as wider than its frame */
 /* Hallmark · dismissed 49 · the store labels sit in .btn, which sets white-space: nowrap, so "Download on the App Store" never wraps */
 /* Hallmark · dismissed 77 · /download, /privacy and /terms are short documents with one section each, not landing pages */
@@ -15,7 +16,7 @@
 /* Hallmark · reworded "The stolen vehicle app for UK communities" to "Stolen vehicle? Let your area look out." · 19 swap test, the old head fits any app in the category */
 /* Hallmark · reworded "TrackItDown in 3 steps. From report to sighting." to "From report to sighting" · 54, the step count now lives in the Report, Alert, Track pill row */
 /* Hallmark · reworded "Safety rules for every report and sighting" to "Safety comes before any vehicle" · 58, section heads six words or fewer, taken from the section's own line */
-/* Hallmark · reworded the hero lead to "Report it in under a minute; nearby sightings appear on your map." · 58, one sentence of twelve words; the police line moved to the Track moment */
+/* Hallmark · reworded the hero lead to "Report it in under a minute. People nearby send sightings to your map." · 58, one sentence of twelve words; the police line moved to the Track moment */
 /* Hallmark · reworded the founder quote's em dash to a comma · 19 names em dashes; every other word kept */
 /* Hallmark · dropped as headings "Is the TrackItDown app connected to the police?", "My vehicle has just been stolen. What should I do first?", "I think I've spotted a stolen vehicle. Should I approach it?", "How do rewards for sightings work?", "Can I report a sighting anonymously?", "How do sightings reach the police?", "What data will the app collect?", "When will the app be available?" · each is now its disclosure's summary, words unchanged */
 /* Hallmark · dropped the footer column heads App, Help, Legal, Stay safe · the letter close carries one link list */

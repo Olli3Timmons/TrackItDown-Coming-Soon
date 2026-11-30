@@ -21,7 +21,7 @@ export function HeroSection() {
         <h1 id="hero-h">
           <span className="hero__muted">Stolen vehicle?</span> Let your area look out.
         </h1>
-        <p className="hero__sub">Report it in under a minute; nearby sightings appear on your map.</p>
+        <p className="hero__sub">Report it in under a minute. People nearby send sightings to your map.</p>
         <span className="glow">
           <a className="btn btn--primary" href={MAIN_ACTION.href}>{MAIN_ACTION.label}</a>
         </span>

@@ -17,13 +17,13 @@ export const metadata: Metadata = {
   // www is the primary domain on Vercel (the bare domain redirects to it)
   metadataBase: new URL('https://www.trackitdown.co.uk'),
   title: {
-    default: 'TrackItDown — Community-Powered Stolen Vehicle Recovery',
+    default: 'TrackItDown: report a stolen vehicle and let your area look out',
     template: '%s | TrackItDown',
   },
-  description: 'Report stolen vehicles, alert nearby communities, and increase recovery chances through safe crowdsourced sightings across the UK.',
+  description: 'Report a stolen car, van or bike in under a minute. People nearby get an alert, and their sightings appear on a map you can share with the police.',
   openGraph: {
-    title: 'TrackItDown — Report & Find Stolen Vehicles',
-    description: 'Report stolen vehicles, crowdsourced sightings, and safer recoveries with local communities.',
+    title: 'TrackItDown: stolen vehicle? Let your area look out.',
+    description: 'Report it in under a minute. People nearby get an alert and send sightings to your map.',
     type: 'website',
     url: 'https://www.trackitdown.co.uk',
     siteName: 'TrackItDown',
@@ -31,8 +31,8 @@ export const metadata: Metadata = {
   // Preview image, favicon and Apple icon come from app/opengraph-image.tsx, app/icon.svg and app/apple-icon.png
   twitter: {
     card: 'summary_large_image',
-    title: 'TrackItDown — Report & Find Stolen Vehicles',
-    description: 'Report stolen vehicles, crowdsourced sightings, and safer recoveries with local communities.',
+    title: 'TrackItDown: stolen vehicle? Let your area look out.',
+    description: 'Report it in under a minute. People nearby get an alert and send sightings to your map.',
   },
 }
 
