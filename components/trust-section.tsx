@@ -1,5 +1,9 @@
-// split-text-left (taste-skill) on the surface band (rhythm surface-pairs). The frame holds the app's sighting form
-// (the kit's toggles fragment, rewritten): where and when, from a distance, and the anonymous switch.
+"use client"
+
+import { useState } from "react"
+
+// Split: the safety rules as ruled rows on five columns; on seven, the app's sighting form with a working anonymous
+// switch, so a visitor sees what the owner would see. Nothing is sent: it is a preview of the setting, not a form.
 const rules = [
   "Report a theft to the police first. If a crime is happening, call 999.",
   "Never approach a stolen vehicle or confront anyone. Watch from a safe distance.",
@@ -7,45 +11,47 @@ const rules = [
 ]
 
 export function TrustSection() {
+  const [anon, setAnon] = useState(true)
+
   return (
-    <section
-      className="section ground-surface"
-      id="safety"
-      aria-labelledby="safety-h"
-    >
-      <div className="wrap">
-        <div className="grid grid--top fill">
-          <div className="span-5 safety__text">
-            <h2 id="safety-h">Safety rules for every report and sighting</h2>
-            <p className="t-lead">TrackItDown is independent and not affiliated with any police force. Your safety comes before any vehicle.</p>
-            <ul className="safety__rules">
-              {rules.map((r) => <li key={r}>{r}</li>)}
-            </ul>
-            <a className="link" href="#faq">Read the safety questions</a>
-          </div>
-          <div className="frame frame--split frame--lit frame--fill span-6 start-7" role="img" aria-label="Reporting a sighting in the TrackItDown app: where and when you saw it, with anonymous mode on">
-            <div className="stage stage--fade-b">
-              <div className="at-corner fit sighting-form" aria-hidden="true">
-                <div className="ui ui-panel ui-toggles" data-ui="toggles">
-                  <div className="ui-head">
-                    <svg className="ui-icon ui-toggles__ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.8 13 4v3.6c0 3-2.1 5.4-5 6.6-2.9-1.2-5-3.6-5-6.6V4z" /><path d="m5.8 8 1.6 1.6 3-3.2" /></svg>
-                    <div className="ui-title">Report a sighting</div>
-                    <span className="ui-spacer" />
-                  </div>
-                  <ul className="ui-toggles__list">
-                    <li className="ui-tg"><span className="ui-tg__text"><span className="ui-tg__label">Where you saw it</span><span className="ui-tg__sub">Pinned on the map</span></span></li>
-                    <li className="ui-tg"><span className="ui-tg__text"><span className="ui-tg__label">When you saw it</span><span className="ui-tg__sub">Today</span></span></li>
-                    <li className="ui-tg"><span className="ui-tg__text"><span className="ui-tg__label">Seen from a safe distance</span><span className="ui-tg__sub">You never need to go closer</span></span></li>
-                    <li className="ui-tg">
-                      <span className="ui-tg__text"><span className="ui-tg__label">Anonymous mode</span><span className="ui-tg__sub">Your name stays off the sighting</span></span>
-                      <span className="ui-switch is-on"><i /></span>
-                    </li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-          </div>
+    <section className="section section--well" id="safety" aria-labelledby="safety-h">
+      <div className="container split">
+        <div className="split__text">
+          <h2 id="safety-h">Safety comes before any vehicle</h2>
+          <p className="lead">TrackItDown is independent and not affiliated with any police force.</p>
+          <ol className="rules">
+            {rules.map((r) => <li key={r}>{r}</li>)}
+          </ol>
+          <a className="link" href="#faq">Read the safety questions</a>
         </div>
+
+        <figure className="split__visual">
+          <div className="entry sighting">
+            <div className="entry__head"><span>Report a sighting</span></div>
+            <dl className="entry__cells entry__cells--stack">
+              <div><dt>Where you saw it</dt><dd>Pinned on the map</dd></div>
+              <div><dt>When you saw it</dt><dd>Today, <span className="num">22:15</span></dd></div>
+              <div><dt>Seen from a safe distance</dt><dd>You never need to go closer</dd></div>
+            </dl>
+            <div className="sighting__switch">
+              <span id="anon-label">Anonymous mode</span>
+              <button
+                type="button"
+                role="switch"
+                aria-checked={anon}
+                aria-labelledby="anon-label"
+                className="switch"
+                onClick={() => setAnon(!anon)}
+              >
+                <span className="switch__knob" />
+              </button>
+            </div>
+            <p className="sighting__preview">
+              The owner sees <strong>{anon ? "a sighting, not who sent it" : "your sighting and your name"}</strong>
+            </p>
+          </div>
+          <figcaption>Try the switch: anonymous mode keeps your name off a sighting.</figcaption>
+        </figure>
       </div>
     </section>
   )

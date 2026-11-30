@@ -2,7 +2,7 @@ import type { Metadata } from "next"
 import { headers } from "next/headers"
 import { redirect } from "next/navigation"
 import Link from "next/link"
-import { SafetyLine } from "@/components/arrow"
+import { SafetyLine } from "@/components/safety-line"
 import { LAUNCHED, STORE_URLS, storeFor } from "@/lib/store"
 
 // A link that never changes, for print, social posts and QR codes. Before launch it says the app is not out yet
@@ -23,7 +23,8 @@ export default async function DownloadPage() {
   }
 
   return (
-    <main id="top" className="legal-page">
+    <main id="top">
+      <section className="legal-page legal-page--download">
       <article>
         {LAUNCHED ? (
           <>
@@ -47,6 +48,7 @@ export default async function DownloadPage() {
         )}
         <p><SafetyLine /></p>
       </article>
+      </section>
     </main>
   )
 }
