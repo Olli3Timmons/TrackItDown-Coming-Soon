@@ -9,7 +9,7 @@
   --color-error: oklch(52% 0.19 27); --color-success: oklch(50% 0.12 150);
   --container: 1440px; --gutter: 64px; --gap-columns: 32px; --section-gap-s: 120px; --section-gap: 144px; --section-gap-l: 176px;
   --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky: 200; --z-sticky-nav: 300; --z-modal: 400; --z-toast: 500; --z-tooltip: 600;
-  --color-paper: oklch(15% 0.01 85); --color-paper-2: oklch(20.5% 0.011 85); --color-paper-3: oklch(18% 0.011 85); --color-deep: oklch(11% 0.008 60); --color-on-deep: oklch(94% 0.006 60); --color-on-deep-2: oklch(80% 0.008 70); --color-water-soft: oklch(34% 0.045 232); --color-road: oklch(33% 0.008 85); --color-land: oklch(21% 0.012 85); --color-block: oklch(24.5% 0.013 85);
+  --color-paper: oklch(15% 0.01 85); --color-paper-2: oklch(20.5% 0.011 85); --color-paper-3: oklch(18% 0.011 85); --color-deep: oklch(11% 0.008 60); --color-on-deep: oklch(94% 0.006 60); --color-on-deep-2: oklch(80% 0.008 70); --color-water-soft: oklch(34% 0.045 232); --color-road: oklch(33% 0.008 85); --color-land: oklch(21% 0.012 85); --color-block: oklch(24.5% 0.013 85); --color-road-main: oklch(44% 0.01 85);
   --color-ink: oklch(94% 0.006 60); --color-ink-2: oklch(84% 0.008 60); --color-muted: oklch(71% 0.012 60); --color-rule: oklch(31% 0.013 85);
   --color-accent: oklch(75% 0.16 40); --color-accent-ink: oklch(18% 0.006 60); --color-accent-soft: oklch(34% 0.07 45); --color-focus: oklch(76% 0.16 40);
   --color-green: oklch(64% 0.12 150); --color-green-soft: oklch(30% 0.045 150);
