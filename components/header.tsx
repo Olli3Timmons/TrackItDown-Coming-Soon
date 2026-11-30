@@ -13,7 +13,6 @@ const links = [
   ...(LAUNCHED ? [] : [{ href: MAIN_ACTION.href, label: "How it works" }]),
   { href: "/#safety", label: "Safety" },
   { href: "/#faq", label: "Questions" },
-  { href: "/#contact", label: "Contact" },
 ]
 
 export function Header() {

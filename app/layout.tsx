@@ -11,7 +11,7 @@ const display = Red_Hat_Display({ subsets: ['latin'], weight: ['600'], display: 
 const text = Red_Hat_Text({ subsets: ['latin'], weight: ['400', '500'], display: 'swap', variable: '--font-rh-text' })
 const mono = Red_Hat_Mono({ subsets: ['latin'], weight: ['400', '500'], display: 'swap', variable: '--font-rh-mono' })
 
-export const viewport: Viewport = { themeColor: '#fbfaf8', colorScheme: 'light', viewportFit: 'cover' }
+export const viewport: Viewport = { themeColor: '#14120e', colorScheme: 'dark', viewportFit: 'cover' }
 
 export const metadata: Metadata = {
   // www is the primary domain on Vercel (the bare domain redirects to it)
