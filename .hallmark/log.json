@@ -1,0 +1,31 @@
+[
+ {
+  "mode": "redesign",
+  "depth": "full",
+  "scope": "site",
+  "shape": "Narrative Workflow",
+  "theme": "furrow",
+  "axes": "light/grotesk-sans/warm",
+  "hero": "Stage",
+  "nav": "banner over a retracting bar",
+  "footer": "letter close",
+  "imagery": "the product built (sightings map, moment cards, sighting form) and 4 app screens in slots",
+  "photos": [],
+  "entry": "pins land in time order",
+  "fingerprint": "35acbd",
+  "sections": [
+   "Stage hero",
+   "Switcher",
+   "Split",
+   "Rows",
+   "Band"
+  ],
+  "signature": "the sightings map, pins landing in time order, each opening its sighting",
+  "waived": [
+   "44c",
+   "78"
+  ],
+  "prompt": "a UK community app where owners report a stolen vehicle and neighbours report sightings on a map; clean minimal like Airbnb, animated and interactive",
+  "date": "2026-11-30"
+ }
+]

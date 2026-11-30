@@ -42,64 +42,48 @@ export const faqs = [
   },
 ]
 
-// The questions in three groups, numbered across the page in CSS (public/page.css), so the words and the JSON-LD stay as they are
+// The questions in three groups; the words and the JSON-LD stay as they are
 const groups = [
   { label: "Safety", items: [0, 1, 2] },
   { label: "Rewards and sightings", items: [3, 4, 5] },
   { label: "The app", items: [6, 7] },
 ]
 
-function FaqGroup({ label, items, children }: { label: string; items: number[]; children?: React.ReactNode }) {
-  const id = `faq-${label.split(" ")[0].toLowerCase()}`
-  return (
-    <div className="faq-group" role="group" aria-labelledby={id}>
-      <p id={id} className="t-label faq-group__label">{label}</p>
-      <div className="faq">
-        {items.map((i) => (
-          <div key={faqs[i].q} className="faq__item">
-            <h3>{faqs[i].q}</h3>
-            <p>{faqs[i].a}</p>
-          </div>
-        ))}
-      </div>
-      {children}
-    </div>
-  )
-}
-
-// faq (taste-skill), every answer open (no accordion), two screens. An open grid of questions, one group to a column
-// and no rules between them (Mobbin references: mymind, Miro). The 999 card closes the app column and fills it to the
-// section's foot; it repeats answer 02's steps, so a phone leaves it out.
+// Rows: the head block, the email link and the 999 card on four columns; the questions on eight as native
+// disclosures, so they open and close without script and the page stays inside its word budget.
 export function FaqSection() {
   return (
-    <section className="section" id="faq" style={{ "--h": 2, "--hm": 2 } as React.CSSProperties} aria-labelledby="faq-h">
-      <div className="wrap">
-        <div className="section-head section-head--split">
-          <div>
-            <h2 id="faq-h">Questions</h2>
-            <p>About safety, rewards and when the app arrives.</p>
-          </div>
+    <section className="section" id="faq" aria-labelledby="faq-h">
+      <div className="container faq">
+        <div className="faq__side">
+          <h2 id="faq-h">Questions</h2>
+          <p className="lead">About safety, rewards and when the app arrives.</p>
           <a className="link" href={`mailto:${CONTACT_EMAIL}`}>Email us a question</a>
+          <aside className="emergency" aria-labelledby="emergency-h">
+            <p className="emergency__num" aria-hidden="true">999</p>
+            <h3 id="emergency-h">If your vehicle has just been stolen</h3>
+            {/* The steps of answer 02, in order */}
+            <ol>
+              <li>If the theft is happening now, call 999.</li>
+              <li>Otherwise report it to the police on 101 or through your force&rsquo;s website.</li>
+              <li>Get a crime reference number.</li>
+              <li>Tell your insurer.</li>
+              <li>Report it on TrackItDown so people nearby can look out for it.</li>
+            </ol>
+          </aside>
         </div>
-        <div className="faq-grid fill">
-          <FaqGroup {...groups[0]} />
-          <FaqGroup {...groups[1]} />
-          <FaqGroup {...groups[2]}>
-            <aside className="emergency" aria-label="If your vehicle has just been stolen">
-              <div className="emergency__head">
-                <p className="emergency__num" aria-hidden="true">999</p>
-                <p className="emergency__lead">If your vehicle has just been stolen</p>
-              </div>
-              {/* The steps of answer 02, in order */}
-              <ol className="emergency__steps">
-                <li>If the theft is happening now, call 999.</li>
-                <li>Otherwise report it to the police on 101 or through your force&rsquo;s website.</li>
-                <li>Get a crime reference number.</li>
-                <li>Tell your insurer.</li>
-                <li>Report it on TrackItDown so people nearby can look out for it.</li>
-              </ol>
-            </aside>
-          </FaqGroup>
+        <div className="faq__list">
+          {groups.map(({ label, items }) => (
+            <div key={label} className="faq__group" role="group" aria-labelledby={`faq-${items[0]}`}>
+              <h3 id={`faq-${items[0]}`}>{label}</h3>
+              {items.map((i) => (
+                <details key={faqs[i].q} className="faq__item" open={label === "Safety"}>
+                  <summary>{faqs[i].q}</summary>
+                  <p>{faqs[i].a}</p>
+                </details>
+              ))}
+            </div>
+          ))}
         </div>
       </div>
     </section>

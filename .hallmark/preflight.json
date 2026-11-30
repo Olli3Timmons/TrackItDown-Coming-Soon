@@ -1,0 +1,14 @@
+{
+  "scanned": "2026-11-30",
+  "findings": {
+    "fonts": "Instrument Sans (wdth axis) + DM Mono via next/font (app/layout.tsx:16-17)",
+    "palette": "taste-skill deal soot-pale-lime, always dark: #0f0f0f / #1a1a1a / ink #fff / accent #dafa9c (app/layout.tsx:52-62); unused Apple-grey shadcn tokens in app/globals.css:12-48",
+    "motion": "taste-skill kit scripts (system.js, motion.js, layout.js), fluted-glass hero effect, word-highlight moment; framer-motion installed",
+    "spacing": "taste-skill kit grid (public/assets/system.css, span-*/start-*)",
+    "framework": "Next.js 16 app router, React 19, Tailwind v4",
+    "brand": "white logo mark on a dark app-icon tile (public/images/logo-mark.svg)",
+    "pages": "/ (page), /download (page), /privacy (page), /terms (page)"
+  },
+  "preserve": ["logo mark", "content and facts", "wiring: links, store switch, JSON-LD, metadata", "app screenshot slots"],
+  "introduce": ["shape", "theme", "gates", "hero discipline", "slots"]
+}
