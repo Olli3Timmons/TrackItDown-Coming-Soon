@@ -40,8 +40,7 @@ export default async function DownloadPage() {
           <>
             <h1>TrackItDown is coming to iPhone and Android</h1>
             <p>
-              The app is not in the App Store or Google Play yet, and we don&rsquo;t have a launch date. This page will
-              link to both stores as soon as it is.
+              The app isn&rsquo;t in the App Store or Google Play yet, and we don&rsquo;t have a launch date. This page will link to both stores as soon as it is.
             </p>
             <p><Link className="link" href="/#how-it-works">See how it works</Link></p>
           </>

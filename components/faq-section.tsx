@@ -6,20 +6,20 @@ import { CONTACT_EMAIL } from "@/lib/site"
 export const faqs = [
   {
     q: "Is the TrackItDown app connected to the police?",
-    a: "No. TrackItDown is independent and not affiliated with any police force. Always report a theft to the police first.",
+    a: "No. TrackItDown is independent and isn't connected to any police force. Always report a theft to the police first.",
   },
   {
     q: "My vehicle has just been stolen. What should I do first?",
-    a: "If the theft is happening now, call 999. Otherwise report it to the police on 101 or through your force's website and get a crime reference number. Then tell your insurer, and report it on TrackItDown so people nearby can look out for it.",
+    a: "If the theft is happening now, call 999. If not, report it to the police on 101 or on your force's website, and get a crime reference number. Then tell your insurer and report it on TrackItDown so people nearby can look out for it.",
   },
   {
     q: "I think I've spotted a stolen vehicle. Should I approach it?",
-    a: "Never. Note where and when you saw it from a safe distance and report the sighting in the app. If a crime is happening, call 999.",
+    a: "Never. Note where and when you saw it, from a safe distance, and report the sighting in the app. If a crime is happening, call 999.",
   },
   {
     q: "How do rewards for sightings work?",
     // TODO(founder): how and when rewards are paid, then replace the last sentence
-    a: "Owners can choose to offer a cash reward for information that helps find their vehicle. Rewards are for information only: never approach a vehicle or confront anyone to earn one. We'll explain how rewards are paid before the app launches.",
+    a: "Owners can offer a cash reward for information that helps find their vehicle. Rewards are for information only, so never approach a vehicle or confront anyone to earn one. We'll explain how rewards are paid before the app launches.",
   },
   {
     q: "Can I report a sighting anonymously?",
@@ -28,12 +28,12 @@ export const faqs = [
   {
     q: "How do sightings reach the police?",
     // TODO(founder): confirm the app never sends anything to the police itself
-    a: "TrackItDown doesn't pass reports to the police. Sightings appear on the owner's map, and the owner can share them with the police.",
+    a: "TrackItDown doesn't send reports to the police. Sightings appear on the owner's map, and the owner can share them with the police.",
   },
   {
     q: "What data will the app collect?",
     // TODO(founder): summarise the app privacy policy (location use, retention) once written
-    a: "The app will have its own privacy policy, published before launch, explaining what it collects and how location is used. This website doesn't ask for any personal details.",
+    a: "The app will have its own privacy policy, published before launch, explaining what it collects and how it uses your location. This website doesn't ask for any personal details.",
   },
   {
     q: "When will the app be available?",
@@ -65,7 +65,7 @@ export function FaqSection() {
             {/* The steps of answer 02, in order */}
             <ol>
               <li>If the theft is happening now, call 999.</li>
-              <li>Otherwise report it to the police on 101 or through your force&rsquo;s website.</li>
+              <li>If not, report it to the police on 101 or on your force&rsquo;s website.</li>
               <li>Get a crime reference number.</li>
               <li>Tell your insurer.</li>
               <li>Report it on TrackItDown so people nearby can look out for it.</li>

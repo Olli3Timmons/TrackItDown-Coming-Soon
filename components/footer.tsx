@@ -62,7 +62,7 @@ export function Footer() {
               {links.map(({ href, label }) => <li key={label}><Link href={href}>{label}</Link></li>)}
             </ul>
           </nav>
-          <p className="letter__stay">Independent, not affiliated with any police force. If a crime is happening, call 999.</p>
+          <p className="letter__stay">Independent, not connected to any police force. If a crime is happening, call 999.</p>
         </div>
 
         {/* The company number is a legal requirement on UK company websites.

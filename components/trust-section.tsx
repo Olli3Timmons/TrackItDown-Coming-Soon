@@ -19,7 +19,7 @@ export function TrustSection() {
       <div className="container">
         <div className="head safety__head">
           <h2 id="safety-h">Safety comes before any vehicle</h2>
-          <p className="lead">TrackItDown is independent and not affiliated with any police force.</p>
+          <p className="lead">TrackItDown is independent. It isn’t connected to any police force.</p>
           <a className="link" href="#faq">Read the safety questions</a>
         </div>
 
@@ -56,7 +56,7 @@ export function TrustSection() {
               The owner sees <strong>{anon ? "a sighting, not who sent it" : "your sighting and your name"}</strong>
             </p>
           </div>
-          <figcaption>Try the switch: anonymous mode keeps your name off a sighting.</figcaption>
+          <figcaption>Try it: switch anonymous mode on and off.</figcaption>
         </figure>
         </div>
       </div>

@@ -12,23 +12,23 @@ const steps = [
     tab: "Report",
     Icon: Camera,
     title: "Report your vehicle",
-    text: "Add photos and the last known location in under a minute, and offer a reward if you choose.",
+    text: "Add photos and where it was last seen, and offer a reward if you want. It takes under a minute.",
     image: "/images/app/step-1.webp",
   },
   {
     key: "alert",
     tab: "Alert",
     Icon: BellRing,
-    title: "Alert nearby members to your vehicle",
-    text: "Members near you get an alert and can report a sighting, anonymously if they choose.",
+    title: "People nearby get an alert",
+    text: "They can send you a sighting, and stay anonymous if they choose.",
     image: "/images/app/step-2.webp",
   },
   {
     key: "track",
     tab: "Track",
     Icon: MapPinned,
-    title: "Track the sightings",
-    text: "Sightings appear on a live map that you can share with the police.",
+    title: "Follow the sightings",
+    text: "Every sighting appears on a live map you can share with the police.",
     image: "/images/app/step-3.webp",
   },
 ]
@@ -72,7 +72,7 @@ export function HowItWorksSection() {
       <div className="container">
         <div className="head">
           <h2 id="steps-h">From report to sighting</h2>
-          <p className="lead">Anywhere in the UK, including Scotland and Northern Ireland.</p>
+          <p className="lead">Works anywhere in the UK, including Scotland and Northern Ireland.</p>
         </div>
 
         <ol className="chapter">
