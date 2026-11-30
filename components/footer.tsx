@@ -13,6 +13,7 @@ const links = [
   { href: "/#safety", label: "Safety rules" },
   { href: "/#faq", label: "FAQ" },
   { href: `mailto:${CONTACT_EMAIL}`, label: "Email us" },
+  { href: "/support", label: "Support" },
   { href: "/privacy", label: "Privacy" },
   { href: "/terms", label: "Terms" },
 ]
