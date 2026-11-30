@@ -1,4 +1,4 @@
-import { MAIN_ACTION } from "@/lib/store"
+import { LAUNCHED, MAIN_ACTION, platformsFor } from "@/lib/store"
 import { SightingsMap } from "@/components/sightings-map"
 
 // hero: Stage. The head and its one sentence on five columns; the sightings map, the signature, on seven.
@@ -12,6 +12,8 @@ export function HeroSection() {
           <div className="hero__actions">
             <a className="btn btn--primary" href={MAIN_ACTION.href}>{MAIN_ACTION.label}</a>
           </div>
+          {/* Before launch only: the first screen says the app isn't out yet */}
+          {!LAUNCHED && <p className="hero__soon">Coming soon to {platformsFor()}.</p>}
         </div>
         <SightingsMap />
       </div>
