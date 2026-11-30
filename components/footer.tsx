@@ -5,7 +5,7 @@ import { SafetyLine } from "@/components/safety-line"
 import { CONTACT_EMAIL } from "@/lib/site"
 
 // The close and the footer, shared with /download, /privacy and /terms. The close is the job (try): an ink band with
-// the platforms and the app's last screen (public/images/app/hero.webp, a placeholder until the real screenshot lands);
+// the platforms and a neighbour's lock screen as the alert lands (drawn in code);
 // at launch the download button returns beside the head. Then footer: letter close, the founder's note signed, the links
 // and the legal line. "/#…" so the links also work from the other pages.
 const links = [
@@ -43,13 +43,26 @@ export function Footer() {
         <div className="container close__grid">
           <div className="close__text">
             <h2 id="close-h">{LAUNCHED ? `Get TrackItDown on ${platformsFor()}` : `TrackItDown is coming to ${platformsFor()}`}</h2>
+            <p className="close__lead">When a vehicle is stolen near you, you&rsquo;ll get an alert. Seen it? Send the owner a sighting.</p>
             <p className="close__safety"><SafetyLine /></p>
             {LAUNCHED && (
               <Link className="btn btn--primary" href={MAIN_ACTION.href}>{MAIN_ACTION.label}</Link>
             )}
           </div>
-          <div className="screen close__screen" data-slot="close" data-kind="product" data-alt="The TrackItDown app's home screen">
-            <Image src="/images/app/hero.webp" alt="The TrackItDown app's home screen" width={600} height={1172} />
+          {/* A neighbour's lock screen the moment the alert lands: the alert people nearby get (step 2's words, the map's
+              sample values: no plates, no real places). Drawn in code, so it needs no screenshot. */}
+          <div className="lock" role="img" aria-label="A phone lock screen at 21:41 with a TrackItDown alert: stolen vehicle reported near you, a grey estate last seen at 21:40">
+            <div aria-hidden="true">
+              <p className="lock__time">21:41</p>
+              <div className="lock__note">
+                <p className="lock__app">
+                  <span className="wordmark__tile"><Image src="/images/logo-mark.svg" alt="" width={12} height={12} /></span>
+                  TrackItDown<span className="lock__when">now</span>
+                </p>
+                <p className="lock__title">Stolen vehicle reported near you</p>
+                <p>Grey estate, last seen at 21:40. Seen it? Report a sighting.</p>
+              </div>
+            </div>
           </div>
         </div>
       </section>

@@ -225,9 +225,17 @@ html { scroll-behavior: smooth; }
 .close__grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--gap-columns); align-items: end; }
 .close__text { display: grid; gap: var(--space-lg); justify-items: start; padding-bottom: var(--section-gap-s); }
 .close h2 { max-width: 20ch; }
-.close__safety { max-width: 52ch; color: var(--color-on-deep-2); }
+.close__lead { max-width: 36ch; font-size: var(--text-lead); line-height: 1.45; color: var(--color-on-deep); }
+.close__safety { max-width: 52ch; font-size: var(--text-sm); color: var(--color-on-deep-2); }
 .close__safety strong { color: var(--color-on-deep); font-weight: 500; }
-.close__screen { justify-self: start; width: 300px; aspect-ratio: auto; height: 480px; border-radius: 28px 28px 0 0; box-shadow: none; }
+/* A neighbour's lock screen rising out of the band: bezel, time, and the alert as the one bright thing on it */
+.lock { justify-self: start; width: 300px; height: 440px; padding: var(--space-3xl) var(--space-sm) 0; border: 8px solid var(--color-paper-2); border-bottom: 0; border-radius: 48px 48px 0 0; background: var(--color-paper); overflow: hidden; }
+.lock__time { text-align: center; font: 600 64px/1 var(--font-display); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; color: var(--color-ink); }
+.lock__note { display: grid; gap: var(--space-3xs); margin-top: var(--space-xl); padding: var(--space-sm) var(--space-md); border-radius: 20px; background: var(--color-paper-2); box-shadow: var(--shadow-card); font-size: var(--text-sm); line-height: 1.35; color: var(--color-ink-2); }
+.lock__app { display: flex; align-items: center; gap: var(--space-xs); margin-bottom: var(--space-2xs); font-size: var(--text-xs); color: var(--color-muted); }
+.lock__app .wordmark__tile { width: 20px; height: 20px; border-radius: 5px; }
+.lock__when { margin-left: auto; }
+.lock__title { font-weight: 500; color: var(--color-ink); }
 
 /* ---------- Footer: letter close ---------- */
 .letter__open { padding-block: var(--section-gap) var(--section-gap-s); }
@@ -279,7 +287,7 @@ html { scroll-behavior: smooth; }
   .moment__card { width: min(320px, 100%); margin: calc(-1 * var(--space-3xl)) 0 0; }
   .letter__links { grid-template-columns: minmax(0, 1fr); }
   .close__text { padding-bottom: 0; }
-  .close__screen { height: 360px; justify-self: center; }
+  .lock { height: 360px; justify-self: center; }
 }
 @media (max-width: 40rem) {
   .map__land .label { font-size: 19px; }
