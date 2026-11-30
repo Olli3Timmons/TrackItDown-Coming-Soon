@@ -11,7 +11,7 @@ import { CONTACT_EMAIL } from "@/lib/site"
 const links = [
   { href: "/#how-it-works", label: "How it works" },
   { href: "/#safety", label: "Safety rules" },
-  { href: "/#faq", label: "Questions" },
+  { href: "/#faq", label: "FAQ" },
   { href: `mailto:${CONTACT_EMAIL}`, label: "Email us" },
   { href: "/privacy", label: "Privacy" },
   { href: "/terms", label: "Terms" },

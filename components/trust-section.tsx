@@ -2,8 +2,8 @@
 
 import { useState } from "react"
 
-// A 2 x 2 grid parted by hairlines (Mobbin reference: Shop's privacy section): the three rules, each under a short
-// head of its own words, and in the fourth cell the app's sighting form with a working anonymous switch, so a visitor
+// The three rules as a list, each under a short head of its own words, and beside them the app's sighting
+// form with a working anonymous switch, so a visitor
 // sees what the owner would see. Nothing is sent: it is a preview of the setting, not a form.
 const rules = [
   { head: "Police first", text: "Report a theft to the police first. If a crime is happening, call 999." },
@@ -24,14 +24,16 @@ export function TrustSection() {
         </div>
 
         <div className="safety">
-        {rules.map((r) => (
-          <div key={r.head} className="safety__cell">
-            <h3>{r.head}</h3>
-            <p>{r.text}</p>
-          </div>
-        ))}
+        <ol className="safety__rules">
+          {rules.map((r) => (
+            <li key={r.head} className="safety__rule">
+              <h3>{r.head}</h3>
+              <p>{r.text}</p>
+            </li>
+          ))}
+        </ol>
 
-        <figure className="safety__cell safety__demo">
+        <figure className="safety__demo">
           <div className="entry sighting">
             <div className="entry__head"><span>Report a sighting</span></div>
             <dl className="entry__cells entry__cells--stack">
