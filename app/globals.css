@@ -10,6 +10,7 @@
 /* Kindred pass 2026-11-30 (motionsites-web-builder skill) · hero rebuilt from the MotionSites "Kindred Dot Hands Hero": an LED dot-matrix canvas of a town at night, a centred two-tone head, one ink pill with an accent glow, a facts strip in place of partner logos; centred nav; the sightings-map hero removed */
 /* Hallmark · reworded "Alert nearby members to your vehicle" to "People nearby get an alert" and "Track the sightings" to "Follow the sightings" · the owner asked for simple, plain wording across the site */
 /* Map pass 2026-11-30 (motionsites-web-builder skill) · the owner preferred the Stage hero, so it returns with a rebuilt map: two seeded street grids at different angles meeting along an avenue, building footprints, a park, a river with bridges, a vignette; one staged entrance (town settles, radius opens, the route draws, sightings land in time, the card arrives); the Kindred dot-matrix hero removed */
+/* Hallmark · dropped the safety line under the hero button at the owner's request · it stays in the Safety section, the 999 card, the close band and the footer */
 /* Hallmark · waive 44c · a Stage visual bleeding off the outer edge · the sightings map runs off the right of the screen so the town reads as wider than its frame */
 /* Hallmark · dismissed 49 · the store labels sit in .btn, which sets white-space: nowrap, so "Download on the App Store" never wraps */
 /* Hallmark · dismissed 77 · /download, /privacy and /terms are short documents with one section each, not landing pages */
@@ -88,8 +89,6 @@ html { scroll-behavior: smooth; }
 .hero .map { margin-right: calc(-1 * var(--gutter)); border-radius: var(--radius-entry) 0 0 var(--radius-entry); }
 .hero .lead { margin-top: var(--space-lg); max-width: 34ch; color: var(--color-ink-2); }
 .hero__actions { margin-top: var(--space-xl); }
-.hero__safety { margin-top: var(--space-lg); max-width: 44ch; font-size: var(--text-sm); color: var(--color-muted); }
-.hero__safety strong { color: var(--color-ink); font-weight: 500; }
 
 /* The sightings map, drawn as a night map: blocks, side streets, two main roads, a park and a river */
 .map { position: relative; aspect-ratio: 640 / 560; border-radius: var(--radius-entry); overflow: hidden; box-shadow: inset 0 0 0 1px var(--color-rule); }

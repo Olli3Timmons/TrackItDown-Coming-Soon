@@ -1,5 +1,4 @@
 import { MAIN_ACTION } from "@/lib/store"
-import { SafetyLine } from "@/components/safety-line"
 import { SightingsMap } from "@/components/sightings-map"
 
 // hero: Stage. The head and its one sentence on five columns; the sightings map, the signature, on seven.
@@ -13,7 +12,6 @@ export function HeroSection() {
           <div className="hero__actions">
             <a className="btn btn--primary" href={MAIN_ACTION.href}>{MAIN_ACTION.label}</a>
           </div>
-          <p className="hero__safety"><SafetyLine /></p>
         </div>
         <SightingsMap />
       </div>
