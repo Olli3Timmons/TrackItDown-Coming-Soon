@@ -89,6 +89,7 @@ html { scroll-behavior: smooth; }
 .hero .map { margin-right: calc(-1 * var(--gutter)); border-radius: var(--radius-entry) 0 0 var(--radius-entry); }
 .hero .lead { margin-top: var(--space-lg); max-width: 34ch; color: var(--color-ink-2); }
 .hero__actions { margin-top: var(--space-xl); }
+.hero__soon { margin-top: var(--space-md); font-size: var(--text-sm); color: var(--color-muted); }
 
 /* The sightings map, drawn as a night map: blocks, side streets, two main roads, a park and a river */
 .map { position: relative; aspect-ratio: 640 / 560; border-radius: var(--radius-entry); overflow: hidden; box-shadow: inset 0 0 0 1px var(--color-rule); }
