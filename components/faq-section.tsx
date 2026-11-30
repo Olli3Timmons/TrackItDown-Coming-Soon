@@ -14,7 +14,7 @@ export const faqs = [
   },
   {
     q: "I think I've spotted a stolen vehicle. Should I approach it?",
-    a: "Never. Note where and when you saw it, from a safe distance, and report the sighting in the app. If a crime is happening, call 999.",
+    a: "Never. Note where and when you saw it, from a safe distance, and report the sighting in the app.",
   },
   {
     q: "How do rewards for sightings work?",
@@ -23,7 +23,7 @@ export const faqs = [
   },
   {
     q: "Can I report a sighting anonymously?",
-    a: "Yes. Turn on anonymous mode in the app's settings and the owner sees your sighting, not who sent it.",
+    a: "Yes. Turn on anonymous mode in the app's settings, or switch it on when you send a sighting, and the owner sees your sighting, not who sent it.",
   },
   {
     q: "How do sightings reach the police?",

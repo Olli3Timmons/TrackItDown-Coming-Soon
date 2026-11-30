@@ -227,8 +227,9 @@ export function SightingsMap() {
             type="button"
             className={`pin${lit === i ? " is-open" : ""}`}
             style={{ ...pct(s), "--d": `${landAt[i]}ms` } as React.CSSProperties}
-            aria-pressed={open === i}
-            aria-label={`Sighting at ${s.time}: ${s.note.toLowerCase()}`}
+            // A pointer shortcut only: the card's rows below are the same controls for keyboards and screen readers
+            tabIndex={-1}
+            aria-hidden="true"
             onClick={() => setOpen(i)}
             onPointerEnter={() => setHover(i)}
             onPointerLeave={() => setHover(null)}

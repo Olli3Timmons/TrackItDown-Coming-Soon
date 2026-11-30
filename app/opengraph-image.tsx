@@ -1,4 +1,4 @@
-import { LAUNCHED } from "@/lib/store"
+import { LAUNCHED, platformsFor } from "@/lib/store"
 import { ImageResponse } from "next/og"
 
 export const alt = "TrackItDown: stolen vehicle? Let your area look out."
@@ -25,7 +25,7 @@ export default function OpengraphImage() {
         <div style={{ fontSize: 76, fontWeight: 600, lineHeight: 1.05, letterSpacing: -2, maxWidth: 980 }}>
           Stolen vehicle? Let your area look out.
         </div>
-        <div style={{ fontSize: 32, color: token.muted }}>{LAUNCHED ? "Now on iPhone and Android" : "Coming soon to iPhone and Android"}</div>
+        <div style={{ fontSize: 32, color: token.muted }}>{`${LAUNCHED ? "Now on" : "Coming soon to"} ${platformsFor()}`}</div>
       </div>
     ),
     size
