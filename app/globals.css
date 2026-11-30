@@ -1,11 +1,12 @@
 /* Hallmark · shape: Narrative Workflow · genre: modern-minimal · theme: Furrow (by request) · redesign: full
- * hero: Stage · nav: banner over a retracting bar · footer: letter close · imagery: the product built (sightings map, three moment cards, sighting form) and 4 app screens in slots · signature: the sightings map, pins landing in time order, each one opening its sighting
+ * hero: Stage · nav: a retracting bar · footer: letter close · imagery: the product built (sightings map, three moment cards, sighting form) and 4 app screens in slots · signature: the sightings map, pins landing in time order, each one opening its sighting
  * axes: dark/grotesk-sans/warm · posture: restrained · contrast: pass · fold: pass · draw: 35acbd · deal: manual, Furrow picked from the catalogue (the three dealt missed a clean light map look) · job: try · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V4 · weakest: P, a calm civic tone more than an argument; the hero argues it by showing neighbours' sightings arriving rather than saying so */
 /* Hallmark · second pass 2026-11-30 · How it works as a pinned chapter (scroll-choreography § 4, the page's one scroll pattern), Safety as a hairline 2 x 2, a frosted bar (glass on the chrome only, per Apple-Design), a sticky Questions head · Mobbin refs: ElevenReader, Shop, metic., Daylight */
 /* Hallmark · dismissed 25 · .chapter__text p and .safety__cell p each hold one sentence, a lede that may sit from 28ch */
 /* Hallmark · dark pass 2026-11-30 · the owner asked for the site in dark mode: every colour token re-derived per dark-mode.md (paper L15, cards and wells lighter, ink L94, accent chroma down and L up, hue unmoved), drop shadows replaced by hairline rings, a deep surface for the banner, close band and card heads · dropped the Contact nav link at the owner's request (the footer keeps Email us) */
 /* Hallmark · dropped /#contact, #contact · the owner removed the Contact nav link; the footer keeps id="contact" and its Email us link */
+/* Hallmark · dropped the banner ("Coming soon to iPhone and Android", "Independent, not affiliated with any police force") at the owner's request · both facts stay on the page: the close band and the Safety lead */
 /* Hallmark · waive 44c · a Stage visual bleeding off the outer edge · the sightings map runs off the right of the screen so the town reads as wider than its frame */
 /* Hallmark · dismissed 49 · the store labels sit in .btn, which sets white-space: nowrap, so "Download on the App Store" never wraps */
 /* Hallmark · dismissed 77 · /download, /privacy and /terms are short documents with one section each, not landing pages */
@@ -52,9 +53,7 @@
 .skip { position: absolute; left: var(--space-md); top: calc(-1 * var(--space-3xl)); z-index: var(--z-toast); padding: var(--space-xs) var(--space-md); background: var(--color-ink); color: var(--color-paper); }
 .skip:focus-visible { top: var(--space-md); }
 
-/* ---------- Chrome: banner over a retracting bar ---------- */
-.banner { background: var(--color-deep); color: var(--color-on-deep-2); font-size: var(--text-sm); }
-.banner__row { display: flex; justify-content: space-between; gap: var(--space-md); padding-block: var(--space-xs); }
+/* ---------- Chrome: a retracting bar ---------- */
 .bar { position: sticky; top: 0; z-index: var(--z-sticky-nav); background: color-mix(in oklab, var(--color-paper) 80%, transparent); -webkit-backdrop-filter: saturate(1.6) blur(16px); backdrop-filter: saturate(1.6) blur(16px); border-bottom: var(--rule-hair) solid var(--color-rule); transition: transform var(--dur-long) var(--ease-out); }
 .bar.is-tucked { transform: translateY(-100%); }
 /* Glass on the chrome only (Apple): solid paper where transparency is reduced or blur is unsupported */
@@ -74,7 +73,7 @@
 .bar__menu nav a:hover { background: var(--color-paper-3); }
 
 /* ---------- Hero: Stage ---------- */
-.hero { display: grid; align-items: center; min-height: calc(100dvh - 112px); padding-block: var(--space-xl); }
+.hero { display: grid; align-items: center; min-height: calc(100dvh - 72px); padding-block: var(--space-xl); }
 .hero__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-2xl); align-items: center; }
 .hero h1 { max-width: 14ch; }
 @media (min-width: 60rem) { .hero h1 { font-size: min(var(--text-display), 5.6vw); } }
@@ -262,7 +261,7 @@ strong { font-weight: 500; }
   .close__screen { height: 360px; justify-self: center; }
 }
 @media (max-width: 40rem) {
-  .banner__aside, .bar__action { display: none; }
+  .bar__action { display: none; }
   .bar__menu { margin-left: auto; }
   .map { aspect-ratio: auto; overflow: visible; background: none; }
   .map__field { position: relative; aspect-ratio: 640 / 560; border-radius: var(--radius-entry); overflow: hidden; }

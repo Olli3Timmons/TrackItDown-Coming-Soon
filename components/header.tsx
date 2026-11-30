@@ -5,7 +5,7 @@ import { LAUNCHED, MAIN_ACTION } from "@/lib/store"
 import Image from "next/image"
 import Link from "next/link"
 
-// nav: a banner over a retracting bar. The banner scrolls away with the page; the bar sticks, slides up while you
+// nav: a retracting bar. It sticks to the top, slides up while you
 // read down and comes back the moment you scroll up. "/#…" so the links also work from /privacy and /terms.
 // Before launch the main action only scrolls to How it works, so it is a link here and the hero keeps the one button;
 // at launch the bar gains the "Get the app" button.
@@ -40,12 +40,6 @@ export function Header() {
   return (
     <>
       <a className="skip" href="#top">Skip to content</a>
-      <div className="banner">
-        <div className="container banner__row">
-          <p>{LAUNCHED ? "Now on iPhone and Android" : "Coming soon to iPhone and Android"}</p>
-          <p className="banner__aside">Independent, not affiliated with any police force</p>
-        </div>
-      </div>
       <header className="bar" ref={bar}>
         <div className="container bar__row">
           <Link className="wordmark" href="/#top" aria-label="TrackItDown home">
