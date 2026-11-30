@@ -12,7 +12,7 @@ import Link from "next/link"
 const links = [
   ...(LAUNCHED ? [] : [{ href: MAIN_ACTION.href, label: "How it works" }]),
   { href: "/#safety", label: "Safety" },
-  { href: "/#faq", label: "Questions" },
+  { href: "/#faq", label: "FAQ" },
 ]
 
 export function Header() {
