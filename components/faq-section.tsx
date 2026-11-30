@@ -1,4 +1,3 @@
-import { CONTACT_EMAIL } from "@/lib/site"
 
 // Facts only (see the founder-confirmed list); unknowns say so honestly and carry a TODO.
 // Also feeds the FAQPage JSON-LD in app/page.tsx, so the markup always matches what's on screen.
@@ -49,7 +48,7 @@ const groups = [
   { label: "The app", items: [6, 7] },
 ]
 
-// The head (title, one line, the email link) above the questions as cards, three groups of up to three across.
+// The head (title and one line) above the questions as cards, three groups of up to three across.
 // Every answer is always visible: they are short, and cards that open and close would jump the grid about.
 export function FaqSection() {
   return (
@@ -58,7 +57,6 @@ export function FaqSection() {
         <div className="head faq__head">
           <h2 id="faq-h">FAQ</h2>
           <p className="lead">About safety, rewards and when the app arrives.</p>
-          <a className="link" href={`mailto:${CONTACT_EMAIL}`}>Email us a question</a>
         </div>
         {groups.map(({ label, items }) => (
           <div key={label} className="faq__group" role="group" aria-labelledby={`faq-${items[0]}`}>
