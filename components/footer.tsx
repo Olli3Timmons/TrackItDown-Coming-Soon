@@ -23,13 +23,19 @@ export function Footer() {
       {/* The founder's note opens the close, signed, so the ink band is the last thing before the links */}
       <div className="container letter__open">
         <figure className="letter__note">
+          {/* Two tones: the reason he built it at full ink, the rest quieter; the opening mark hangs in the margin */}
           <blockquote>
             <p>
-              &ldquo;I started TrackItDown after my own car was stolen. I know how helpless it feels, and how much faster
-              recovery could be if communities worked together.&rdquo;
+              <span className="letter__mark">&ldquo;</span><span className="letter__lead">I started TrackItDown after my own car
+              was stolen.</span>{" "}I know how helpless it feels, and how much faster recovery could be if communities worked
+              together.&rdquo;
             </p>
           </blockquote>
-          <figcaption>Oliver, Founder of TrackItDown</figcaption>
+          <figcaption>
+            {/* The app's mark stands in for a photo: none has been supplied */}
+            <span className="wordmark__tile" aria-hidden="true"><Image src="/images/logo-mark.svg" alt="" width={16} height={16} /></span>
+            <span className="letter__by"><strong>Oliver</strong><span>Founder of TrackItDown</span></span>
+          </figcaption>
         </figure>
       </div>
 
