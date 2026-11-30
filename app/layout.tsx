@@ -46,7 +46,8 @@ export default function RootLayout({
 }>) {
   return (
     // suppressHydrationWarning: the script above adds a class to <html> before React hydrates
-    <html lang="en-GB" className={`${display.variable} ${text.variable} ${mono.variable}`} suppressHydrationWarning>
+    // data-scroll-behavior: the nav's section links glide (globals.css), and Next.js keeps page-to-page navigation instant
+    <html lang="en-GB" data-scroll-behavior="smooth" className={`${display.variable} ${text.variable} ${mono.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: js }} />
       </head>

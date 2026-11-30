@@ -62,7 +62,7 @@ export function Header() {
             </summary>
             <nav aria-label="Main, small screens">
               {links.map(({ href, label }) => (
-                <Link key={href} href={href}>{label}</Link>
+                <Link key={href} href={href} onClick={(e) => { e.currentTarget.closest("details")?.removeAttribute("open") }}>{label}</Link>
               ))}
             </nav>
           </details>
