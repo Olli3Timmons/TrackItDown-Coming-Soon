@@ -18,8 +18,8 @@ export default function PrivacyPage() {
 
         <p>
           This notice explains how Trackitdown Ltd (company no. 17532660, registered in England &amp; Wales) handles
-          personal data when you visit trackitdown.co.uk. The TrackItDown app is not yet available. It will have its own
-          privacy policy, published before launch.
+          personal data when you visit trackitdown.co.uk. The TrackItDown app has its own{" "}
+          <a href="/app/privacy">privacy policy</a>.
         </p>
       </article>
       </section>
