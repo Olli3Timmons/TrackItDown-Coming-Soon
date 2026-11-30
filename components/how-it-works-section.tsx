@@ -1,5 +1,4 @@
 import Image from "next/image"
-import { BellRing, Camera, MapPinned } from "lucide-react"
 
 // Pinned chapter (Hallmark scroll-choreography § 4, Apple's pinned scene): each step's text scrolls on the left while
 // its stage (the app screen and the card that moment produces) sticks in the middle of the screen on the right; the
@@ -10,7 +9,6 @@ const steps = [
   {
     key: "report",
     tab: "Report",
-    Icon: Camera,
     title: "Report your vehicle",
     text: "Add photos and where it was last seen, and offer a reward if you want. It takes under a minute.",
     image: "/images/app/step-1.webp",
@@ -18,7 +16,6 @@ const steps = [
   {
     key: "alert",
     tab: "Alert",
-    Icon: BellRing,
     title: "People nearby get an alert",
     text: "They can send you a sighting, and stay anonymous if they choose.",
     image: "/images/app/step-2.webp",
@@ -26,7 +23,6 @@ const steps = [
   {
     key: "track",
     tab: "Track",
-    Icon: MapPinned,
     title: "Follow the sightings",
     text: "Every sighting appears on a live map you can share with the police.",
     image: "/images/app/step-3.webp",
@@ -79,7 +75,8 @@ export function HowItWorksSection() {
           {steps.map((s, i) => (
             <li key={s.key} className="chapter__step" style={{ "--row": i + 1 } as React.CSSProperties}>
               <div className="chapter__text">
-                <s.Icon className="chapter__icon" size={24} strokeWidth={1.75} aria-hidden="true" />
+                {/* The list already numbers the steps for screen readers */}
+                <span className="chapter__num num" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
                 <h3>{s.title}</h3>
                 <p>{s.text}</p>
               </div>

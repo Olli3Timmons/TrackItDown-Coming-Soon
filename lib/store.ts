@@ -6,6 +6,12 @@ export const STORE_URLS: { ios: string | null; android: string | null } = { ios:
 
 export const LAUNCHED = Boolean(STORE_URLS.ios || STORE_URLS.android)
 
+// The platforms headlines name: the live stores once either is set (one may launch first), both while neither is
+export function platformsFor(urls: typeof STORE_URLS = STORE_URLS): string {
+  const live = [urls.ios && "iPhone", urls.android && "Android"].filter(Boolean)
+  return live.length ? live.join(" and ") : "iPhone and Android"
+}
+
 // The one main action, worded the same in the nav, the hero and the close (taste-skill copy rule 5)
 export const MAIN_ACTION = LAUNCHED
   ? { label: "Get the app", href: "/download" }

@@ -3,14 +3,14 @@ import { headers } from "next/headers"
 import { redirect } from "next/navigation"
 import Link from "next/link"
 import { SafetyLine } from "@/components/safety-line"
-import { LAUNCHED, STORE_URLS, storeFor } from "@/lib/store"
+import { LAUNCHED, STORE_URLS, storeFor, platformsFor } from "@/lib/store"
 
 // A link that never changes, for print, social posts and QR codes. Before launch it says the app is not out yet
 // (static, kept out of search); once lib/store.ts has the store URLs, a phone goes straight to its store and
 // anything else sees both.
 export const metadata: Metadata = {
   title: "Download the app",
-  description: "Get TrackItDown for iPhone and Android.",
+  description: `Get TrackItDown for ${platformsFor()}.`,
   alternates: { canonical: "/download" },
   ...(LAUNCHED ? {} : { robots: { index: false } }),
 }
@@ -29,7 +29,7 @@ export default async function DownloadPage() {
         {LAUNCHED ? (
           <>
             <h1>Get TrackItDown</h1>
-            <p>Download the app for your phone.</p>
+            <p>Download the app for your phone.{!STORE_URLS.ios && " It isn’t on iPhone yet."}{!STORE_URLS.android && " It isn’t on Android yet."}</p>
             {/* TODO(launch): swap these for the official App Store and Google Play badges (licensed once listed) */}
             <div className="btn-row download__stores">
               {STORE_URLS.ios && <a className="btn btn--primary" href={STORE_URLS.ios}>Download on the App Store</a>}

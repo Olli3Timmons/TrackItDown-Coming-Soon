@@ -1,4 +1,4 @@
-import { LAUNCHED, MAIN_ACTION } from "@/lib/store"
+import { LAUNCHED, MAIN_ACTION, platformsFor } from "@/lib/store"
 import Image from "next/image"
 import Link from "next/link"
 import { SafetyLine } from "@/components/safety-line"
@@ -36,7 +36,7 @@ export function Footer() {
       <section className="close" aria-labelledby="close-h">
         <div className="container close__grid">
           <div className="close__text">
-            <h2 id="close-h">{LAUNCHED ? "Get TrackItDown on iPhone and Android" : "TrackItDown is coming to iPhone and Android"}</h2>
+            <h2 id="close-h">{LAUNCHED ? `Get TrackItDown on ${platformsFor()}` : `TrackItDown is coming to ${platformsFor()}`}</h2>
             <p className="close__safety"><SafetyLine /></p>
             {LAUNCHED && (
               <Link className="btn btn--primary" href={MAIN_ACTION.href}>{MAIN_ACTION.label}</Link>
@@ -62,7 +62,7 @@ export function Footer() {
               {links.map(({ href, label }) => <li key={label}><Link href={href}>{label}</Link></li>)}
             </ul>
           </nav>
-          <p className="letter__stay">Independent, not connected to any police force. If a crime is happening, call 999.</p>
+          <p className="letter__stay">Independent, not connected to any police force.</p>
         </div>
 
         {/* The company number is a legal requirement on UK company websites.
