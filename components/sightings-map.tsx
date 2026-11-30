@@ -5,7 +5,7 @@ import { useEffect, useId, useRef, useState } from "react"
 // The hero's signature: the owner's sightings map, drawn like a real night map rather than a diagram. Two street grids
 // at different angles meet along an avenue, with building footprints, a park, a river and two bridges; all of it is
 // generated once from a fixed seed, so it is the same town on every visit and loads nothing from another server.
-// When the map first comes into view it plays one calm sequence: the town settles, the alert radius opens around the
+// When the map first comes into view it plays one calm sequence, then repeats it every 9 seconds: the town settles, the alert radius opens around the
 // last known location, the route draws itself in time order and each sighting lands as the line reaches it, then the
 // owner's report card arrives. A pin and its row in the card stay linked on hover and click. Sample values only: no
 // plates, no real streets, no people. Replace with a real screenshot later by dropping an <img> into the data-slot.
@@ -83,20 +83,91 @@ export function SightingsMap() {
   const [open, setOpen] = useState(0)
   const [hover, setHover] = useState<number | null>(null)
   const id = useId().replace(/:/g, "")
+  const [paused, setPaused] = useState(false)
+  const [looping, setLooping] = useState(false)
+  const pausedRef = useRef(false)
+  const syncRef = useRef<() => void>(() => {})
 
-  // The one entrance: plays when the map is first in view, then stays
+  // The entrance plays when the map is first in view. Then the story loops every CYCLE: the sightings and the route
+  // clear for a moment and replay in order, and the card highlights each sighting as it lands. The loop runs only while
+  // the map is on screen, the tab is visible, nothing in the map has the pointer or focus, and the visitor has not
+  // paused it; it never runs under reduced motion (the finished map shows instead).
   useEffect(() => {
     const el = box.current
     if (!el) return
+    const CYCLE = 9000
+    const CLEAR = 500
+    const still = matchMedia("(prefers-reduced-motion: reduce)")
+    let visible = false, held = false, started = false
+    let timers: ReturnType<typeof setTimeout>[] = []
+    const clear = () => { timers.forEach(clearTimeout); timers = [] }
+    const later = (fn: () => void, ms: number) => timers.push(setTimeout(fn, ms))
+
+    // One pass of the story: clear, replay, and move the card's highlight along with the sightings
+    const replay = () => {
+      el.classList.add("is-reset")
+      later(() => {
+        el.classList.remove("is-reset")
+        landAt.forEach((ms, i) => later(() => setOpen(i), ms))
+        later(replay, CYCLE)
+      }, CLEAR)
+    }
+    const sync = () => {
+      clear()
+      el.classList.remove("is-reset")
+      const run = started && visible && !held && !pausedRef.current && !document.hidden && !still.matches
+      if (run) later(replay, CYCLE - CLEAR)
+    }
+    syncRef.current = sync
+
     const io = new IntersectionObserver(([e]) => {
-      if (e.isIntersecting) {
+      visible = e.isIntersecting
+      if (visible && !started) {
+        started = true
         el.classList.add("is-live")
-        io.disconnect()
+        landAt.forEach((ms, i) => later(() => setOpen(i), ms))
       }
+      sync()
     }, { threshold: 0.3 })
     io.observe(el)
-    return () => io.disconnect()
+    // Hover and focus on the map or the card hold the loop (not the pause button, so Play acts at once)
+    const zones = [el.querySelector(".map__field"), el.querySelector(".map__card")].filter(Boolean) as HTMLElement[]
+    const inZone = (n: Node | null) => zones.some((z) => n && z.contains(n))
+    const enter = () => { held = true; sync() }
+    const leave = (e: Event) => {
+      const next = (e as PointerEvent | FocusEvent).relatedTarget as Node | null
+      if (inZone(next)) return
+      held = false
+      sync()
+    }
+    for (const z of zones) {
+      z.addEventListener("pointerenter", enter)
+      z.addEventListener("pointerleave", leave)
+      z.addEventListener("focusin", enter)
+      z.addEventListener("focusout", leave)
+    }
+    document.addEventListener("visibilitychange", sync)
+    still.addEventListener("change", sync)
+    setLooping(!still.matches)
+    return () => {
+      clear()
+      io.disconnect()
+      for (const z of zones) {
+        z.removeEventListener("pointerenter", enter)
+        z.removeEventListener("pointerleave", leave)
+        z.removeEventListener("focusin", enter)
+        z.removeEventListener("focusout", leave)
+      }
+      document.removeEventListener("visibilitychange", sync)
+      still.removeEventListener("change", sync)
+    }
   }, [])
+
+  const togglePause = () => {
+    pausedRef.current = !pausedRef.current
+    setPaused(pausedRef.current)
+    syncRef.current()
+  }
 
   const lit = hover ?? open
 
@@ -197,6 +268,13 @@ export function SightingsMap() {
         </ul>
         <p className="entry__foot">{sightings[lit].where}</p>
       </div>
+
+      {/* The story repeats every 9 seconds, so it carries a pause control (WCAG 2.2.2); not shown when motion is reduced */}
+      {looping && (
+        <button type="button" className="map__pause" aria-pressed={paused} onClick={togglePause}>
+          {paused ? "Play" : "Pause"}
+        </button>
+      )}
     </div>
   )
 }

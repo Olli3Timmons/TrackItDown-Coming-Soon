@@ -129,6 +129,13 @@ html { scroll-behavior: smooth; }
 .js .map:not(.is-live) .map__land .route__mask { stroke-dashoffset: 1; }
 .js .map:not(.is-live) .pin { opacity: 0; translate: 0 -8px; }
 .js .map:not(.is-live) .map__card { opacity: 0; translate: 0 12px; }
+/* The loop: for a moment the sightings, the route and the radius clear, then replay with their usual delays */
+.map.is-reset .map__ring { opacity: 0; transform: translate(-50%, -50%) scale(0.25); transition-duration: 400ms; transition-delay: 0ms; }
+.map.is-reset .map__land .route__mask { stroke-dashoffset: 1; transition-duration: 400ms; transition-delay: 0ms; }
+.map.is-reset .pin:not(.pin--owner) { opacity: 0; translate: 0 -8px; transition-duration: 300ms; transition-delay: 0ms; }
+.map__pause { position: absolute; top: var(--space-sm); right: var(--space-md); z-index: var(--z-dropdown); min-height: 32px; padding: 0 var(--space-sm); border: var(--rule-hair) solid var(--color-rule); border-radius: 999px; background: color-mix(in oklab, var(--color-paper-2) 88%, transparent); color: var(--color-muted); font: 500 var(--text-xs)/1 var(--font-body); cursor: pointer; transition: color var(--dur-short) var(--ease-out); }
+.map__pause::after { content: ""; position: absolute; inset: -6px; }
+.map__pause:hover { color: var(--color-ink); }
 
 /* ---------- The notebook card (Furrow's entry) ---------- */
 .entry { border-radius: var(--radius-entry); background: var(--color-paper-2); box-shadow: var(--shadow-lift); overflow: hidden; font-size: var(--text-sm); }
