@@ -2,6 +2,8 @@
  * hero: Stage · nav: banner over a retracting bar · footer: letter close · imagery: the product built (sightings map, three moment cards, sighting form) and 4 app screens in slots · signature: the sightings map, pins landing in time order, each one opening its sighting
  * axes: light/grotesk-sans/warm · posture: restrained · contrast: pass · fold: pass · draw: 35acbd · deal: manual, Furrow picked from the catalogue (the three dealt missed a clean light map look) · job: try · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V4 · weakest: P, a calm civic tone more than an argument; the hero argues it by showing neighbours' sightings arriving rather than saying so */
+/* Hallmark · second pass 2026-11-30 · How it works as a pinned chapter (scroll-choreography § 4, the page's one scroll pattern), Safety as a hairline 2 x 2, a frosted bar (glass on the chrome only, per Apple-Design), a sticky Questions head · Mobbin refs: ElevenReader, Shop, metic., Daylight */
+/* Hallmark · dismissed 25 · .chapter__text p and .safety__cell p each hold one sentence, a lede that may sit from 28ch */
 /* Hallmark · waive 44c · a Stage visual bleeding off the outer edge · the sightings map runs off the right of the screen so the town reads as wider than its frame */
 /* Hallmark · dismissed 49 · the store labels sit in .btn, which sets white-space: nowrap, so "Download on the App Store" never wraps */
 /* Hallmark · dismissed 77 · /download, /privacy and /terms are short documents with one section each, not landing pages */
@@ -51,8 +53,11 @@
 /* ---------- Chrome: banner over a retracting bar ---------- */
 .banner { background: var(--color-ink); color: var(--color-on-ink); font-size: var(--text-sm); }
 .banner__row { display: flex; justify-content: space-between; gap: var(--space-md); padding-block: var(--space-xs); }
-.bar { position: sticky; top: 0; z-index: var(--z-sticky-nav); background: var(--color-paper); border-bottom: var(--rule-hair) solid var(--color-rule); transition: transform var(--dur-long) var(--ease-out); }
+.bar { position: sticky; top: 0; z-index: var(--z-sticky-nav); background: color-mix(in oklab, var(--color-paper) 80%, transparent); -webkit-backdrop-filter: saturate(1.6) blur(16px); backdrop-filter: saturate(1.6) blur(16px); border-bottom: var(--rule-hair) solid var(--color-rule); transition: transform var(--dur-long) var(--ease-out); }
 .bar.is-tucked { transform: translateY(-100%); }
+/* Glass on the chrome only (Apple): solid paper where transparency is reduced or blur is unsupported */
+@media (prefers-reduced-transparency: reduce) { .bar { background: var(--color-paper); -webkit-backdrop-filter: none; backdrop-filter: none; } }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .bar { background: var(--color-paper); } }
 .bar__row { display: flex; align-items: center; gap: var(--space-lg); min-height: 72px; }
 .wordmark { display: inline-flex; align-items: center; gap: var(--space-xs); font: 600 var(--text-lg)/1 var(--font-display); letter-spacing: -0.02em; text-decoration: none; }
 .wordmark__tile { display: grid; place-items: center; width: 32px; height: 32px; border-radius: var(--space-xs); background: var(--color-ink); }
@@ -141,30 +146,34 @@
 .head { display: grid; gap: var(--space-md); margin-bottom: var(--space-2xl); }
 .head .lead { color: var(--color-ink-2); }
 
-/* How it works: every step readable in a ruled list; picking one swaps the stage */
-.moments { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--gap-columns); align-items: start; }
-.moments__list { margin: 0; padding: 0; list-style: none; border-top: var(--rule-hair) solid var(--color-ink); }
-.moments__list li { position: relative; display: grid; grid-template-columns: 44px minmax(0, 1fr); column-gap: var(--space-sm); align-items: center; padding: var(--space-lg) var(--space-md); border-bottom: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-card); color: var(--color-ink-2); transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out); }
-.moments__list li:hover, .moments__list li.is-active { color: var(--color-ink); }
-.moments__list li.is-active { background: var(--color-paper-3); }
-.moments__list h3 { font-size: var(--text-title); }
-.moments__list button { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: var(--rule-hair) solid var(--color-rule); border-radius: 50%; background: var(--color-paper-2); color: inherit; cursor: pointer; }
-.moments__list li.is-active button { background: var(--color-ink); border-color: var(--color-ink); color: var(--color-paper); }
-.moments__list button::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
-.moments__list p { grid-column: 2; margin-top: var(--space-xs); color: var(--color-ink-2); }
-.js .moment__stage:not([hidden]) { animation: land var(--dur-long) var(--ease-out) both; }
-.moment__stage { position: relative; display: flex; justify-content: center; align-items: center; min-height: 600px; padding: var(--space-2xl); border-radius: var(--radius-entry); background: var(--color-paper-3); overflow: hidden; }
+/* How it works: the pinned chapter. Each stage spans from its own row to the last, so it sticks in the middle of the
+   screen until the next stage slides up over it; the text column scrolls normally beside it. */
+.chapter { --stage-h: min(620px, calc(100dvh - 160px)); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-rows: repeat(3, auto); column-gap: var(--space-3xl); row-gap: var(--space-3xl); margin: 0; padding: 0; list-style: none; }
+.chapter__step { display: contents; }
+.chapter__text { grid-column: 1; grid-row: var(--row); display: grid; gap: var(--space-md); align-content: center; justify-items: start; min-height: var(--stage-h); }
+.chapter__icon { flex-shrink: 0; }
+.chapter__text h3 { font-size: var(--text-2xl); max-width: 16ch; }
+.chapter__text p { max-width: 34ch; font-size: var(--text-lead); line-height: 1.45; color: var(--color-ink-2); }
+.chapter__stage { grid-column: 2; grid-row: var(--row) / -1; align-self: start; position: sticky; top: calc((100dvh - var(--stage-h)) / 2); display: flex; justify-content: center; align-items: center; height: var(--stage-h); padding: var(--space-2xl); border-radius: var(--radius-entry); background: var(--color-paper-3); box-shadow: var(--shadow-card); overflow: hidden; }
+/* The step crossing the middle of the screen is lit; the others wait at a lower contrast */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) and (min-width: 60rem) {
+    .chapter__text { animation: chapter-focus linear both; animation-timeline: view(); animation-range: cover 10% cover 90%; }
+    @keyframes chapter-focus { 0% { opacity: 0.35; } 30%, 70% { opacity: 1; } 100% { opacity: 0.35; } }
+  }
+}
 .screen { flex-shrink: 0; width: 260px; aspect-ratio: 600 / 1172; border-radius: 28px; box-shadow: var(--shadow-card); }
 .screen > img { object-position: top; }
 .moment__card { position: relative; z-index: 2; flex-shrink: 0; width: 300px; margin-left: calc(-1 * var(--space-2xl)); margin-top: var(--space-3xl); }
 
-/* Safety: the Split, with the working switch */
-.split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-3xl); align-items: center; }
-.split__text { display: grid; gap: var(--space-lg); justify-items: start; }
-.split__text .lead { color: var(--color-ink-2); }
-.rules { width: 100%; margin: 0; padding: 0; list-style: none; border-top: var(--rule-hair) solid var(--color-ink); }
-.rules li { padding: var(--space-md) 0; border-bottom: var(--rule-hair) solid var(--color-rule); }
-.split__visual { display: grid; justify-items: center; gap: var(--space-md); margin: 0; }
+/* Safety: a 2 x 2 grid parted by hairlines, the working switch in the fourth cell */
+.safety__head { justify-items: start; }
+.safety { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: var(--rule-hair) solid var(--color-ink); }
+.safety__cell { display: grid; gap: var(--space-md); align-content: start; margin: 0; padding: var(--space-xl) var(--space-xl) var(--space-xl) 0; border-bottom: var(--rule-hair) solid var(--color-rule); }
+.safety__cell:nth-child(even) { padding: var(--space-xl) 0 var(--space-xl) var(--space-xl); border-left: var(--rule-hair) solid var(--color-rule); }
+.safety__cell h3 { font-size: var(--text-2xl); }
+.safety__cell p { max-width: 40ch; color: var(--color-ink-2); }
+.safety__demo { justify-items: center; }
 .sighting { width: min(440px, 100%); }
 .sighting__switch { display: flex; align-items: center; justify-content: space-between; gap: var(--space-md); padding: var(--space-sm) var(--space-md); border-bottom: var(--rule-hair) solid var(--color-rule); font-weight: 500; }
 .switch { position: relative; flex-shrink: 0; width: 52px; height: 32px; padding: 0; border: 0; border-radius: 999px; background: var(--color-grid-strong); cursor: pointer; transition: background-color var(--dur-short) var(--ease-in-out); }
@@ -174,11 +183,11 @@
 .switch[aria-checked="true"] .switch__knob { transform: translateX(20px); }
 .sighting__preview { padding: var(--space-sm) var(--space-md); color: var(--color-muted); }
 .sighting__preview strong { color: var(--color-ink); font-weight: 500; }
-.split__visual figcaption { font-size: var(--text-sm); color: var(--color-muted); }
+.safety__demo figcaption { font-size: var(--text-sm); color: var(--color-muted); }
 
 /* Questions: Rows beside the head block */
 .faq { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--gap-columns); align-items: start; }
-.faq__side { display: grid; gap: var(--space-lg); justify-items: start; padding-right: var(--space-xl); }
+.faq__side { position: sticky; top: var(--space-3xl); display: grid; gap: var(--space-lg); justify-items: start; padding-right: var(--space-xl); }
 .faq__side .lead { color: var(--color-ink-2); }
 .emergency { display: grid; gap: var(--space-sm); width: 100%; margin-top: var(--space-xl); padding: var(--space-xl); border-radius: var(--radius-entry); background: var(--color-paper-3); }
 .emergency__num { font: 600 var(--text-3xl)/1 var(--font-display); letter-spacing: var(--tracking-display); }
@@ -236,10 +245,15 @@ strong { font-weight: 500; }
   .bar__links + .bar__menu { margin-left: auto; }
   .hero { min-height: 0; padding-block: var(--space-xl) var(--space-2xl); }
   .hero .map { margin-right: 0; border-radius: var(--radius-entry); }
-  .hero__grid, .split, .faq, .moments, .close__grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }
-  .faq__side { padding-right: 0; }
-  .moment__stage { min-height: 0; padding: var(--space-xl) var(--space-md); }
-  .moment__stage { flex-direction: column; }
+  .hero__grid, .faq, .close__grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }
+  .faq__side { padding-right: 0; position: static; }
+  .safety { grid-template-columns: minmax(0, 1fr); }
+  .safety__cell, .safety__cell:nth-child(even) { padding: var(--space-lg) 0; border-left: 0; }
+  .chapter { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; row-gap: var(--space-3xl); }
+  .chapter__step { display: grid; gap: var(--space-xl); }
+  .chapter__text { min-height: 0; }
+  .chapter__text, .chapter__stage { grid-column: auto; grid-row: auto; }
+  .chapter__stage { position: static; height: auto; flex-direction: column; padding: var(--space-xl) var(--space-md); }
   .moment__card { width: min(320px, 100%); margin: calc(-1 * var(--space-3xl)) 0 0; }
   .letter__links { grid-template-columns: minmax(0, 1fr); }
   .close__text { padding-bottom: 0; }

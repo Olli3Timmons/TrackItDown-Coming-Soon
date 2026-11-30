@@ -1,12 +1,11 @@
-"use client"
-
-import { useState } from "react"
 import Image from "next/image"
 import { BellRing, Camera, MapPinned } from "lucide-react"
 
-// Switcher: the three moments of the app as a ruled list (every step readable without a click); picking one swaps
-// the stage beside it. Each state pairs its app screen (public/images/app/step-N.webp, placeholders until the real screenshots land at the
-// same paths) with the one card that moment produces, built from sample values. Without script the first state shows.
+// Pinned chapter (Hallmark scroll-choreography § 4, Apple's pinned scene): each step's text scrolls on the left while
+// its stage (the app screen and the card that moment produces) sticks in the middle of the screen on the right; the
+// next stage slides up over it. The text brightens while it crosses the middle (CSS scroll timeline, no script).
+// Phones, reduced motion and browsers without scroll timelines get the three steps in order, fully drawn.
+// The screens are public/images/app/step-N.webp, placeholders until the real screenshots land at the same paths.
 const steps = [
   {
     key: "report",
@@ -68,8 +67,6 @@ function StepCard({ step }: { step: string }) {
 }
 
 export function HowItWorksSection() {
-  const [active, setActive] = useState(0)
-
   return (
     <section className="section" id="how-it-works" aria-labelledby="steps-h">
       <div className="container">
@@ -78,29 +75,23 @@ export function HowItWorksSection() {
           <p className="lead">Anywhere in the UK, including Scotland and Northern Ireland.</p>
         </div>
 
-        <div className="moments">
-          <ol className="moments__list">
-            {steps.map(({ key, title, text, Icon }, i) => (
-              <li key={key} className={active === i ? "is-active" : undefined}>
-                {/* The icon button stretches over the whole row, so a tap anywhere on the step picks it */}
-                <button type="button" aria-pressed={active === i} aria-controls={`panel-${key}`} aria-label={`Show: ${title.toLowerCase()}`} onClick={() => setActive(i)}>
-                  <Icon size={20} strokeWidth={1.75} aria-hidden="true" />
-                </button>
-                <h3>{title}</h3>
-                <p>{text}</p>
-              </li>
-            ))}
-          </ol>
-
+        <ol className="chapter">
           {steps.map((s, i) => (
-            <div key={s.key} id={`panel-${s.key}`} className="moment__stage" hidden={active !== i}>
-              <div className="screen" data-slot={`step-${i + 1}`} data-kind="product" data-alt={`The app's ${s.tab.toLowerCase()} screen`}>
-                <Image src={s.image} alt={`Step ${i + 1} in the TrackItDown app: ${s.title.toLowerCase()}`} width={600} height={1172} />
+            <li key={s.key} className="chapter__step" style={{ "--row": i + 1 } as React.CSSProperties}>
+              <div className="chapter__text">
+                <s.Icon className="chapter__icon" size={24} strokeWidth={1.75} aria-hidden="true" />
+                <h3>{s.title}</h3>
+                <p>{s.text}</p>
               </div>
-              <div className="moment__card" aria-hidden="true"><StepCard step={s.key} /></div>
-            </div>
+              <div className="chapter__stage">
+                <div className="screen" data-slot={`step-${i + 1}`} data-kind="product" data-alt={`The app's ${s.tab.toLowerCase()} screen`}>
+                  <Image src={s.image} alt={`Step ${i + 1} in the TrackItDown app: ${s.title.toLowerCase()}`} width={600} height={1172} />
+                </div>
+                <div className="moment__card" aria-hidden="true"><StepCard step={s.key} /></div>
+              </div>
+            </li>
           ))}
-        </div>
+        </ol>
       </div>
     </section>
   )

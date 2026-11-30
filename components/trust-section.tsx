@@ -2,12 +2,13 @@
 
 import { useState } from "react"
 
-// Split: the safety rules as ruled rows on five columns; on seven, the app's sighting form with a working anonymous
-// switch, so a visitor sees what the owner would see. Nothing is sent: it is a preview of the setting, not a form.
+// A 2 x 2 grid parted by hairlines (Mobbin reference: Shop's privacy section): the three rules, each under a short
+// head of its own words, and in the fourth cell the app's sighting form with a working anonymous switch, so a visitor
+// sees what the owner would see. Nothing is sent: it is a preview of the setting, not a form.
 const rules = [
-  "Report a theft to the police first. If a crime is happening, call 999.",
-  "Never approach a stolen vehicle or confront anyone. Watch from a safe distance.",
-  "Rewards are for information only. Turn on anonymous mode to keep your name off a sighting.",
+  { head: "Police first", text: "Report a theft to the police first. If a crime is happening, call 999." },
+  { head: "Keep your distance", text: "Never approach a stolen vehicle or confront anyone. Watch from a safe distance." },
+  { head: "Information only", text: "Rewards are for information only. Turn on anonymous mode to keep your name off a sighting." },
 ]
 
 export function TrustSection() {
@@ -15,17 +16,22 @@ export function TrustSection() {
 
   return (
     <section className="section section--well" id="safety" aria-labelledby="safety-h">
-      <div className="container split">
-        <div className="split__text">
+      <div className="container">
+        <div className="head safety__head">
           <h2 id="safety-h">Safety comes before any vehicle</h2>
           <p className="lead">TrackItDown is independent and not affiliated with any police force.</p>
-          <ol className="rules">
-            {rules.map((r) => <li key={r}>{r}</li>)}
-          </ol>
           <a className="link" href="#faq">Read the safety questions</a>
         </div>
 
-        <figure className="split__visual">
+        <div className="safety">
+        {rules.map((r) => (
+          <div key={r.head} className="safety__cell">
+            <h3>{r.head}</h3>
+            <p>{r.text}</p>
+          </div>
+        ))}
+
+        <figure className="safety__cell safety__demo">
           <div className="entry sighting">
             <div className="entry__head"><span>Report a sighting</span></div>
             <dl className="entry__cells entry__cells--stack">
@@ -52,6 +58,7 @@ export function TrustSection() {
           </div>
           <figcaption>Try the switch: anonymous mode keeps your name off a sighting.</figcaption>
         </figure>
+        </div>
       </div>
     </section>
   )
