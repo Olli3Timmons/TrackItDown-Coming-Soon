@@ -1,9 +1,11 @@
 /* Hallmark · shape: Narrative Workflow · genre: modern-minimal · theme: Furrow (by request) · redesign: full
  * hero: Stage · nav: banner over a retracting bar · footer: letter close · imagery: the product built (sightings map, three moment cards, sighting form) and 4 app screens in slots · signature: the sightings map, pins landing in time order, each one opening its sighting
- * axes: light/grotesk-sans/warm · posture: restrained · contrast: pass · fold: pass · draw: 35acbd · deal: manual, Furrow picked from the catalogue (the three dealt missed a clean light map look) · job: try · v2.0.0 */
+ * axes: dark/grotesk-sans/warm · posture: restrained · contrast: pass · fold: pass · draw: 35acbd · deal: manual, Furrow picked from the catalogue (the three dealt missed a clean light map look) · job: try · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V4 · weakest: P, a calm civic tone more than an argument; the hero argues it by showing neighbours' sightings arriving rather than saying so */
 /* Hallmark · second pass 2026-11-30 · How it works as a pinned chapter (scroll-choreography § 4, the page's one scroll pattern), Safety as a hairline 2 x 2, a frosted bar (glass on the chrome only, per Apple-Design), a sticky Questions head · Mobbin refs: ElevenReader, Shop, metic., Daylight */
 /* Hallmark · dismissed 25 · .chapter__text p and .safety__cell p each hold one sentence, a lede that may sit from 28ch */
+/* Hallmark · dark pass 2026-11-30 · the owner asked for the site in dark mode: every colour token re-derived per dark-mode.md (paper L15, cards and wells lighter, ink L94, accent chroma down and L up, hue unmoved), drop shadows replaced by hairline rings, a deep surface for the banner, close band and card heads · dropped the Contact nav link at the owner's request (the footer keeps Email us) */
+/* Hallmark · dropped /#contact, #contact · the owner removed the Contact nav link; the footer keeps id="contact" and its Email us link */
 /* Hallmark · waive 44c · a Stage visual bleeding off the outer edge · the sightings map runs off the right of the screen so the town reads as wider than its frame */
 /* Hallmark · dismissed 49 · the store labels sit in .btn, which sets white-space: nowrap, so "Download on the App Store" never wraps */
 /* Hallmark · dismissed 77 · /download, /privacy and /terms are short documents with one section each, not landing pages */
@@ -51,7 +53,7 @@
 .skip:focus-visible { top: var(--space-md); }
 
 /* ---------- Chrome: banner over a retracting bar ---------- */
-.banner { background: var(--color-ink); color: var(--color-on-ink); font-size: var(--text-sm); }
+.banner { background: var(--color-deep); color: var(--color-on-deep-2); font-size: var(--text-sm); }
 .banner__row { display: flex; justify-content: space-between; gap: var(--space-md); padding-block: var(--space-xs); }
 .bar { position: sticky; top: 0; z-index: var(--z-sticky-nav); background: color-mix(in oklab, var(--color-paper) 80%, transparent); -webkit-backdrop-filter: saturate(1.6) blur(16px); backdrop-filter: saturate(1.6) blur(16px); border-bottom: var(--rule-hair) solid var(--color-rule); transition: transform var(--dur-long) var(--ease-out); }
 .bar.is-tucked { transform: translateY(-100%); }
@@ -60,7 +62,7 @@
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .bar { background: var(--color-paper); } }
 .bar__row { display: flex; align-items: center; gap: var(--space-lg); min-height: 72px; }
 .wordmark { display: inline-flex; align-items: center; gap: var(--space-xs); font: 600 var(--text-lg)/1 var(--font-display); letter-spacing: -0.02em; text-decoration: none; }
-.wordmark__tile { display: grid; place-items: center; width: 32px; height: 32px; border-radius: var(--space-xs); background: var(--color-ink); }
+.wordmark__tile { display: grid; place-items: center; width: 32px; height: 32px; border-radius: var(--space-xs); background: var(--color-deep); box-shadow: inset 0 0 0 1px var(--color-rule); }
 .bar__links { display: flex; gap: var(--space-xs); margin-left: auto; }
 .bar__link { display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--space-sm); border-radius: var(--radius-pill); font-size: var(--text-sm); font-weight: 500; text-decoration: none; transition: background-color var(--dur-short) var(--ease-out); }
 .bar__link:hover { background: var(--color-paper-3); }
@@ -92,7 +94,7 @@
 .map__land .water { fill: none; stroke: var(--color-water-soft); stroke-width: 34; stroke-linecap: round; }
 .map__land .roads path, .map__land .bridge { fill: none; stroke-linecap: round; }
 .map__land .roads--minor path { stroke: var(--color-road); stroke-width: 8; }
-.map__land .roads--casing path { stroke: var(--color-grid-strong); stroke-width: 19; }
+.map__land .roads--casing path { stroke: var(--color-grid); stroke-width: 19; }
 .map__land .roads--main path { stroke: var(--color-road); stroke-width: 15; }
 .map__land .bridge { stroke: var(--color-road); stroke-width: 10; }
 .map__land .label { fill: var(--color-muted); font: 500 13px var(--font-body); }
@@ -107,7 +109,7 @@
 .pin::before { content: ""; position: absolute; left: 50%; bottom: -10px; width: 10px; height: 10px; translate: -50% 0; border-radius: 50%; background: inherit; box-shadow: 0 0 0 2px var(--color-paper-2); }
 .pin:hover { scale: 1.06; }
 .pin.is-open { background: var(--color-accent); color: var(--color-accent-ink); z-index: var(--z-raised); }
-.pin--owner { background: var(--color-ink); color: var(--color-paper); cursor: default; z-index: var(--z-raised); }
+.pin--owner { background: var(--color-deep); color: var(--color-on-deep); box-shadow: inset 0 0 0 1px var(--color-rule); cursor: default; z-index: var(--z-raised); }
 .pin--owner:hover { scale: none; }
 .map__card { position: absolute; left: 4%; bottom: 5%; width: min(300px, 48%); z-index: var(--z-dropdown); }
 
@@ -121,7 +123,7 @@
 
 /* ---------- The notebook card (Furrow's entry) ---------- */
 .entry { border-radius: var(--radius-entry); background: var(--color-paper-2); box-shadow: var(--shadow-lift); overflow: hidden; font-size: var(--text-sm); }
-.entry__head { display: flex; justify-content: space-between; gap: var(--space-sm); padding: var(--space-sm) var(--space-md); background: var(--color-ink); color: var(--color-paper); font-weight: 500; }
+.entry__head { display: flex; justify-content: space-between; gap: var(--space-sm); padding: var(--space-sm) var(--space-md); background: var(--color-deep); color: var(--color-on-deep); font-weight: 500; }
 .entry__cells { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0; }
 .entry__cells > div { padding: var(--space-sm) var(--space-md); border-bottom: var(--rule-hair) solid var(--color-rule); }
 .entry__cells > div + div { border-left: var(--rule-hair) solid var(--color-rule); }
@@ -142,7 +144,7 @@
 
 /* ---------- Sections ---------- */
 .section { padding-block: var(--section-gap); }
-.section--well { background: var(--color-paper-3); padding-block: var(--section-gap-s); }
+.section--well { background: var(--color-paper-3); color: var(--color-ink); padding-block: var(--section-gap-s); }
 .head { display: grid; gap: var(--space-md); margin-bottom: var(--space-2xl); }
 .head .lead { color: var(--color-ink-2); }
 
@@ -204,12 +206,12 @@
 .faq__item p { padding-bottom: var(--space-lg); max-width: 65ch; color: var(--color-ink-2); }
 
 /* ---------- The close: an ink band with the last screen ---------- */
-.close { background: var(--color-ink); color: var(--color-paper); padding-top: var(--section-gap-s); }
+.close { background: var(--color-deep); color: var(--color-on-deep); padding-top: var(--section-gap-s); }
 .close__grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--gap-columns); align-items: end; }
 .close__text { display: grid; gap: var(--space-lg); justify-items: start; padding-bottom: var(--section-gap-s); }
 .close h2 { max-width: 20ch; }
-.close__safety { max-width: 52ch; color: var(--color-on-ink); }
-.close__safety strong { color: var(--color-paper); font-weight: 500; }
+.close__safety { max-width: 52ch; color: var(--color-on-deep-2); }
+.close__safety strong { color: var(--color-on-deep); font-weight: 500; }
 .close__screen { justify-self: start; width: 300px; aspect-ratio: auto; height: 480px; border-radius: 28px 28px 0 0; box-shadow: none; }
 
 /* ---------- Footer: letter close ---------- */
