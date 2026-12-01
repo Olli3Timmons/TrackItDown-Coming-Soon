@@ -1,6 +1,5 @@
 import type { Metadata } from "next"
 import Link from "next/link"
-import { CONTACT_EMAIL } from "@/lib/site"
 
 // The app's terms live at /app/terms (generated from the app's own text); this page points there
 export const metadata: Metadata = {
@@ -25,7 +24,7 @@ export default function TermsPage() {
           <Link href="/privacy">privacy notice</Link>.
         </p>
         <p>
-          Questions? Email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
+          Questions? <Link href="/support">Contact us on our support page</Link>.
         </p>
       </article>
       </section>

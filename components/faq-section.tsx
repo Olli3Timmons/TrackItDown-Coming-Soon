@@ -32,7 +32,7 @@ export const faqs = [
   {
     q: "What data will the app collect?",
     // TODO(founder): summarise the app privacy policy (location use, retention) once written
-    a: "The app will have its own privacy policy, published before launch, explaining what it collects and how it uses your location. This website doesn't ask for any personal details.",
+    a: "The app's privacy policy, at trackitdown.co.uk/app/privacy, explains what it collects and how it uses your location. This website only asks for your details if you send us a message.",
   },
   {
     q: "When will the app be available?",

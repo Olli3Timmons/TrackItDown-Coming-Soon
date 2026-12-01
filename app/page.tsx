@@ -19,7 +19,7 @@ const jsonLd = [
     legalName: "Trackitdown Ltd",
     url: SITE,
     logo: `${SITE}/apple-icon.png`,
-    // TODO(founder): add "address" (registered office) and "email" once confirmed
+    // TODO(founder): add "address" (registered office) once confirmed; no email: contact goes through /support
   },
   {
     "@context": "https://schema.org",

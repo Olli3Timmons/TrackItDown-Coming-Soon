@@ -1,47 +1,84 @@
 import type { Metadata } from "next"
-import { SafetyLine } from "@/components/safety-line"
+import Link from "next/link"
+import { faqs } from "@/components/faq-section"
+import { SupportForm } from "@/components/support-form"
 
-// The app's support page: the App Store "Support URL", and the account-deletion link Google Play asks for (#delete-account)
-const SUPPORT_EMAIL = "support@trackitdown.co.uk"
-
+// The app's support page: the App Store "Support URL", and the account-deletion link Google Play asks for
+// (#delete-account: keep that id). Emergencies first, then the ways to get help, then a few of the home page's
+// questions (same source, so they can't drift; the FAQPage JSON-LD stays on the home page only).
+// No address on the page: messages go through the form, which emails them on from the server.
 export const metadata: Metadata = {
   title: "Support",
-  description: "Help with the TrackItDown app, and how to delete your account.",
+  description: "Help with the TrackItDown app, how to delete your account, and common questions.",
   alternates: { canonical: "/support" },
 }
+
+const common = [0, 4, 6, 7].map((i) => faqs[i])
 
 export default function SupportPage() {
   return (
     <main id="top">
-      <section className="legal-page">
-      <article className="mx-auto max-w-2xl px-4 py-16 text-muted-foreground [&_a]:text-link [&_a]:underline [&_h2]:mt-10 [&_h2]:mb-3 [&_h2]:text-xl [&_h2]:font-semibold [&_h2]:text-foreground [&_li]:mt-2 [&_p]:mt-3 [&_p]:leading-relaxed [&_ul]:list-disc [&_ul]:pl-5">
-        <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">Support</h1>
+      <section className="legal-page support">
+        <div className="support__inner">
+          <div className="head">
+            <h1>Support</h1>
+            <p className="lead">Questions about the TrackItDown app, this website or your data? Send us a message.</p>
+          </div>
 
-        <h2>Contact us</h2>
-        <p>
-          In the app, go to You → Contact us. Or email <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>.
-        </p>
+          <aside className="support__urgent" aria-labelledby="urgent-h">
+            <h2 id="urgent-h">Is a vehicle being stolen right now?</h2>
+            <p>
+              <strong>Call 999.</strong>{" "}If it has already been stolen, report it to the police on 101 or on your
+              force&rsquo;s website first. TrackItDown is independent of the police and can&rsquo;t respond to emergencies.
+            </p>
+          </aside>
 
-        <h2 id="delete-account">Delete your account</h2>
-        <p>In the app, go to You → Danger zone → Delete account.</p>
-        <p>
-          Can&apos;t use the app? Email <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>{" "}from the address you
-          signed up with, and we&apos;ll delete it. What is deleted, and what we must keep, is in the{" "}
-          <a href="/app/privacy">privacy policy</a>.
-        </p>
+          <ul className="support__ways">
+            <li className="faq__card">
+              <h2>Contact us</h2>
+              <p>In the app, go to You &rarr; Contact us. Or send us a message here and we&rsquo;ll reply by email.</p>
+              <SupportForm />
+            </li>
+            <li className="faq__card">
+              <h2>Privacy and your data</h2>
+              <p>What the app collects and how it&rsquo;s used.</p>
+              <Link className="link" href="/app/privacy">Read the privacy policy</Link>
+            </li>
+            <li className="faq__card">
+              <h2>Terms and safety rules</h2>
+              <p>The terms for using TrackItDown, and its safety rules.</p>
+              <span className="support__links">
+                <Link className="link" href="/app/terms">Terms of use</Link>
+                <Link className="link" href="/app/safety">Safety rules</Link>
+              </span>
+            </li>
+          </ul>
 
-        <h2>Safety</h2>
-        <p>
-          <SafetyLine />
-        </p>
+          <section className="support__delete" id="delete-account" aria-labelledby="delete-h">
+            <h2 id="delete-h">Delete your account</h2>
+            <p>In the app, go to You &rarr; Danger zone &rarr; Delete account.</p>
+            <p>
+              Can&rsquo;t use the app? Send us a message with the form above, using the email address you signed up
+              with, and we&rsquo;ll delete your account. What is deleted, and what we must keep, is in the{" "}
+              <Link className="link" href="/app/privacy">privacy policy</Link>.
+            </p>
+          </section>
 
-        <h2>Legal</h2>
-        <ul>
-          <li><a href="/app/privacy">Privacy policy</a></li>
-          <li><a href="/app/terms">Terms of use</a></li>
-          <li><a href="/app/safety">Safety rules</a></li>
-        </ul>
-      </article>
+          <section className="support__common" aria-labelledby="common-h">
+            <div className="support__common-head">
+              <h2 id="common-h">Common questions</h2>
+              <Link className="link" href="/#faq">See all questions</Link>
+            </div>
+            <ul className="faq__cards support__cards">
+              {common.map(({ q, a }) => (
+                <li key={q} className="faq__card">
+                  <h3>{q}</h3>
+                  <p>{a}</p>
+                </li>
+              ))}
+            </ul>
+          </section>
+        </div>
       </section>
     </main>
   )
