@@ -7,6 +7,11 @@ const nextConfig = {
   images: {
     unoptimized: true,
   },
+  // The app's own Terms, Privacy policy and Safety rules: generated from the app repo by `npm run legal:export`
+  // into public/app/, served without ".html" (the App Store privacy policy URL is /app/privacy)
+  async rewrites() {
+    return [{ source: "/app/:doc(privacy|terms|safety)", destination: "/app/:doc.html" }]
+  },
 }
 
 export default nextConfig

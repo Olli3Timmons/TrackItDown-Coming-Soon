@@ -3,12 +3,13 @@ import Link from "next/link"
 import { faqs } from "@/components/faq-section"
 import { SupportForm } from "@/components/support-form"
 
-// The support URL for the App Store and Google Play. Emergencies first, then the ways to reach us, then a few of the
-// home page's questions (same source, so they can't drift; the FAQPage JSON-LD stays on the home page only).
-// TODO(founder): if the app has accounts, Google Play needs an account-deletion route; add it here before submitting.
+// The app's support page: the App Store "Support URL", and the account-deletion link Google Play asks for
+// (#delete-account: keep that id). Emergencies first, then the ways to get help, then a few of the home page's
+// questions (same source, so they can't drift; the FAQPage JSON-LD stays on the home page only).
+// No address on the page: messages go through the form, which emails them on from the server.
 export const metadata: Metadata = {
   title: "Support",
-  description: "Get help with TrackItDown: contact us, your data, and common questions.",
+  description: "Help with the TrackItDown app, how to delete your account, and common questions.",
   alternates: { canonical: "/support" },
 }
 
@@ -21,7 +22,7 @@ export default function SupportPage() {
         <div className="support__inner">
           <div className="head">
             <h1>Support</h1>
-            <p className="lead">Questions about TrackItDown, this website or your data? Send us a message.</p>
+            <p className="lead">Questions about the TrackItDown app, this website or your data? Send us a message.</p>
           </div>
 
           <aside className="support__urgent" aria-labelledby="urgent-h">
@@ -34,21 +35,34 @@ export default function SupportPage() {
 
           <ul className="support__ways">
             <li className="faq__card">
-              <h2>Email us</h2>
-              <p>Send us a message about the app, this website or your data, and we&rsquo;ll reply by email.</p>
+              <h2>Contact us</h2>
+              <p>In the app, go to You &rarr; Contact us. Or send us a message here and we&rsquo;ll reply by email.</p>
               <SupportForm />
             </li>
             <li className="faq__card">
               <h2>Privacy and your data</h2>
-              <p>What we collect, and how to ask us to see or delete it.</p>
-              <Link className="link" href="/privacy">Read the privacy notice</Link>
+              <p>What the app collects and how it&rsquo;s used.</p>
+              <Link className="link" href="/app/privacy">Read the privacy policy</Link>
             </li>
             <li className="faq__card">
-              <h2>Terms of use</h2>
-              <p>The terms for using this website, and the app once it launches.</p>
-              <Link className="link" href="/terms">Read the terms</Link>
+              <h2>Terms and safety rules</h2>
+              <p>The terms for using TrackItDown, and its safety rules.</p>
+              <span className="support__links">
+                <Link className="link" href="/app/terms">Terms of use</Link>
+                <Link className="link" href="/app/safety">Safety rules</Link>
+              </span>
             </li>
           </ul>
+
+          <section className="support__delete" id="delete-account" aria-labelledby="delete-h">
+            <h2 id="delete-h">Delete your account</h2>
+            <p>In the app, go to You &rarr; Danger zone &rarr; Delete account.</p>
+            <p>
+              Can&rsquo;t use the app? Send us a message with the form above, using the email address you signed up
+              with, and we&rsquo;ll delete your account. What is deleted, and what we must keep, is in the{" "}
+              <Link className="link" href="/app/privacy">privacy policy</Link>.
+            </p>
+          </section>
 
           <section className="support__common" aria-labelledby="common-h">
             <div className="support__common-head">
