@@ -2,7 +2,6 @@ import { LAUNCHED, MAIN_ACTION, platformsFor } from "@/lib/store"
 import Image from "next/image"
 import Link from "next/link"
 import { SafetyLine } from "@/components/safety-line"
-import { CONTACT_EMAIL } from "@/lib/site"
 
 // The close and the footer, shared with /download, /privacy and /terms. The close is the job (try): an ink band with
 // the platforms and a neighbour's lock screen as the alert lands (drawn in code);
@@ -12,7 +11,7 @@ const links = [
   { href: "/#how-it-works", label: "How it works" },
   { href: "/#safety", label: "Safety rules" },
   { href: "/#faq", label: "FAQ" },
-  { href: `mailto:${CONTACT_EMAIL}`, label: "Email us" },
+  { href: "/support", label: "Contact us" },
   { href: "/privacy", label: "Privacy" },
   { href: "/terms", label: "Terms" },
 ]

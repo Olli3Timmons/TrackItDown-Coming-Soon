@@ -3,6 +3,6 @@ import { LAUNCHED } from "@/lib/store"
 
 // /download joins once it links to the stores (before launch it is noindex)
 export default function sitemap(): MetadataRoute.Sitemap {
-  const pages = ["", "/privacy", ...(LAUNCHED ? ["/download"] : [])]
+  const pages = ["", "/privacy", "/support",...(LAUNCHED ? ["/download"] : [])]
   return pages.map((p) => ({ url: `https://www.trackitdown.co.uk${p}` }))
 }
