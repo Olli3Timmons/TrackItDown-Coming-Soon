@@ -52,11 +52,12 @@ Rewrite for voice if you like, but keep every fact and add none:
 ## Claims you must NOT make
 - No police partnership, endorsement or "working with the police", and no police imagery, livery,
   blue-and-yellow Battenburg patterns or badges. It must never look official.
-- No launch date, price or "free".
+- No launch date or "free".
 - No statistics, user counts, recovery rates, "thousands of eyes", testimonials or press logos. None exist.
 - No social media links. There are none.
-- Nothing about how rewards are paid.
-- No invented app features. The app does exactly: report (photos, last known location, optional reward),
+- Owner decision, 2026-12-07: the site states the reward range, the listing fee and how rewards are paid. The facts
+  come from `public/app/terms.html`; change both together. No other prices.
+- No invented app features. The app does exactly: report (photos, last known location, a reward or a listing fee),
   nearby alerts, sightings (optionally anonymous) and a sightings map.
 
 ## Visuals
