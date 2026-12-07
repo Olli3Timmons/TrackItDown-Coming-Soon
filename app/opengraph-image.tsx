@@ -6,7 +6,7 @@ export const size = { width: 1200, height: 630 }
 export const contentType = "image/png"
 
 // The site tokens (app/tokens.css) in hex, because the image renderer cannot read CSS custom properties
-const token = { paper: "#080808", ink: "#f2f2f2", muted: "#a6a6a6", accent: "#ffd21c", tile: "#000000" }
+const token = { paper: "#17191c", ink: "#f2f2f0", muted: "#a7adb4", accent: "#f28a57", tile: "#0c0d0e" }
 
 // Link preview for WhatsApp, Facebook, X etc. Rendered at build time.
 export default function OpengraphImage() {

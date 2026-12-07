@@ -186,7 +186,7 @@ a.store:active { transform: translateY(1px); }
 .chapter__text p { max-width: 34ch; font-size: var(--text-lead); line-height: 1.45; color: var(--color-ink-2); }
 /* A tinted panel per step: the screen is drawn large and runs off the bottom, so its upper part (what matters) fills the
    panel. The tint is solid, so while sticky each stage still covers the one below. */
-.chapter__stage { --pad: clamp(24px, 6%, 96px); grid-column: 2; grid-row: var(--row) / -1; align-self: start; position: sticky; top: calc((100dvh - var(--stage-h)) / 2); display: flex; justify-content: flex-start; align-items: flex-end; height: var(--stage-h); padding: var(--space-xl) 0 0 var(--pad); border-radius: 32px; background: var(--color-accent); overflow: hidden; }
+.chapter__stage { --pad: clamp(24px, 6%, 96px); grid-column: 2; grid-row: var(--row) / -1; align-self: start; position: sticky; top: calc((100dvh - var(--stage-h)) / 2); display: flex; justify-content: flex-start; align-items: flex-end; height: var(--stage-h); padding: var(--space-xl) 0 0 var(--pad); border-radius: 32px; background: var(--color-panel); overflow: hidden; }
 .chapter__stage .screen { width: min(420px, 62%); height: 100%; aspect-ratio: auto; border: 8px solid var(--color-deep); border-bottom: 0; border-radius: 44px 44px 0 0; box-shadow: none; }
 /* The dark header bar belongs to the hero's report card alone; the step cards are plain */
 .moment__card .entry__head { padding-bottom: 0; background: none; color: var(--color-muted); font-size: var(--text-xs); }
@@ -239,10 +239,10 @@ a.store:active { transform: translateY(1px); }
 .feature { display: grid; grid-template-rows: 220px auto; border-radius: 24px; background: var(--color-paper-2); box-shadow: var(--shadow-card); overflow: hidden; }
 .feature__text { display: grid; gap: var(--space-xs); align-content: start; padding: var(--space-lg); }
 .feature__text p { color: var(--color-ink-2); }
-.art { background: var(--color-accent); overflow: hidden; }
+.art { background: var(--color-panel); overflow: hidden; }
 
 /* The light band: the same tokens, re-pointed, so everything inside reads as on paper */
-.section--light { color-scheme: light; --color-paper: oklch(93% 0.095 95); --color-paper-2: oklch(99% 0.008 95); --color-ink: oklch(13% 0 0); --color-ink-2: oklch(28% 0 0); --color-muted: oklch(38% 0 0); --color-rule: oklch(13% 0 0 / 0.16); --color-accent: oklch(13% 0 0); --color-accent-ink: oklch(99% 0 0); --color-focus: oklch(13% 0 0); --shadow-card: 0 0 0 1px var(--color-rule); background: var(--color-paper); color: var(--color-ink); }
+.section--light { color-scheme: light; --color-paper: #ecedee; --color-paper-2: #f8f9f9; --color-ink: #141517; --color-ink-2: #343537; --color-muted: #505153; --color-rule: #c9cacc; --color-accent: #141517; --color-accent-ink: #ecedee; --color-focus: #141517; --shadow-card: 0 0 0 1px var(--color-rule); background: var(--color-paper); color: var(--color-ink); }
 .sides { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-md); }
 .side, .money { padding: var(--space-xl); border-radius: 24px; background: var(--color-paper-2); box-shadow: var(--shadow-card); }
 .side h3 { margin-bottom: var(--space-md); font-size: var(--text-2xl); }
@@ -420,7 +420,7 @@ a.store:active { transform: translateY(1px); }
 main:has(.legal-page--download, .support) + footer .close { display: none; }
 
 /* ---------- Route line beside How it works ----------
-   A grey track with a dashed yellow route over it, and a stop at each step: the hero map's route, down the page. Where
+   A grey track with a dashed orange route over it, and a stop at each step: the hero map's route, down the page. Where
    the browser can tie it to scrolling it fills to the middle of the screen; elsewhere, and with reduced motion, it
    simply shows in full. */
 .chapter { position: relative; padding-left: var(--space-xl); view-timeline-name: --route; }
