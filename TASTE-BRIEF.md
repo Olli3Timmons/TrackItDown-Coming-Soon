@@ -63,6 +63,9 @@ Rewrite for voice if you like, but keep every fact and add none:
   tracking, and others see a rough last-seen location unless it was a street or car park. No photo of the founder.
 
 ## Visuals
+- Owner decision, 2026-12-07: **black and yellow**. Neutral blacks, one warm yellow, pale yellow for the light band. No
+  blue anywhere (with yellow it reads as police livery), no diagonal stripes, chevrons or checks. Yellow is never text
+  or a focus ring on a light or yellow background. This replaces the palette advice below.
 - **Lead with the app's UI, not stock photography.** The four phone screens in `public/images/app/`
   (`hero`, `step-1`, `step-2`, `step-3`, 600×1172 WebP) are skeleton placeholders. Real screenshots will
   overwrite those same paths later, so keep using those files and paths in phone frames

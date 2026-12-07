@@ -5,8 +5,8 @@ export const alt = "TrackItDown: stolen vehicle? Let your area look out."
 export const size = { width: 1200, height: 630 }
 export const contentType = "image/png"
 
-// The Furrow tokens (app/tokens.css) in hex, because the image renderer cannot read CSS custom properties
-const token = { paper: "#14120e", ink: "#eeebe8", muted: "#a8a29c", accent: "#f2895a", tile: "#0c0a08" }
+// The site tokens (app/tokens.css) in hex, because the image renderer cannot read CSS custom properties
+const token = { paper: "#080808", ink: "#f2f2f2", muted: "#a6a6a6", accent: "#ffd21c", tile: "#000000" }
 
 // Link preview for WhatsApp, Facebook, X etc. Rendered at build time.
 export default function OpengraphImage() {
