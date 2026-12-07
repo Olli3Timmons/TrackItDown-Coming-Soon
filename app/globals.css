@@ -195,11 +195,18 @@ a.store:active { transform: translateY(1px); }
     @keyframes chapter-focus { 0% { opacity: 0.55; } 30%, 70% { opacity: 1; } 100% { opacity: 0.55; } }
   }
 }
-.screen { flex-shrink: 0; width: 260px; aspect-ratio: 600 / 1172; border-radius: 28px; box-shadow: var(--shadow-card); }
+.screen { flex-shrink: 0; width: 260px; aspect-ratio: 660 / 1434; border-radius: 28px; box-shadow: var(--shadow-card); }
 .screen > img { object-position: top; }
-.moment__card { position: relative; z-index: 2; flex-shrink: 0; width: 300px; margin-left: calc(-1 * var(--space-2xl)); margin-top: var(--space-3xl); }
-/* The alert arrives near the top of the phone, as a notification does */
-.moment__card--alert { align-self: flex-start; }
+.moment__card { position: relative; z-index: 2; width: 300px; min-width: 220px; margin-left: calc(-1 * var(--space-3xl)); margin-top: var(--space-3xl); }
+/* With room to spare the card stands beside the phone, so it hides none of the screen */
+@media (min-width: 80rem) { .moment__card { margin-left: var(--space-md); } }
+.chapter__note { font-size: var(--text-sm); color: var(--color-muted); }
+/* Beside the pinned phone: the alert arrives near the top, as a notification does; the report card sits low, clear of
+   the reward screen's words. Stacked, both stay centred like the others. */
+@media (min-width: 60.01rem) {
+  .moment__card--alert { align-self: flex-start; }
+  .moment__card--report { align-self: flex-end; }
+}
 .switch.is-checked { background: var(--color-green); }
 .switch.is-checked .switch__knob { transform: translateX(20px); }
 
@@ -360,7 +367,7 @@ a.store:active { transform: translateY(1px); }
   .chapter__text, .chapter__stage { grid-column: auto; grid-row: auto; }
   .chapter__stage { position: static; height: auto; flex-direction: column; padding: 0; }
   .chapter__stage .screen { width: min(280px, 100%); height: auto; }
-  .moment__card { width: min(320px, 100%); margin: calc(-1 * var(--space-3xl)) 0 0; }
+  .moment__card { width: min(320px, 100%); margin: calc(-1 * var(--space-2xl)) 0 0; }
   .letter__links { grid-template-columns: minmax(0, 1fr); }
   .close__text { padding-bottom: 0; }
   .lock { height: 360px; justify-self: center; }

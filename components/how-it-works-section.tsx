@@ -9,27 +9,32 @@ import { StoreButtons } from "@/components/store-buttons"
 // one phone stays pinned and cross-fades as each text crosses the middle; on phones the stages stack and each plays once
 // as it arrives. The server HTML is complete: without script, or with reduced motion, every card is simply drawn and the
 // wide layout slides each stage over the last (CSS sticky).
-// The screens are public/images/app/step-N.webp, placeholders until the real screenshots land at the same paths.
+// The screens are public/images/app/step-N.webp, real app screenshots (660 x 1434) holding example data. Replace one by
+// overwriting its file, and keep its card and alt text in step with what the screen shows.
 const steps = [
   {
     key: "report",
     title: "Report your vehicle",
     text: "Add photos and where it was last seen. Offer a reward of £100 to £10,000, or pay a £5 listing fee for 15 days.",
+    alt: "The app's Set a reward screen, set to £500",
   },
   {
     key: "alert",
     title: "People nearby get an alert",
-    text: "If they spot your vehicle, they can report it from where they are.",
+    text: "They see your vehicle, its number plate and any reward.",
+    alt: "The app's list of stolen vehicles nearby, each with a photo, number plate and reward",
   },
   {
     key: "sighting",
-    title: "Someone sends a sighting",
-    text: "Where and when they saw it, from a safe distance. They can stay anonymous.",
+    title: "Someone spots it",
+    text: "A map shows the stolen vehicles around them. They send you a sighting from a safe distance, and can stay anonymous.",
+    alt: "The app's map of stolen vehicles in an area, marked by reward",
   },
   {
-    key: "map",
-    title: "Follow the sightings",
-    text: "Every sighting appears on a live map you can share with the police.",
+    key: "inbox",
+    title: "You hear about it",
+    text: "Every sighting appears on a live map you can share with the police. Don’t go to the vehicle yourself.",
+    alt: "The app's inbox, with notifications that someone spotted your vehicle",
   },
 ]
 
@@ -41,7 +46,7 @@ function StepCard({ step }: { step: string }) {
         <dl className="entry__cells entry__cells--stack">
           <div><dt>Photos</dt><dd>3 added</dd></div>
           <div><dt>Last known location</dt><dd>Pinned on the map</dd></div>
-          <div><dt>Reward</dt><dd className="num">£250</dd></div>
+          <div><dt>Reward</dt><dd className="num">£500</dd></div>
         </dl>
       </div>
     )
@@ -50,7 +55,7 @@ function StepCard({ step }: { step: string }) {
       <div className="entry entry--note">
         <p className="entry__app">TrackItDown</p>
         <p className="entry__title">Stolen vehicle reported near you</p>
-        <p>Grey estate, last seen at <span className="num">21:40</span>. Seen it? Report a sighting.</p>
+        <p>Red Toyota Aygo, last seen near Watford. Seen it? Report a sighting.</p>
       </div>
     )
   if (step === "sighting")
@@ -76,7 +81,7 @@ function StepCard({ step }: { step: string }) {
         <li><span className="num">22:48</span> Heading east</li>
         <li><span className="num">23:05</span> By the river</li>
       </ul>
-      <p className="entry__foot">Share this map with the police</p>
+      <p className="entry__foot">Share them with the police</p>
     </div>
   )
 }
@@ -129,6 +134,7 @@ export function HowItWorksSection() {
         <div className="head">
           <h2 id="steps-h">From report to sighting</h2>
           <p className="lead">Works anywhere in the UK, including Scotland and Northern Ireland.</p>
+          <p className="chapter__note">Screens show example data.</p>
         </div>
 
         <ol className="chapter" ref={list}>
@@ -141,8 +147,8 @@ export function HowItWorksSection() {
                 <p>{s.text}</p>
               </div>
               <div className="chapter__stage">
-                <div className="screen" data-slot={`step-${i + 1}`} data-kind="product" data-alt={`The app's ${s.key} screen`}>
-                  <Image src={`/images/app/step-${i + 1}.webp`} alt={`Step ${i + 1} in the TrackItDown app: ${s.title.toLowerCase()}`} width={600} height={1172} />
+                <div className="screen" data-slot={`step-${i + 1}`} data-kind="product" data-alt={s.alt}>
+                  <Image src={`/images/app/step-${i + 1}.webp`} alt={s.alt} width={660} height={1434} />
                 </div>
                 <div className={`moment__card moment__card--${s.key}`} aria-hidden="true"><StepCard step={s.key} /></div>
               </div>
