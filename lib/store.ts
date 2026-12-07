@@ -1,7 +1,7 @@
-// The app is app-only and both stores go live at launch. Until then both links stay null: the site's main action is
-// "See how it works" and no store link or badge appears anywhere (Apple and Google license their badges for listed apps).
-// TODO(founder): at launch, paste the two store listing URLs here. That one change switches the nav, hero and close to
-// "Get the app" (-> /download), flips the "coming soon" lines, and turns on /download's store links and phone redirect.
+// The app is app-only and both stores go live at launch. Until then both links stay null: the store buttons say
+// "coming soon" and open /download. They are our own design: Apple and Google license their badges for listed apps.
+// TODO(founder): at launch, paste the two store listing URLs here. That one change points the store buttons at the
+// stores, adds "Get the app" to the nav, and turns on /download's store links and phone redirect.
 export const STORE_URLS: { ios: string | null; android: string | null } = { ios: null, android: null }
 
 export const LAUNCHED = Boolean(STORE_URLS.ios || STORE_URLS.android)
@@ -16,6 +16,16 @@ export function platformsFor(urls: typeof STORE_URLS = STORE_URLS): string {
 export const MAIN_ACTION = LAUNCHED
   ? { label: "Get the app", href: "/download" }
   : { label: "See how it works", href: "/#how-it-works" }
+
+// The two store buttons. Before launch both open /download, which says the app isn't out. If one store lists first, the
+// other stops linking: /download would send that phone to the wrong store.
+export function storeButtons(urls: typeof STORE_URLS = STORE_URLS) {
+  const soon = urls.ios || urls.android ? null : "/download"
+  return [
+    { name: "App Store", lead: urls.ios ? "Download on the" : "Coming soon to the", href: urls.ios ?? soon },
+    { name: "Google Play", lead: urls.android ? "Get it on" : "Coming soon to", href: urls.android ?? soon },
+  ]
+}
 
 // The store for a visitor's device from its user agent; null on a desktop or an unknown device (the page shows both).
 // shortcut: user-agent sniffing; iPadOS reports itself as a Mac, so iPads get the both-stores page, which still works.
