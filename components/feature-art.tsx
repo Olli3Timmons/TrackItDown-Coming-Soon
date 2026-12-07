@@ -1,6 +1,6 @@
 import type { CSSProperties, ReactNode } from "react"
 
-// The six drawings in "More in the app", in ink: bold outlines, white shapes, one yellow touch on a yellow card. Each is
+// The six drawings in "More in the app", in ink: bold outlines, white shapes, one orange touch on a grey card. Each is
 // drawn finished; app/feature-art.css redraws it line by line when its card is hovered. The vehicle is generic: no badge,
 // no plate, no people. Nothing here may show a feature the app doesn't have (no car followed along a route, no location
 // dot that moves with someone).

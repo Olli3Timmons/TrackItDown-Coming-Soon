@@ -9,14 +9,13 @@
   --color-error: oklch(52% 0.19 27); --color-success: oklch(50% 0.12 150);
   --container: 1440px; --gutter: 64px; --gap-columns: 32px; --section-gap-s: 120px; --section-gap: 144px; --section-gap-l: 176px;
   --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky: 200; --z-sticky-nav: 300; --z-modal: 400; --z-toast: 500; --z-tooltip: 600;
-  /* Black and yellow (owner, 2026-12-07). Neutral blacks and greys, one warm yellow. No blue anywhere: with yellow it
-     reads as police livery. */
-  --color-paper: oklch(13% 0 0); --color-paper-2: oklch(19% 0 0); --color-paper-3: oklch(16.5% 0 0); --color-deep: oklch(8% 0 0); --color-on-deep: oklch(96% 0 0); --color-on-deep-2: oklch(80% 0 0); --color-water-soft: oklch(27% 0 0); --color-road: oklch(33% 0 0); --color-land: oklch(19% 0 0); --color-block: oklch(23% 0 0); --color-road-main: oklch(43% 0 0);
-  --color-ink: oklch(96% 0 0); --color-ink-2: oklch(86% 0 0); --color-muted: oklch(72% 0 0); --color-rule: oklch(30% 0 0);
-  --color-accent: oklch(87% 0.175 92); --color-accent-ink: oklch(13% 0 0); --color-accent-soft: oklch(27% 0.05 92); --color-focus: oklch(87% 0.175 92);
-  --color-green-soft: oklch(24% 0.025 92);
-  --color-contour: oklch(55% 0 0); --color-water: oklch(62% 0 0); --color-hedge: oklch(48% 0.04 92);
-  --color-grid: oklch(27% 0 0); --color-grid-strong: oklch(38% 0 0); --color-sheet: oklch(26% 0 0);
+  /* Graphite and orange (owner, 2026-12-07). Cool charcoal, one soft orange, grey panels behind drawings and screens. */
+  --color-paper: #17191c; --color-paper-2: #23262b; --color-paper-3: #1d2024; --color-deep: #0c0d0e; --color-on-deep: #f2f2f0; --color-on-deep-2: #a7adb4; --color-water-soft: #2b2d2f; --color-road: #36373a; --color-land: #1e2125; --color-block: #2d3035; --color-road-main: #4c4d4f;
+  --color-ink: #f2f2f0; --color-ink-2: #d1d1d0; --color-muted: #a7adb4; --color-rule: #36373a;
+  --color-accent: #f28a57; --color-accent-ink: #1f0e05; --color-accent-soft: #3e2d27; --color-focus: #f28a57; --color-panel: #c5c9ce;
+  --color-green-soft: #362924;
+  --color-contour: #70757c; --color-water: #a7adb4; --color-hedge: #a7adb4;
+  --color-grid: #2b2d2f; --color-grid-strong: #3c3e40; --color-sheet: #36373a;
   --font-display: var(--font-rh-display), "Red Hat Display", ui-sans-serif, sans-serif; --font-body: var(--font-rh-text), "Red Hat Text", ui-sans-serif, system-ui, sans-serif;
   --font-outlier: var(--font-rh-mono), "Red Hat Mono", ui-monospace, monospace;
   --radius-card: 10px; --radius-entry: 14px; --radius-pill: 6px; --rule-hair: 1px;
