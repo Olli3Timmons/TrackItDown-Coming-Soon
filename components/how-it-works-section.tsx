@@ -15,7 +15,7 @@ const steps = [
   {
     key: "report",
     title: "Report your vehicle",
-    text: "Add photos and where it was last seen. Offer a reward of £100 to £10,000, or pay a £5 listing fee for 15 days.",
+    text: "Add photos and where it was last seen. Offer a reward of £100 to £10,000, plus a platform fee of 1.5% and 20p, or pay £5.28 to list it for 15 days.",
     alt: "The app's Set a reward screen, set to £500",
   },
   {
