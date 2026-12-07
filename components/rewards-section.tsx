@@ -15,7 +15,7 @@ const sides = [
   {
     title: "You’ve spotted one",
     steps: [
-      "Stay where you’re safe. Never approach, follow or confront anyone.",
+      "Stay where you’re safe. Never approach or follow the vehicle, or confront anyone.",
       "Send where and when you saw it. Add a photo only if you can take one safely.",
       "If the owner credits your sighting, you get 95% of any reward.",
       "To be paid, you pass identity checks with Stripe, our payment provider.",

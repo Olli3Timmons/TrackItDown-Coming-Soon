@@ -21,7 +21,7 @@ const lists = [
     key: "dont",
     head: "Don’t",
     rules: [
-      "Approach, follow or confront anyone.",
+      "Approach or follow the vehicle, or confront anyone.",
       "Try to stop, block or take back a vehicle.",
       "Go onto private property for a closer look.",
       "Post a sighting on social media or in group chats.",
