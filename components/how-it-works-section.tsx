@@ -146,7 +146,7 @@ export function HowItWorksSection() {
                 <h3>{s.title}</h3>
                 <p>{s.text}</p>
               </div>
-              <div className={`chapter__stage chapter__stage--${s.key}`}>
+              <div className="chapter__stage">
                 <div className="screen" data-slot={`step-${i + 1}`} data-kind="product" data-alt={s.alt}>
                   <Image src={`/images/app/step-${i + 1}.webp`} alt={s.alt} width={880} height={1912} />
                 </div>

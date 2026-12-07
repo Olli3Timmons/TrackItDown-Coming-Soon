@@ -74,7 +74,7 @@ export function FeaturesSection() {
         <ul className="features" ref={list}>
           {features.map((f) => (
             <li key={f.key} className="feature">
-              <div className={`art art--${f.key}`} aria-hidden="true"><f.Art /></div>
+              <div className="art" aria-hidden="true"><f.Art /></div>
               <div className="feature__text">
                 <h3>{f.title}</h3>
                 <p>{f.text}</p>

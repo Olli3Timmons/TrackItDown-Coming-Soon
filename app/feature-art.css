@@ -7,8 +7,8 @@
 .ln--thin { stroke-width: 1.8; }
 .ln--white { fill: var(--scene-white); }
 .ln--accent-fill { fill: var(--color-accent); }
-.ln--accent { stroke: var(--color-accent); stroke-width: 4.5; }
-.ln--veil { fill: color-mix(in oklab, var(--color-accent) 22%, transparent); }
+.ln--accent { stroke: var(--color-deep); stroke-width: 4.5; }
+.ln--veil { fill: color-mix(in oklab, var(--color-deep) 14%, transparent); }
 
 .scene__road { fill: none; stroke: var(--scene-white); stroke-width: 18; }
 .scene__chip { fill: var(--color-deep); }
@@ -24,7 +24,7 @@
 .scene__arrow { fill: var(--color-deep); }
 .scene__arrow--off { fill: color-mix(in oklab, var(--color-deep) 35%, var(--scene-white)); }
 .scene__name { fill: var(--color-muted); }
-.ln.scene__button { fill: var(--color-accent); }
+.ln.scene__button { fill: var(--scene-white); }
 
 /* How each drawing rests when its redraw shows a passing part */
 .a-pin, .a-during, .a-open, .a-name { opacity: 0; }
