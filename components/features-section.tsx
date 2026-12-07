@@ -48,6 +48,16 @@ const features = [
 export function FeaturesSection() {
   const list = useRef<HTMLUListElement>(null)
 
+  // The row can be reached by keyboard only while it actually scrolls (phone widths)
+  useEffect(() => {
+    const ul = list.current
+    if (!ul) return
+    const set = () => (ul.scrollWidth > ul.clientWidth ? ul.setAttribute("tabindex", "0") : ul.removeAttribute("tabindex"))
+    set()
+    window.addEventListener("resize", set)
+    return () => window.removeEventListener("resize", set)
+  }, [])
+
   useEffect(() => {
     if (!list.current || !window.matchMedia("(hover: none)").matches) return
     const observer = new IntersectionObserver(
@@ -71,7 +81,8 @@ export function FeaturesSection() {
           <h2 id="features-h">More in the app</h2>
           <p className="lead">Built so people can help without giving much away.</p>
         </div>
-        <ul className="features" ref={list}>
+        {/* role="list": Safari drops list semantics when the bullets are removed */}
+        <ul className="features" ref={list} role="list" aria-labelledby="features-h">
           {features.map((f) => (
             <li key={f.key} className="feature">
               <div className="art" aria-hidden="true"><f.Art /></div>
@@ -82,6 +93,7 @@ export function FeaturesSection() {
             </li>
           ))}
         </ul>
+        <p className="features__hint" aria-hidden="true">Swipe to see all {features.length}.</p>
       </div>
     </section>
   )

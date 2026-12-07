@@ -418,3 +418,38 @@ a.store:active { transform: translateY(1px); }
 
 /* /download already says the app is coming, so the shared close band would only repeat it; /support stays a plain help page */
 main:has(.legal-page--download, .support) + footer .close { display: none; }
+
+/* ---------- Route line beside How it works ----------
+   A grey track with a dashed yellow route over it, and a stop at each step: the hero map's route, down the page. Where
+   the browser can tie it to scrolling it fills to the middle of the screen; elsewhere, and with reduced motion, it
+   simply shows in full. */
+.chapter { position: relative; padding-left: var(--space-xl); view-timeline-name: --route; }
+.chapter::before, .chapter::after { content: ""; position: absolute; top: 0; bottom: 0; left: 4px; width: 2px; pointer-events: none; }
+.chapter::before { background: var(--color-grid); }
+.chapter::after { background: repeating-linear-gradient(var(--color-accent) 0 8px, transparent 8px 14px); }
+.chapter__num { position: relative; }
+.chapter__num::before { content: ""; position: absolute; top: 50%; left: calc(5px - var(--space-xl)); width: 12px; height: 12px; translate: -50% -50%; border: 2px solid var(--color-accent); border-radius: 50%; background: var(--color-paper); z-index: 1; }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .chapter::after { animation: route linear both; animation-timeline: --route; animation-range: cover 50vh cover calc(100% - 50vh); }
+    @keyframes route { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
+  }
+}
+@media (max-width: 60rem) {
+  .chapter { padding-left: var(--space-lg); }
+  .chapter__num::before { left: calc(5px - var(--space-lg)); }
+}
+
+/* ---------- More in the app: a swipe row on phones ----------
+   The next card peeks in, so there is visibly more to see. */
+.features__hint { display: none; }
+@media (max-width: 40rem) {
+  .features { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: calc(-1 * var(--gutter)); padding: 2px var(--gutter) var(--space-sm); scroll-padding-inline: var(--gutter); }
+  .features:focus-visible { outline-offset: -2px; }
+  .feature { flex: 0 0 85%; scroll-snap-align: start; }
+  .features__hint { display: block; margin-top: var(--space-sm); font-size: var(--text-sm); color: var(--color-muted); }
+}
+
+/* ---------- /download: a faint street grid, fading out from the words ---------- */
+.legal-page--download { position: relative; isolation: isolate; min-height: 70vh; padding-bottom: var(--space-3xl); }
+.legal-page--download::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background-image: linear-gradient(var(--color-grid) 1px, transparent 1px), linear-gradient(90deg, var(--color-grid) 1px, transparent 1px); background-size: 48px 48px; background-position: center top; -webkit-mask-image: radial-gradient(70% 70% at 50% 35%, black 20%, transparent); mask-image: radial-gradient(70% 70% at 50% 35%, black 20%, transparent); }
