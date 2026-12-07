@@ -28,6 +28,7 @@
 @import 'tailwindcss';
 @import "./tokens.css";
 @import "./base.css";
+@import "./feature-art.css";
 
 /* The shadcn kit in components/ui is unused; scanning it shipped focus-outline-removing rules. Delete this line if you start using it. */
 @source not '../components/ui';
@@ -242,19 +243,7 @@ a.store:active { transform: translateY(1px); }
 .feature { display: grid; grid-template-rows: 220px auto; border-radius: 24px; background: var(--color-paper-2); box-shadow: var(--shadow-card); overflow: hidden; }
 .feature__text { display: grid; gap: var(--space-xs); align-content: start; padding: var(--space-lg); }
 .feature__text p { color: var(--color-ink-2); }
-.art { display: grid; place-items: center; padding: var(--space-lg); background: var(--tint); font-size: var(--text-sm); overflow: hidden; }
-.art__chat, .art__route { display: grid; gap: var(--space-sm); width: min(280px, 100%); }
-.art__chat span, .art__chip, .art__row { padding: var(--space-sm) var(--space-md); border-radius: 18px; background: var(--color-deep); color: var(--color-on-deep); }
-.art__chat span { justify-self: start; border-bottom-left-radius: 4px; }
-.art__chat span + span { justify-self: end; border-radius: 18px 18px 4px 18px; background: var(--color-paper-2); }
-.art__rings, .art__blur { display: grid; place-items: center; width: 168px; aspect-ratio: 1; border-radius: 50%; white-space: nowrap; }
-.art__rings { background: repeating-radial-gradient(closest-side, transparent 0 28px, color-mix(in oklab, var(--color-deep) 30%, transparent) 28px 30px); }
-.art__blur { background: radial-gradient(closest-side, color-mix(in oklab, var(--color-deep) 55%, transparent), transparent); }
-.art__row { display: grid; gap: var(--space-3xs); width: min(260px, 100%); }
-.art__row span { color: var(--color-on-deep-2); font-size: var(--text-xs); }
-.art__route .art__chip { justify-self: start; }
-.art__route .art__chip:nth-child(2) { justify-self: center; }
-.art__route .art__chip:nth-child(3) { justify-self: end; }
+.art { background: var(--tint); overflow: hidden; }
 
 /* The light band: the same tokens, re-pointed, so everything inside reads as on paper */
 .section--light { color-scheme: light; --color-paper: oklch(94% 0.014 85); --color-paper-2: oklch(99% 0.004 85); --color-ink: oklch(22% 0.012 60); --color-ink-2: oklch(36% 0.012 60); --color-muted: oklch(46% 0.015 60); --color-rule: oklch(86% 0.015 85); --color-focus: oklch(52% 0.16 40); --shadow-card: 0 0 0 1px var(--color-rule); background: var(--color-paper); color: var(--color-ink); }

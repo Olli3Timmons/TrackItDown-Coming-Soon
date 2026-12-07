@@ -1,0 +1,57 @@
+/* The ink drawings in "More in the app" (components/feature-art.tsx) */
+.scene { --scene-white: oklch(99% 0.004 85); display: block; width: 100%; height: 100%; overflow: visible; }
+
+/* Line widths are in the drawing's own units. Don't use vector-effect: non-scaling-stroke here: it breaks the dash maths
+   the redraw relies on. */
+.ln { fill: none; stroke: var(--color-deep); stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; }
+.ln--thin { stroke-width: 1.8; }
+.ln--white { fill: var(--scene-white); }
+.ln--accent-fill { fill: var(--color-accent); }
+.ln--accent { stroke: var(--color-accent); stroke-width: 4.5; }
+.ln--veil { fill: color-mix(in oklab, var(--color-accent) 22%, transparent); }
+
+.scene__road { fill: none; stroke: var(--scene-white); stroke-width: 18; }
+.scene__chip { fill: var(--color-deep); }
+.scene__reply { fill: var(--scene-white); stroke: var(--color-deep); stroke-width: 2.8; }
+.scene__text { fill: var(--scene-white); font: 600 14px var(--font-body); }
+.scene__text--dark { fill: var(--color-deep); }
+.scene__text--soft { fill: var(--color-on-deep-2); font-weight: 400; }
+.scene__text--quiet { fill: color-mix(in oklab, var(--color-deep) 70%, var(--scene-white)); font-weight: 400; font-size: 13px; }
+.scene__text--time { font: 500 12px var(--font-outlier); }
+.scene__dot { fill: var(--color-deep); }
+.scene__on { fill: var(--color-accent); stroke: var(--color-deep); stroke-width: 2.8; }
+.scene__off { fill: var(--scene-white); stroke: var(--color-deep); stroke-width: 2.8; }
+.scene__arrow { fill: var(--color-deep); }
+.scene__arrow--off { fill: color-mix(in oklab, var(--color-deep) 35%, var(--scene-white)); }
+.scene__name { fill: var(--color-muted); }
+.ln.scene__button { fill: var(--color-accent); }
+
+/* How each drawing rests when its redraw shows a passing part */
+.a-pin, .a-during, .a-open, .a-name { opacity: 0; }
+.a-sharp { opacity: 0.55; }
+
+/* The redraw: while the card is hovered, or once as it scrolls into view on touch screens (.is-on). Lines draw on, their
+   fills follow, labels fade in. The dash is set only here and every keyframe ends where the drawing rests, so without
+   motion the finished drawing simply shows. */
+@media (prefers-reduced-motion: no-preference) {
+  .feature:is(:hover, .is-on) .draw { stroke-dasharray: 1 2; animation: art-draw 900ms var(--ease-in-out) var(--d, 0ms) backwards; }
+  .feature:is(:hover, .is-on) .draw:is(.ln--white, .ln--accent-fill, .ln--veil) { animation: art-draw 900ms var(--ease-in-out) var(--d, 0ms) backwards, art-wash 350ms ease-out calc(var(--d, 0ms) + 700ms) backwards; }
+  .feature:is(:hover, .is-on) .a-pop { animation: art-pop 500ms var(--ease-out) var(--d, 0ms) backwards; }
+  .feature:is(:hover, .is-on) .a-during { animation: art-during 900ms linear var(--d, 0ms); }
+  .feature:is(:hover, .is-on) .a-dot { animation: art-dot 450ms ease-in-out var(--d, 0ms) 2; }
+  .feature:is(:hover, .is-on) .a-sharp { animation: art-sharp 900ms ease-out var(--d, 0ms) backwards; }
+  .feature:is(:hover, .is-on) .a-pin { animation: art-pin 800ms ease-in var(--d, 0ms) backwards; }
+  .feature:is(:hover, .is-on) .a-open { animation: art-open 2600ms ease-in-out backwards; }
+  .feature:is(:hover, .is-on) .a-shut { animation: art-shut 2600ms ease-in-out backwards; }
+  .feature:is(:hover, .is-on) .a-name { animation: art-name 600ms ease-in var(--d, 0ms) backwards; }
+}
+@keyframes art-draw { from { stroke-dashoffset: 1.01; } }
+@keyframes art-wash { from { fill-opacity: 0; } }
+@keyframes art-pop { from { opacity: 0; transform: translateY(8px); } }
+@keyframes art-during { 0%, 100% { opacity: 0; } 15%, 90% { opacity: 1; } }
+@keyframes art-dot { 50% { transform: translateY(-5px); } }
+@keyframes art-sharp { from { opacity: 1; } }
+@keyframes art-pin { 0%, 55% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes art-open { 0% { opacity: 0; } 30%, 65% { opacity: 1; } 80%, 100% { opacity: 0; } }
+@keyframes art-shut { 0%, 65% { opacity: 0; } 85%, 100% { opacity: 1; } }
+@keyframes art-name { 0% { opacity: 1; } 100% { opacity: 0; transform: translateX(40px); } }
