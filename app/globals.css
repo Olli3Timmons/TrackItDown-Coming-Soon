@@ -450,6 +450,9 @@ main:has(.legal-page--download, .support) + footer .close { display: none; }
   .features__hint { display: block; margin-top: var(--space-sm); font-size: var(--text-sm); color: var(--color-muted); }
 }
 
-/* ---------- /download: a faint street grid, fading out from the words ---------- */
-.legal-page--download { position: relative; isolation: isolate; min-height: 70vh; padding-bottom: var(--space-3xl); }
-.legal-page--download::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background-image: linear-gradient(var(--color-grid) 1px, transparent 1px), linear-gradient(90deg, var(--color-grid) 1px, transparent 1px); background-size: 48px 48px; background-position: center top; -webkit-mask-image: radial-gradient(70% 70% at 50% 35%, black 20%, transparent); mask-image: radial-gradient(70% 70% at 50% 35%, black 20%, transparent); }
+/* ---------- A street grid behind the home page's top and /download, fading out from the words ---------- */
+.legal-page--download { min-height: 70vh; padding-bottom: var(--space-3xl); }
+.hero, .legal-page--download { position: relative; isolation: isolate; --grid-at: 50% 35%; }
+.hero { --grid-at: 28% 42%; }
+.hero::before, .legal-page--download::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background-image: linear-gradient(var(--color-grid-strong) 1px, transparent 1px), linear-gradient(90deg, var(--color-grid-strong) 1px, transparent 1px); background-size: 48px 48px; background-position: center top; -webkit-mask-image: radial-gradient(85% 80% at var(--grid-at), black 45%, transparent); mask-image: radial-gradient(85% 80% at var(--grid-at), black 45%, transparent); }
+@media (max-width: 60rem) { .hero { --grid-at: 50% 22%; } }
