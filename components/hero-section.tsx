@@ -1,5 +1,6 @@
-import { LAUNCHED, MAIN_ACTION, platformsFor } from "@/lib/store"
+import { LAUNCHED, MAIN_ACTION } from "@/lib/store"
 import { SightingsMap } from "@/components/sightings-map"
+import { StoreButtons } from "@/components/store-buttons"
 
 // hero: Stage. The head and its one sentence on five columns; the sightings map, the signature, on seven.
 export function HeroSection() {
@@ -10,10 +11,10 @@ export function HeroSection() {
           <h1 id="hero-h">Stolen vehicle?<br /> Let your area <span className="nowrap">look out.</span></h1>
           <p className="lead">Report it in under a minute. People nearby send sightings to your map.</p>
           <div className="hero__actions">
-            <a className="btn btn--primary" href={MAIN_ACTION.href}>{MAIN_ACTION.label}</a>
+            <StoreButtons />
+            {/* At launch the main action is "Get the app", which the store buttons already are */}
+            {!LAUNCHED && <a className="link" href={MAIN_ACTION.href}>{MAIN_ACTION.label}</a>}
           </div>
-          {/* Before launch only: the first screen says the app isn't out yet */}
-          {!LAUNCHED && <p className="hero__soon">Coming soon to {platformsFor()}.</p>}
         </div>
         <SightingsMap />
       </div>

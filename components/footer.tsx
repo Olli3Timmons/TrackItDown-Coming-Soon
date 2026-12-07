@@ -1,12 +1,12 @@
-import { LAUNCHED, MAIN_ACTION, platformsFor } from "@/lib/store"
+import { LAUNCHED, platformsFor } from "@/lib/store"
+import { StoreButtons } from "@/components/store-buttons"
 import Image from "next/image"
 import Link from "next/link"
 import { SafetyLine } from "@/components/safety-line"
 
 // The close and the footer, shared with /download, /privacy and /terms. The close is the job (try): an ink band with
-// the platforms and a neighbour's lock screen as the alert lands (drawn in code);
-// at launch the download button returns beside the head. Then footer: letter close, the founder's note signed, the links
-// and the legal line. "/#…" so the links also work from the other pages.
+// the platforms, the store buttons and a neighbour's lock screen as the alert lands (drawn in code).
+// Then footer: letter close, the founder's note signed, the links and the legal line. "/#…" so the links also work from the other pages.
 const links = [
   { href: "/#how-it-works", label: "How it works" },
   { href: "/#safety", label: "Safety rules" },
@@ -44,9 +44,7 @@ export function Footer() {
             <h2 id="close-h">{LAUNCHED ? `Get TrackItDown on ${platformsFor()}` : `TrackItDown is coming to ${platformsFor()}`}</h2>
             <p className="close__lead">When a vehicle is stolen near you, you&rsquo;ll get an alert. Seen it? Send the owner a sighting.</p>
             <p className="close__safety"><SafetyLine /></p>
-            {LAUNCHED && (
-              <Link className="btn btn--primary" href={MAIN_ACTION.href}>{MAIN_ACTION.label}</Link>
-            )}
+            <StoreButtons />
           </div>
           {/* A neighbour's lock screen the moment the alert lands: the alert people nearby get (step 2's words, the map's
               sample values: no plates, no real places). Drawn in code, so it needs no screenshot. */}
