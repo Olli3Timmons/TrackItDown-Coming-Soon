@@ -177,15 +177,20 @@ a.store:active { transform: translateY(1px); }
 
 /* How it works: the pinned chapter. Each stage spans from its own row to the last, so it sticks in the middle of the
    screen until the next stage slides up over it; the text column scrolls normally beside it. */
-.chapter { --stage-h: min(620px, calc(100dvh - 160px)); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-rows: repeat(4, auto); column-gap: var(--space-3xl); row-gap: var(--space-3xl); margin: 0; padding: 0; list-style: none; }
+.chapter { --stage-h: min(760px, calc(100dvh - 120px)); display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); grid-template-rows: repeat(4, auto); column-gap: var(--space-2xl); row-gap: var(--space-3xl); margin: 0; padding: 0; list-style: none; }
 .chapter__step { display: contents; }
 .chapter__text { grid-column: 1; grid-row: var(--row); display: grid; gap: var(--space-md); align-content: center; justify-items: start; min-height: var(--stage-h); }
 .chapter__num { color: var(--color-accent); font-size: var(--text-md); font-weight: 500; }
 .chapter__text h3 { font-size: var(--text-2xl); max-width: 16ch; }
 .chapter__text p { max-width: 34ch; font-size: var(--text-lead); line-height: 1.45; color: var(--color-ink-2); }
-.chapter__stage { grid-column: 2; grid-row: var(--row) / -1; align-self: start; position: sticky; top: calc((100dvh - var(--stage-h)) / 2); display: flex; justify-content: center; align-items: center; height: var(--stage-h); padding: var(--space-lg); background: var(--color-paper); overflow: hidden; }
-/* No panel: the stage is the page colour (it still covers the stage below while sticky), the phone fills its height */
-.chapter__stage .screen { width: auto; height: 100%; }
+/* A tinted panel per step: the screen is drawn large and runs off the bottom, so its upper part (what matters) fills the
+   panel. The tint is solid, so while sticky each stage still covers the one below. */
+.chapter__stage { --pad: clamp(24px, 6%, 96px); grid-column: 2; grid-row: var(--row) / -1; align-self: start; position: sticky; top: calc((100dvh - var(--stage-h)) / 2); display: flex; justify-content: flex-start; align-items: flex-end; height: var(--stage-h); padding: var(--space-xl) 0 0 var(--pad); border-radius: 32px; background: var(--tint); overflow: hidden; }
+.chapter__stage--report, .art--chat, .art--share { --tint: var(--color-tint-clay); }
+.chapter__stage--alert, .art--area, .art--anon { --tint: var(--color-tint-sky); }
+.chapter__stage--sighting, .art--rough { --tint: var(--color-tint-sage); }
+.chapter__stage--inbox, .art--location { --tint: var(--color-tint-lilac); }
+.chapter__stage .screen { width: min(420px, 62%); height: 100%; aspect-ratio: auto; border: 8px solid var(--color-deep); border-bottom: 0; border-radius: 44px 44px 0 0; box-shadow: none; }
 /* The dark header bar belongs to the hero's report card alone; the step cards are plain */
 .moment__card .entry__head { padding-bottom: 0; background: none; color: var(--color-muted); font-size: var(--text-xs); }
 /* The step crossing the middle of the screen is lit; the others wait at a lower contrast */
@@ -195,18 +200,14 @@ a.store:active { transform: translateY(1px); }
     @keyframes chapter-focus { 0% { opacity: 0.55; } 30%, 70% { opacity: 1; } 100% { opacity: 0.55; } }
   }
 }
-.screen { flex-shrink: 0; width: 260px; aspect-ratio: 660 / 1434; border-radius: 28px; box-shadow: var(--shadow-card); }
+.screen { flex-shrink: 0; width: 260px; aspect-ratio: 880 / 1912; border-radius: 28px; box-shadow: var(--shadow-card); }
 .screen > img { object-position: top; }
-.moment__card { position: relative; z-index: 2; width: 300px; min-width: 220px; margin-left: calc(-1 * var(--space-3xl)); margin-top: var(--space-3xl); }
-/* With room to spare the card stands beside the phone, so it hides none of the screen */
-@media (min-width: 80rem) { .moment__card { margin-left: var(--space-md); } }
+.moment__card { position: absolute; z-index: 2; right: var(--space-lg); bottom: var(--space-xl); width: 300px; max-width: calc(100% - 2 * var(--space-lg)); }
+/* The alert arrives near the top, as a notification does. The reward screen is blank below its slider, so its card
+   sits further in, over that space. */
+.moment__card--alert { top: var(--space-3xl); bottom: auto; }
+.moment__card--report { right: clamp(var(--space-lg), 18%, 160px); }
 .chapter__note { font-size: var(--text-sm); color: var(--color-muted); }
-/* Beside the pinned phone: the alert arrives near the top, as a notification does; the report card sits low, clear of
-   the reward screen's words. Stacked, both stay centred like the others. */
-@media (min-width: 60.01rem) {
-  .moment__card--alert { align-self: flex-start; }
-  .moment__card--report { align-self: flex-end; }
-}
 .switch.is-checked { background: var(--color-green); }
 .switch.is-checked .switch__knob { transform: translateX(20px); }
 
@@ -236,14 +237,57 @@ a.store:active { transform: translateY(1px); }
 .chapter__cta p { max-width: 52ch; font-size: var(--text-sm); color: var(--color-muted); }
 .chapter__cta strong { color: var(--color-ink); font-weight: 500; }
 
-/* Safety: the three rules as a list you read down (the numbers belong to How it works), the working switch beside them */
+/* More in the app: six tiles, each a drawing on a tint above its two lines */
+.features { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-md); margin: 0; padding: 0; list-style: none; }
+.feature { display: grid; grid-template-rows: 220px auto; border-radius: 24px; background: var(--color-paper-2); box-shadow: var(--shadow-card); overflow: hidden; }
+.feature__text { display: grid; gap: var(--space-xs); align-content: start; padding: var(--space-lg); }
+.feature__text p { color: var(--color-ink-2); }
+.art { display: grid; place-items: center; padding: var(--space-lg); background: var(--tint); font-size: var(--text-sm); overflow: hidden; }
+.art__chat, .art__route { display: grid; gap: var(--space-sm); width: min(280px, 100%); }
+.art__chat span, .art__chip, .art__row { padding: var(--space-sm) var(--space-md); border-radius: 18px; background: var(--color-deep); color: var(--color-on-deep); }
+.art__chat span { justify-self: start; border-bottom-left-radius: 4px; }
+.art__chat span + span { justify-self: end; border-radius: 18px 18px 4px 18px; background: var(--color-paper-2); }
+.art__rings, .art__blur { display: grid; place-items: center; width: 168px; aspect-ratio: 1; border-radius: 50%; white-space: nowrap; }
+.art__rings { background: repeating-radial-gradient(closest-side, transparent 0 28px, color-mix(in oklab, var(--color-deep) 30%, transparent) 28px 30px); }
+.art__blur { background: radial-gradient(closest-side, color-mix(in oklab, var(--color-deep) 55%, transparent), transparent); }
+.art__row { display: grid; gap: var(--space-3xs); width: min(260px, 100%); }
+.art__row span { color: var(--color-on-deep-2); font-size: var(--text-xs); }
+.art__route .art__chip { justify-self: start; }
+.art__route .art__chip:nth-child(2) { justify-self: center; }
+.art__route .art__chip:nth-child(3) { justify-self: end; }
+
+/* The light band: the same tokens, re-pointed, so everything inside reads as on paper */
+.section--light { color-scheme: light; --color-paper: oklch(94% 0.014 85); --color-paper-2: oklch(99% 0.004 85); --color-ink: oklch(22% 0.012 60); --color-ink-2: oklch(36% 0.012 60); --color-muted: oklch(46% 0.015 60); --color-rule: oklch(86% 0.015 85); --color-focus: oklch(52% 0.16 40); --shadow-card: 0 0 0 1px var(--color-rule); background: var(--color-paper); color: var(--color-ink); }
+.sides { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-md); }
+.side, .money { padding: var(--space-xl); border-radius: 24px; background: var(--color-paper-2); box-shadow: var(--shadow-card); }
+.side h3 { margin-bottom: var(--space-md); font-size: var(--text-2xl); }
+.side ol { display: grid; margin: 0; padding: 0; list-style: none; counter-reset: side; }
+.side li { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: var(--space-sm); padding-block: var(--space-md); border-top: var(--rule-hair) solid var(--color-rule); color: var(--color-ink-2); counter-increment: side; }
+.side li::before { content: counter(side); display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--color-ink); color: var(--color-paper-2); font: 600 var(--text-xs)/1 var(--font-outlier); }
+.money { display: grid; grid-template-columns: minmax(0, 5fr) repeat(2, minmax(0, 4fr)); gap: var(--space-lg) var(--space-xl); margin-top: var(--space-md); }
+.money__pay { display: grid; gap: var(--space-sm); align-content: start; }
+.money__total { font-size: var(--text-display-s); font-weight: 600; line-height: 1; }
+.money__case { padding: var(--space-lg); border-radius: var(--radius-entry); background: var(--color-paper); }
+.money__case h4 { margin: 0 0 var(--space-sm); font: 600 var(--text-lg)/1.3 var(--font-display); }
+.money__case dl { margin: 0; }
+.money__case dl > div { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-sm); padding-block: var(--space-sm); border-top: var(--rule-hair) solid var(--color-rule); }
+.money__case dd { margin: 0; font-size: var(--text-xl); font-weight: 600; }
+.money__note { grid-column: 1 / -1; max-width: none; font-size: var(--text-sm); color: var(--color-muted); }
+
+/* Safety: a Do list and a Don't list (the numbers belong to How it works), the working switch beside them */
 .safety__head { justify-items: start; }
-.safety { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-3xl); align-items: start; }
-.safety__rules { margin: 0; padding: 0; list-style: none; border-top: var(--rule-hair) solid var(--color-ink); }
-.safety__rule { display: grid; gap: var(--space-sm); padding-block: var(--space-lg); border-bottom: var(--rule-hair) solid var(--color-rule); }
-.safety__rule h3 { font-size: var(--text-2xl); }
-.safety__rule p { max-width: 44ch; color: var(--color-ink-2); }
+.safety { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)) minmax(0, 1.1fr); gap: var(--space-md); align-items: start; }
+.safety__list { align-self: stretch; padding: var(--space-lg); border-radius: var(--radius-entry); background: var(--color-paper-2); box-shadow: var(--shadow-card); }
+.safety__list h3 { margin-bottom: var(--space-sm); font-size: var(--text-2xl); }
+.safety__list ul { margin: 0; padding: 0; list-style: none; }
+.safety__list li { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: var(--space-xs); padding-block: var(--space-sm); border-top: var(--rule-hair) solid var(--color-rule); color: var(--color-ink-2); }
+.safety__list li::before { content: "✓" / ""; color: var(--color-green); font-weight: 700; }
+.safety__list--dont li::before { content: "✕" / ""; color: var(--color-accent); }
 .safety__demo { display: grid; gap: var(--space-md); justify-items: center; margin: 0; }
+@media (max-width: 80rem) {
+  .safety { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .safety__demo { grid-column: 1 / -1; margin-top: var(--space-lg); }
+}
 .sighting { width: min(440px, 100%); }
 .sighting__switch { display: flex; align-items: center; justify-content: space-between; gap: var(--space-md); padding: var(--space-sm) var(--space-md); border-bottom: var(--rule-hair) solid var(--color-rule); font-weight: 500; }
 .switch { position: relative; flex-shrink: 0; width: 52px; height: 32px; padding: 0; border: 0; border-radius: 999px; background: var(--color-grid-strong); cursor: pointer; transition: background-color var(--dur-short) var(--ease-in-out); }
@@ -360,19 +404,23 @@ a.store:active { transform: translateY(1px); }
   .hero .map { margin-right: 0; border-radius: var(--radius-entry); }
   .hero__grid, .close__grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }
   .faq__cards, .support__ways { grid-template-columns: minmax(0, 1fr); }
-  .safety { grid-template-columns: minmax(0, 1fr); gap: var(--space-2xl); }
-  .chapter { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; row-gap: var(--space-3xl); }
+  .features { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .money { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .money__pay { grid-column: 1 / -1; }
+  .chapter{ grid-template-columns: minmax(0, 1fr); grid-template-rows: none; row-gap: var(--space-3xl); }
   .chapter__step { display: grid; gap: var(--space-xl); }
   .chapter__text { min-height: 0; }
   .chapter__text, .chapter__stage { grid-column: auto; grid-row: auto; }
-  .chapter__stage { position: static; height: auto; flex-direction: column; padding: 0; }
-  .chapter__stage .screen { width: min(280px, 100%); height: auto; }
-  .moment__card { width: min(320px, 100%); margin: calc(-1 * var(--space-2xl)) 0 0; }
+  .chapter__stage { position: relative; top: 0; height: auto; flex-direction: column; align-items: center; padding: var(--space-lg) var(--space-md) var(--space-md); border-radius: 24px; }
+  .chapter__stage .screen { width: min(300px, 100%); height: 420px; border-radius: 36px 36px 0 0; }
+  .moment__card { position: relative; inset: auto; width: min(320px, 100%); max-width: none; margin: calc(-1 * var(--space-2xl)) 0 0; }
   .letter__links { grid-template-columns: minmax(0, 1fr); }
   .close__text { padding-bottom: 0; }
   .lock { height: 360px; justify-self: center; }
 }
 @media (max-width: 40rem) {
+  .features, .sides, .money, .safety { grid-template-columns: minmax(0, 1fr); }
+  .side, .money { padding: var(--space-lg); }
   .map__land .label { font-size: 19px; }
   .hero h1 { max-width: none; }
   .map { aspect-ratio: auto; overflow: visible; background: none; box-shadow: none; }

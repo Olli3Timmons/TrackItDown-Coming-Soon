@@ -2,13 +2,32 @@
 
 import { useState } from "react"
 
-// The three rules as a list, each under a short head of its own words, and beside them the app's sighting
-// form with a working anonymous switch, so a visitor
-// sees what the owner would see. Nothing is sent: it is a preview of the setting, not a form.
-const rules = [
-  { head: "Police first", text: "Report a theft to the police first. If a crime is happening, call 999." },
-  { head: "Keep your distance", text: "Never approach a stolen vehicle or confront anyone. Watch from a safe distance." },
-  { head: "Information only", text: "Rewards are for information only. Turn on anonymous mode to keep your name off a sighting." },
+// The rules as a Do list and a Don't list, taken from the app's safety page (public/app/safety.html), and beside them
+// the app's sighting form with a working anonymous switch, so a visitor sees what the owner would see. Nothing is sent:
+// it is a preview of the setting, not a form.
+const lists = [
+  {
+    key: "do",
+    head: "Do",
+    rules: [
+      "Report a theft to the police first. If a crime is happening, call 999.",
+      "Report sightings from where you’re already safely standing or passing.",
+      "Photograph the vehicle, not people.",
+      "Say if you’re not sure it’s the one.",
+      "Turn on anonymous mode to keep your name off a sighting.",
+    ],
+  },
+  {
+    key: "dont",
+    head: "Don’t",
+    rules: [
+      "Approach or follow the vehicle, or confront anyone.",
+      "Try to stop, block or take back a vehicle.",
+      "Go onto private property for a closer look.",
+      "Post a sighting on social media or in group chats.",
+      "Take a risk for a reward. Rewards are for information only.",
+    ],
+  },
 ]
 
 export function TrustSection() {
@@ -24,14 +43,14 @@ export function TrustSection() {
         </div>
 
         <div className="safety">
-        <ol className="safety__rules">
-          {rules.map((r) => (
-            <li key={r.head} className="safety__rule">
-              <h3>{r.head}</h3>
-              <p>{r.text}</p>
-            </li>
-          ))}
-        </ol>
+        {lists.map((list) => (
+          <div key={list.key} className={`safety__list safety__list--${list.key}`}>
+            <h3>{list.head}</h3>
+            <ul>
+              {list.rules.map((rule) => <li key={rule}>{rule}</li>)}
+            </ul>
+          </div>
+        ))}
 
         <figure className="safety__demo">
           <div className="entry sighting">

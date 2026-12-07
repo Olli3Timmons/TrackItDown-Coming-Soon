@@ -58,7 +58,9 @@ Rewrite for voice if you like, but keep every fact and add none:
 - Owner decision, 2026-12-07: the site states the reward range, the listing fee, the platform fee and how rewards
   are paid. The facts come from `public/app/terms.html`; change both together. No other prices.
 - No invented app features. The app does exactly: report (photos, last known location, a reward or a listing fee),
-  nearby alerts, sightings (optionally anonymous) and a sightings map.
+  nearby alerts, sightings (optionally anonymous) and a sightings map. Owner decision, 2026-12-07: the site may also
+  say owners and spotters can message (and block), users choose an alert area, there is no background location
+  tracking, and others see a rough last-seen location unless it was a street or car park. No photo of the founder.
 
 ## Visuals
 - **Lead with the app's UI, not stock photography.** The four phone screens in `public/images/app/`
