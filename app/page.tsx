@@ -1,5 +1,7 @@
 import { HeroSection } from "@/components/hero-section"
 import { HowItWorksSection } from "@/components/how-it-works-section"
+import { FeaturesSection } from "@/components/features-section"
+import { RewardsSection } from "@/components/rewards-section"
 import { TrustSection } from "@/components/trust-section"
 import { FaqSection, faqs } from "@/components/faq-section"
 
@@ -42,6 +44,8 @@ export default function HomePage() {
       />
       <HeroSection />
       <HowItWorksSection />
+      <FeaturesSection />
+      <RewardsSection />
       <TrustSection />
       <FaqSection />
     </main>

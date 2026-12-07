@@ -13,6 +13,8 @@
   --color-ink: oklch(94% 0.006 60); --color-ink-2: oklch(84% 0.008 60); --color-muted: oklch(71% 0.012 60); --color-rule: oklch(31% 0.013 85);
   --color-accent: oklch(75% 0.16 40); --color-accent-ink: oklch(18% 0.006 60); --color-accent-soft: oklch(34% 0.07 45); --color-focus: oklch(76% 0.16 40);
   --color-green: oklch(64% 0.12 150); --color-green-soft: oklch(30% 0.045 150);
+  /* Pale panels behind the app screens and feature drawings, so each stands out from the dark page */
+  --color-tint-clay: oklch(82% 0.07 55); --color-tint-sky: oklch(83% 0.05 235); --color-tint-sage: oklch(83% 0.055 155); --color-tint-lilac: oklch(83% 0.05 310);
   --color-contour: oklch(55% 0.06 58); --color-water: oklch(60% 0.05 232); --color-hedge: oklch(58% 0.1 150);
   --color-grid: oklch(27% 0.013 85); --color-grid-strong: oklch(36% 0.016 85); --color-sheet: oklch(26% 0.006 85);
   --font-display: var(--font-rh-display), "Red Hat Display", ui-sans-serif, sans-serif; --font-body: var(--font-rh-text), "Red Hat Text", ui-sans-serif, system-ui, sans-serif;

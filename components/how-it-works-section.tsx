@@ -9,7 +9,7 @@ import { StoreButtons } from "@/components/store-buttons"
 // one phone stays pinned and cross-fades as each text crosses the middle; on phones the stages stack and each plays once
 // as it arrives. The server HTML is complete: without script, or with reduced motion, every card is simply drawn and the
 // wide layout slides each stage over the last (CSS sticky).
-// The screens are public/images/app/step-N.webp, real app screenshots (660 x 1434) holding example data. Replace one by
+// The screens are public/images/app/step-N.webp, real app screenshots (880 x 1912) holding example data. Replace one by
 // overwriting its file, and keep its card and alt text in step with what the screen shows.
 const steps = [
   {
@@ -146,9 +146,9 @@ export function HowItWorksSection() {
                 <h3>{s.title}</h3>
                 <p>{s.text}</p>
               </div>
-              <div className="chapter__stage">
+              <div className={`chapter__stage chapter__stage--${s.key}`}>
                 <div className="screen" data-slot={`step-${i + 1}`} data-kind="product" data-alt={s.alt}>
-                  <Image src={`/images/app/step-${i + 1}.webp`} alt={s.alt} width={660} height={1434} />
+                  <Image src={`/images/app/step-${i + 1}.webp`} alt={s.alt} width={880} height={1912} />
                 </div>
                 <div className={`moment__card moment__card--${s.key}`} aria-hidden="true"><StepCard step={s.key} /></div>
               </div>
