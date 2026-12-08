@@ -285,9 +285,19 @@ a.store:active { transform: translateY(1px); }
 .money__note { grid-column: 1 / -1; max-width: none; font-size: var(--text-sm); color: var(--color-muted); }
 
 /* Safety: a Do list and a Don't list (the numbers belong to How it works), the working switch beside them */
-.safety__head { justify-items: start; }
+.safety__head { justify-items: center; margin-bottom: var(--space-3xl); text-align: center; }
+/* The independence line, writ large. Each word inks in as the sentence rises up the screen; without view timelines, or
+   with reduced motion, it is simply all there */
+.safety__head .statement { max-width: 18ch; margin-block: var(--space-lg); color: var(--color-ink); font: 600 var(--text-display)/1.1 var(--font-display); letter-spacing: var(--tracking-display); text-wrap: balance; view-timeline: --statement; }
+@media (max-width: 60rem) { .safety__head .statement { font-size: var(--text-3xl); } }
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .statement span { animation: ink-in linear both; animation-timeline: --statement; animation-range: cover calc(14% + var(--i) * 2.6%) cover calc(24% + var(--i) * 2.6%); }
+  }
+}
+@keyframes ink-in { from { opacity: 0.25; } }
 .safety { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)) minmax(0, 1.1fr); gap: var(--space-md); align-items: start; }
-.safety__list { align-self: stretch; padding: var(--space-lg); border-radius: var(--radius-entry); background: var(--color-paper-2); box-shadow: var(--shadow-card); }
+.safety__list { align-self: stretch; padding-top: var(--space-lg); border-top: var(--rule-hair) solid var(--color-ink); }
 .safety__list h3 { margin-bottom: var(--space-sm); font-size: var(--text-2xl); }
 .safety__list ul { margin: 0; padding: 0; list-style: none; }
 .safety__list li { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: var(--space-xs); padding-block: var(--space-sm); border-top: var(--rule-hair) solid var(--color-rule); color: var(--color-ink-2); }
