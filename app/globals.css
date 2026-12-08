@@ -499,6 +499,20 @@ main:has(.legal-page--download, .support) + footer .close { display: none; }
 .hero::before, .legal-page--download::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background-image: linear-gradient(var(--color-grid-strong) 1px, transparent 1px), linear-gradient(90deg, var(--color-grid-strong) 1px, transparent 1px); background-size: 48px 48px; background-position: center top; -webkit-mask-image: radial-gradient(85% 80% at var(--grid-at), black 45%, transparent); mask-image: radial-gradient(85% 80% at var(--grid-at), black 45%, transparent); }
 @media (max-width: 60rem) { .hero { --grid-at: 50% 22%; } }
 
+/* The home FAQ: a drawing beside each group. Scoped to the group, so the support page's cards keep their look */
+.faq__group { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-2xl); align-items: start; padding-top: var(--space-xl); border-top: var(--rule-hair) solid var(--color-ink); }
+.faq__side { position: sticky; top: 112px; display: grid; gap: var(--space-md); }
+.faq__group .faq__label { margin: 0; color: var(--color-ink); font-size: var(--text-2xl); }
+.faq__art { height: 280px; border-radius: var(--radius-entry); }
+.faq__group .faq__cards { display: block; }
+.faq__group .faq__card { padding: var(--space-lg) 0; border-radius: 0; border-top: var(--rule-hair) solid var(--color-rule); background: transparent; box-shadow: none; }
+.faq__group .faq__card:first-child { padding-top: 0; border-top: 0; }
+@media (max-width: 60rem) {
+  .faq__group { grid-template-columns: minmax(0, 1fr); gap: var(--space-md); }
+  .faq__side { position: static; }
+  .faq__art { height: 200px; }
+}
+
 /* Scroll motion, site-wide ----------------------------------------------------------------------------------------
    Blocks rise into place as they scroll in, and sink back on the way out. Plain CSS: a browser without view timelines,
    or a visitor with reduced motion, sees everything still. A block with the keyboard focus is always fully shown. The

@@ -254,6 +254,75 @@ export function SpotterArt() {
   )
 }
 
+// ---------- One for each group of questions in the FAQ, also played by scrolling ----------
+
+// Safety: the police first, 999 if it is happening now, and the crime reference
+export function SafetyArt() {
+  return (
+    <Scene>
+      <ScrubLine s={0} len={0.14} d="M-80 208 H440" />
+      <ScrubLine className="ln--white" s={0.06} len={0.22} d={box(44, 34, 104, 166, 18)} />
+      <g className="s-pop" style={step(0.3, 0.18)}>
+        <text className="scene__text scene__text--dark scene__text--big" x="96" y="100" textAnchor="middle">999</text>
+        <path className="scene__ping" d={circle(96, 148, 22)} />
+        <path className="scene__arrow" d="M87 139 q1 18 19 19 l4 -6 -8 -5 -4 3 q-6 -3 -7 -8 l4 -3 -3 -8 z" />
+      </g>
+      <ScrubLine className="ln--white" s={0.36} d={box(180, 80, 152, 110, 12)} />
+      <g className="s-in" style={step(0.54, 0.14)}>
+        <text className="scene__text scene__text--dark" x="196" y="108">Crime reference</text>
+        <path className="ln ln--thin" d="M196 128 h118 M196 148 h118 M196 168 h76" />
+      </g>
+      <g className="s-pop" style={step(0.72, 0.18)}><Chip x={198} y={30} w={116}>Police first</Chip></g>
+    </Scene>
+  )
+}
+
+// Rewards and sightings: sightings come in, the owner credits one; until then the reward is held
+export function RewardArt() {
+  return (
+    <Scene>
+      <ScrubLine className="ln--white" s={0} len={0.2} d={box(20, 56, 200, 144, 14)} />
+      {["22:15", "22:48", "23:05"].map((time, i) => (
+        <g key={time} className="s-pop" style={step(0.2 + i * 0.13, 0.16)}>
+          <rect className="scene__chip" x="36" y={72 + i * 42} width="56" height="26" rx="13" />
+          <text className="scene__text scene__text--time" x="64" y={89 + i * 42} textAnchor="middle">{time}</text>
+          <path className="ln ln--thin" d={`M106 ${85 + i * 42} h92`} />
+        </g>
+      ))}
+      <g className="s-in" style={step(0.62, 0.12)}>
+        <path className="ln ln--accent" d={box(28, 108, 184, 38, 12)} />
+        <circle className="scene__ping" cx="212" cy="108" r="8" />
+      </g>
+      <g className="s-pop" style={step(0.72, 0.16)}>
+        <path className="ln scene__button" d={box(236, 109, 108, 36, 18)} />
+        <text className="scene__text scene__text--dark" x="290" y="132" textAnchor="middle">Credit it</text>
+      </g>
+      <g className="s-pop" style={step(0.82, 0.18)}><Chip x={196} y={16} w={140}>Reward held</Chip></g>
+    </Scene>
+  )
+}
+
+// The app: an iPhone and an Android phone, not out yet
+export function AppArt() {
+  return (
+    <Scene>
+      <ScrubLine s={0} len={0.14} d="M-80 208 H440" />
+      <ScrubLine className="ln--white" s={0.08} len={0.22} d={box(74, 26, 96, 174, 20)} />
+      <ScrubLine className="ln--white" s={0.2} len={0.22} d={box(190, 26, 96, 174, 12)} />
+      <g className="s-in" style={step(0.42, 0.16)}>
+        <path className="ln ln--thin" d={`${box(106, 35, 32, 9, 4.5)} ${circle(238, 39, 4)}`} />
+        <path className="ln ln--thin" d="M86 112 H158 M118 62 V178 M86 158 L158 100" />
+        <path className="ln ln--thin" d="M202 124 H274 M248 62 V178 M202 88 L274 146" />
+      </g>
+      <g className="s-pop" style={step(0.56, 0.16)}>
+        <path className="scene__ping" d={circle(118, 112, 9)} />
+        <path className="scene__ping" d={circle(248, 124, 9)} />
+      </g>
+      <g className="s-pop" style={step(0.74, 0.2)}><Chip x={120} y={150} w={120}>Coming soon</Chip></g>
+    </Scene>
+  )
+}
+
 export function ShareArt() {
   return (
     <Scene>
