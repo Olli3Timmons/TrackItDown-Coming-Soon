@@ -1,6 +1,8 @@
 "use client"
 
-import { useState } from "react"
+import { Fragment, useState, type CSSProperties } from "react"
+
+const INDEPENDENCE = "TrackItDown is independent. It isn’t connected to any police force."
 
 // The rules as a Do list and a Don't list, taken from the app's safety page (public/app/safety.html), and beside them
 // the app's sighting form with a working anonymous switch, so a visitor sees what the owner would see. Nothing is sent:
@@ -38,7 +40,12 @@ export function TrustSection() {
       <div className="container">
         <div className="head safety__head">
           <h2 id="safety-h">Safety comes before any vehicle</h2>
-          <p className="lead">TrackItDown is independent. It isn’t connected to any police force.</p>
+          {/* Writ large; a span per word so each can ink in with scrolling (app/globals.css). It reads as one sentence */}
+          <p className="lead statement">
+            {INDEPENDENCE.split(" ").map((word, i) => (
+              <Fragment key={i}><span style={{ "--i": i } as CSSProperties}>{word}</span>{" "}</Fragment>
+            ))}
+          </p>
           <a className="link" href="#faq">Read the safety questions</a>
         </div>
 
