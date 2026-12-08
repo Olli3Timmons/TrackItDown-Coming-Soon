@@ -55,7 +55,7 @@ function StepCard({ step }: { step: string }) {
       <div className="entry entry--note">
         <p className="entry__app">TrackItDown</p>
         <p className="entry__title">Stolen vehicle reported near you</p>
-        <p>Grey estate, last seen at <span className="num">21:40</span>. Seen it? Report a sighting.</p>
+        <p>Blue hatchback, last seen at <span className="num">21:40</span>. Seen it? Report a sighting.</p>
       </div>
     )
   if (step === "sighting")

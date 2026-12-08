@@ -87,8 +87,8 @@ html { scroll-behavior: smooth; }
 .nowrap { white-space: nowrap; }
 /* Sized to its own column, not the window, so a scrollbar never splits "Stolen vehicle?" */
 @media (min-width: 60rem) { .hero__text { container-type: inline-size; } .hero h1 { font-size: min(var(--text-display), 14.5cqi); } }
-/* Stage: the map bleeds off the outer edge of the container */
-.hero .map { margin-right: calc(-1 * var(--gutter)); border-radius: var(--radius-entry) 0 0 var(--radius-entry); }
+/* The app screen beside the map: only where there is room for all three columns (layout at the end of this file) */
+.hero__phone { display: none; }
 .hero .lead { margin-top: var(--space-lg); max-width: 34ch; color: var(--color-ink-2); }
 .hero__actions { display: grid; gap: var(--space-md); justify-items: start; margin-top: var(--space-xl); }
 
@@ -104,7 +104,8 @@ a.store:active { transform: translateY(1px); }
 /* The sightings map, drawn as a night map: blocks, side streets, two main roads, a park and a river */
 .map { position: relative; aspect-ratio: 640 / 560; border-radius: var(--radius-entry); overflow: hidden; box-shadow: inset 0 0 0 1px var(--color-rule); }
 .map__field { position: absolute; inset: 0; }
-.map__land { width: 100%; height: 100%; transition: opacity 900ms var(--ease-out), scale 1400ms var(--ease-out); }
+/* Sized inline: bigger than its box, which clips it except where the hero lets it out. The box, not the drawing, takes the pointer */
+.map__land { position: absolute; max-width: none; pointer-events: none; transition: opacity 900ms var(--ease-out), scale 1400ms var(--ease-out); }
 .map__land .land { fill: var(--color-land); }
 .map__land .blocks { fill: var(--color-block); }
 .map__land .streets { fill: none; stroke: color-mix(in oklab, var(--color-road) 70%, var(--color-land)); stroke-width: 3; }
@@ -119,20 +120,28 @@ a.store:active { transform: translateY(1px); }
 .map__land .label--water { fill: var(--color-water); }
 /* The route between sightings, revealed by a mask that draws along it */
 .map__land .route { fill: none; stroke: var(--color-accent); stroke-width: 2; stroke-dasharray: 5 5; stroke-linecap: round; }
+/* A strip of land colour under the route, so it stays clear where it crosses roads and blocks */
+.map__land .route--casing { stroke: var(--color-land); stroke-width: 7; stroke-dasharray: none; }
 .map__land .route__mask { fill: none; stroke: var(--color-ink); stroke-width: 10; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 0; transition: stroke-dashoffset 1500ms var(--ease-in-out) 900ms; }
 /* Depth: the edges fall off into the page, so the map reads as lit from the middle */
 .map__shade { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(120% 95% at 62% 40%, transparent 55%, color-mix(in oklab, var(--color-paper) 60%, transparent)); }
 .map__ring { position: absolute; width: 42%; aspect-ratio: 1; border-radius: 50%; border: 1px solid color-mix(in oklab, var(--color-accent) 55%, transparent); background: radial-gradient(closest-side, color-mix(in oklab, var(--color-accent) 14%, transparent), color-mix(in oklab, var(--color-accent) 4%, transparent)); transform: translate(-50%, -50%); transition: transform 1000ms var(--ease-out) 450ms, opacity 1000ms var(--ease-out) 450ms; }
-.pin { position: absolute; display: inline-flex; align-items: center; min-height: 28px; padding: 0 var(--space-sm); border: 0; border-radius: 999px; background: var(--color-paper-2); color: var(--color-ink); font: 500 12px/1 var(--font-outlier); box-shadow: 0 0 0 1px var(--color-rule); transform: translate(-50%, calc(-100% - 10px)); cursor: pointer; transition: opacity 500ms var(--ease-out) var(--d, 0ms), translate 500ms var(--ease-out) var(--d, 0ms), background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), scale var(--dur-short) var(--ease-out); }
+.pin { position: absolute; display: inline-flex; align-items: center; min-height: 28px; padding: 0 var(--space-sm); border: 0; border-radius: 999px; background: var(--color-paper-2); color: var(--color-ink); font: 500 12px/1 var(--font-outlier); box-shadow: 0 0 0 1px var(--color-contour); transform: translate(-50%, calc(-100% - 10px)); cursor: pointer; transition: opacity 500ms var(--ease-out) var(--d, 0ms), translate 500ms var(--ease-out) var(--d, 0ms), background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), scale var(--dur-short) var(--ease-out); }
 .pin::after { content: ""; position: absolute; inset: -6px; }
 /* The pill stands over its point; the dot marks exactly where the vehicle was seen */
-.pin::before { content: ""; position: absolute; left: 50%; bottom: -15px; width: 9px; height: 9px; translate: -50% 0; border-radius: 50%; background: inherit; box-shadow: 0 0 0 2px var(--color-land); }
+.pin::before { content: ""; position: absolute; left: 50%; bottom: -16px; width: 11px; height: 11px; translate: -50% 0; border-radius: 50%; background: var(--color-ink); box-shadow: 0 0 0 2px var(--color-land); }
+.pin.is-open::before { background: var(--color-accent); }
+.pin--owner::before { background: var(--color-land); box-shadow: 0 0 0 2px var(--color-ink); }
 /* unslop-anything-ignore hover-scale */
 .pin:hover { scale: 1.05; }
 .pin.is-open { background: var(--color-accent); color: var(--color-accent-ink); z-index: var(--z-raised); }
 .pin--owner { background: var(--color-deep); color: var(--color-on-deep); cursor: default; z-index: var(--z-raised); }
 .pin--owner:hover { scale: none; }
-.map__card { position: absolute; left: 4%; bottom: 5%; width: min(300px, 48%); z-index: var(--z-dropdown); transition: opacity 600ms var(--ease-out) 1500ms, translate 600ms var(--ease-out) 1500ms; }
+.map__card { position: absolute; left: 4%; bottom: 5%; width: min(300px, 48%); z-index: var(--z-dropdown); transition: opacity 600ms var(--ease-out) 600ms, translate 600ms var(--ease-out) 600ms; }
+/* Quiet head, so the card does not compete with the headline */
+.map__card .entry__head { align-items: center; min-height: 44px; padding-block: var(--space-2xs); background: transparent; border-bottom: var(--rule-hair) solid var(--color-rule); color: var(--color-muted); font-size: var(--text-xs); }
+.map__vehicle { margin: 0; padding: var(--space-sm) var(--space-md); border-bottom: var(--rule-hair) solid var(--color-rule); font-weight: 500; }
+.map__card .entry__list li { transition: opacity 500ms var(--ease-out) var(--d, 0ms), translate 500ms var(--ease-out) var(--d, 0ms); }
 
 /* The entrance, once, when the map first comes into view. Hidden starts apply only with script; reduced motion lands
    every step at once (base.css); without script the finished map simply shows. */
@@ -141,12 +150,16 @@ a.store:active { transform: translateY(1px); }
 .js .map:not(.is-live) .map__land .route__mask { stroke-dashoffset: 1; }
 .js .map:not(.is-live) .pin { opacity: 0; translate: 0 -8px; }
 .js .map:not(.is-live) .map__card { opacity: 0; translate: 0 12px; }
+.js .map:not(.is-live) .map__card .entry__list li { opacity: 0; translate: 0 6px; }
 /* The loop: for a moment the sightings, the route and the radius clear, then replay with their usual delays */
 .map.is-reset .map__ring { opacity: 0; transform: translate(-50%, -50%) scale(0.25); transition-duration: 400ms; transition-delay: 0ms; }
 .map.is-reset .map__land .route__mask { stroke-dashoffset: 1; transition-duration: 400ms; transition-delay: 0ms; }
 .map.is-reset .pin:not(.pin--owner) { opacity: 0; translate: 0 -8px; transition-duration: 300ms; transition-delay: 0ms; }
-.map__pause { position: absolute; top: var(--space-sm); right: var(--space-md); z-index: var(--z-dropdown); min-height: 32px; padding: 0 var(--space-sm); border: var(--rule-hair) solid var(--color-rule); border-radius: 999px; background: color-mix(in oklab, var(--color-paper-2) 88%, transparent); color: var(--color-muted); font: 500 var(--text-xs)/1 var(--font-body); cursor: pointer; transition: color var(--dur-short) var(--ease-out); }
-.map__pause::after { content: ""; position: absolute; inset: -6px; }
+.map.is-reset .map__card .entry__list li { opacity: 0; translate: 0 6px; transition-duration: 300ms; transition-delay: 0ms; }
+/* Reduced motion: base.css shortens the transitions; the staggered delays have to go too */
+@media (prefers-reduced-motion: reduce) { .map *, .map *::before { transition-delay: 0ms !important; } }
+.map__pause { position: relative; min-height: 28px; padding: 0 var(--space-sm); border: var(--rule-hair) solid var(--color-rule); border-radius: 999px; background: transparent; color: var(--color-muted); font: 500 var(--text-xs)/1 var(--font-body); cursor: pointer; transition: color var(--dur-short) var(--ease-out); }
+.map__pause::after { content: ""; position: absolute; inset: -8px; }
 .map__pause:hover { color: var(--color-ink); }
 
 /* ---------- The notebook card (Furrow's entry) ---------- */
@@ -386,7 +399,6 @@ a.store:active { transform: translateY(1px); }
   .bar__menu { display: block; }
   .bar__links + .bar__menu { margin-left: auto; }
   .hero { min-height: 0; padding-block: var(--space-xl) var(--space-2xl); }
-  .hero .map { margin-right: 0; border-radius: var(--radius-entry); }
   .hero__grid, .close__grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }
   .faq__cards, .support__ways { grid-template-columns: minmax(0, 1fr); }
   .features { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -456,3 +468,28 @@ main:has(.legal-page--download, .support) + footer .close { display: none; }
 .hero { --grid-at: 28% 42%; }
 .hero::before, .legal-page--download::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background-image: linear-gradient(var(--color-grid-strong) 1px, transparent 1px), linear-gradient(90deg, var(--color-grid-strong) 1px, transparent 1px); background-size: 48px 48px; background-position: center top; -webkit-mask-image: radial-gradient(85% 80% at var(--grid-at), black 45%, transparent); mask-image: radial-gradient(85% 80% at var(--grid-at), black 45%, transparent); }
 @media (max-width: 60rem) { .hero { --grid-at: 50% 22%; } }
+
+/* The full-width map ----------------------------------------------------------------------------------------------
+   Wide screens only. The map box keeps its place and its pins; the town spills out of it to fill the hero, in place of
+   the street grid. A wash of page colour over the town (under the pins, words and phone) keeps the words clear. */
+@media (min-width: 60.01rem) {
+  .hero { overflow: clip; }
+  .hero::before { content: none; }
+  .hero::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(90deg, var(--color-paper) calc(50% - 560px), color-mix(in srgb, var(--color-paper) 72%, transparent) calc(50% - 300px), transparent calc(50% - 60px), transparent calc(50% + 640px), var(--color-paper) calc(50% + 920px)), linear-gradient(var(--color-paper), transparent 14%, transparent 80%, var(--color-paper)); }
+  .hero .map { overflow: visible; box-shadow: none; }
+  .hero .map__shade { display: none; }
+  /* The map box is smaller here, so the card hangs a little below it to stay clear of the last-known pin */
+  .hero .map__card { bottom: -11%; }
+  .hero :where(.map__ring, .pin) { z-index: 2; }
+  .hero__text { position: relative; z-index: 2; }
+}
+@media (min-width: 80rem) {
+  .hero__grid { grid-template-columns: minmax(0, 4fr) minmax(0, 5fr) auto; gap: var(--space-xl); }
+  /* The phone stands on the hero's bottom edge and runs off it: the grid takes the hero's full height so it can */
+  .hero { align-items: stretch; }
+  .hero__grid { grid-template-rows: minmax(0, 1fr); }
+  .hero__phone { --phone-w: clamp(240px, 20vw, 300px); position: relative; z-index: 2; align-self: end; display: grid; justify-items: center; gap: var(--space-xs); margin: 0 0 calc(-1 * var(--space-xl)); color: var(--color-muted); font-size: var(--text-xs); }
+  .hero__phone figcaption { padding: var(--space-3xs) var(--space-xs); border-radius: var(--radius-pill); background: var(--color-paper); }
+  /* No taller than the picture itself (880 x 1912 inside a 6px edge), or an empty strip shows under it */
+  .hero__phone .screen { width: var(--phone-w); aspect-ratio: auto; height: min(calc((var(--phone-w) - 12px) * 1912 / 880 + 6px), calc(100dvh - 170px)); overflow: hidden; border: 6px solid var(--color-deep); border-bottom: 0; border-radius: 44px 44px 0 0; box-shadow: 0 0 0 1px var(--color-road-main); }
+}

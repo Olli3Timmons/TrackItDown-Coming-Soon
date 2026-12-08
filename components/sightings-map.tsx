@@ -12,6 +12,8 @@ import { useEffect, useId, useRef, useState } from "react"
 
 const W = 640
 const H = 560
+// The town is drawn well past the 640 x 560 view, evenly on all sides, so on wide screens it can fill the hero
+const EXT = { x: -720, y: -360, w: 2080, h: 1280 }
 
 // Positions in map units (the 640 x 560 viewBox); every point sits clear of the card in the lower left
 const lastKnown = { time: "21:40", x: 236, y: 150 }
@@ -35,15 +37,20 @@ function rng(seed: number) {
   }
 }
 
-// One district: a street grid and its building footprints, in the district's own rotated frame
-function district(seed: number, sx: number, sy: number) {
+// One district: a street grid and its building footprints, in the district's own rotated frame, between left and right
+function district(seed: number, sx: number, sy: number, left: number, right: number) {
   const r = rng(seed)
   let streets = ""
   let blocks = ""
-  for (let x = -160; x <= 800; x += sx) streets += `M${x} -160V720`
-  for (let y = -160; y <= 720; y += sy) streets += `M-160 ${y}H800`
-  for (let x = -160; x < 800; x += sx)
-    for (let y = -160; y < 720; y += sy) {
+  // Whole grid steps from -160, with a margin for the rotation
+  const x0 = -160 + Math.floor((left - 160 + 160) / sx) * sx
+  const y0 = -160 + Math.floor((EXT.y - 160 + 160) / sy) * sy
+  const x1 = right + 160
+  const y1 = EXT.y + EXT.h + 160
+  for (let x = x0; x <= x1; x += sx) streets += `M${x} ${y0}V${y1}`
+  for (let y = y0; y <= y1; y += sy) streets += `M${x0} ${y}H${x1}`
+  for (let x = x0; x < x1; x += sx)
+    for (let y = y0; y < y1; y += sy) {
       if (r() < 0.07) continue // an open lot now and then
       const w = sx - 12, h = sy - 12
       if (r() < 0.45) {
@@ -74,8 +81,12 @@ function smooth(points: { x: number; y: number }[]) {
 const AVENUE = "M262 -50C238 160 300 330 296 610"
 const HIGH_STREET = "M-50 318C120 300 230 334 330 314S540 266 690 282"
 const RIVER = "M-50 488C110 446 230 512 340 478S540 410 690 446"
-const WEST = { ...district(11, 44, 40), angle: -9 }
-const EAST = { ...district(29, 52, 46), angle: 7 }
+// The same three lines carried on to the edges of the wider town. The labels still follow the originals.
+const AVENUE_LONG = `M270 ${EXT.y}C268 -250 264 -150 262 -50${AVENUE.slice("M262 -50".length)}C294 720 300 820 302 ${EXT.y + EXT.h}`
+const HIGH_STREET_LONG = `M${EXT.x} 296C-500 330 -260 296 -50 318${HIGH_STREET.slice("M-50 318".length)}C860 296 1100 250 ${EXT.x + EXT.w} 270`
+const RIVER_LONG = `M${EXT.x} 520C-500 470 -260 530 -50 488${RIVER.slice("M-50 488".length)}C860 482 1100 420 ${EXT.x + EXT.w} 450`
+const WEST = { ...district(11, 44, 40, EXT.x, 300), angle: -9 }
+const EAST = { ...district(29, 52, 46, 240, EXT.x + EXT.w), angle: 7 }
 const ROUTE = smooth([lastKnown, ...sightings])
 
 export function SightingsMap() {
@@ -130,8 +141,8 @@ export function SightingsMap() {
       sync()
     }, { threshold: 0.3 })
     io.observe(el)
-    // Hover and focus on the map or the card hold the loop (not the pause button, so Play acts at once)
-    const zones = [el.querySelector(".map__field"), el.querySelector(".map__card")].filter(Boolean) as HTMLElement[]
+    // Hover and focus on the map or the card's list hold the loop (not the pause button above it, so Play acts at once)
+    const zones = [el.querySelector(".map__field"), el.querySelector(".entry__list")].filter(Boolean) as HTMLElement[]
     const inZone = (n: Node | null) => zones.some((z) => n && z.contains(n))
     const enter = () => { held = true; sync() }
     const leave = (e: Event) => {
@@ -174,17 +185,17 @@ export function SightingsMap() {
   return (
     <div className="map" ref={box} data-slot="hero" data-kind="product" data-alt="The TrackItDown sightings map: the owner's last known location and three sightings from people nearby">
       <div className="map__field">
-        <svg className="map__land" viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Sample map of a town at night: streets, a park and a river, with the vehicle's last known location and three sightings joined in time order">
+        <svg className="map__land" viewBox={`${EXT.x} ${EXT.y} ${EXT.w} ${EXT.h}`} style={{ left: `${(EXT.x / W) * 100}%`, top: `${(EXT.y / H) * 100}%`, width: `${(EXT.w / W) * 100}%`, height: `${(EXT.h / H) * 100}%` }} role="img" aria-label="Sample map of a town at night: streets, a park and a river, with the vehicle's last known location and three sightings joined in time order">
           <defs>
-            <clipPath id={`${id}-w`}><path d="M-50 -50H262C238 160 300 330 296 610H-50Z" /></clipPath>
-            <clipPath id={`${id}-e`}><path d="M262 -50H690V610H296C300 330 238 160 262 -50Z" /></clipPath>
+            <clipPath id={`${id}-w`}><path d={`M${EXT.x} ${EXT.y}H262V-50C238 160 300 330 296 610V${EXT.y + EXT.h}H${EXT.x}Z`} /></clipPath>
+            <clipPath id={`${id}-e`}><path d={`M262 ${EXT.y}H${EXT.x + EXT.w}V${EXT.y + EXT.h}H296V610C300 330 238 160 262 -50Z`} /></clipPath>
             <path id={`${id}-hs`} d={HIGH_STREET} />
             <path id={`${id}-rv`} d={RIVER} />
             <mask id={`${id}-draw`}>
               <path className="route__mask" d={ROUTE} pathLength={1} />
             </mask>
           </defs>
-          <rect width={W} height={H} className="land" />
+          <rect x={EXT.x} y={EXT.y} width={EXT.w} height={EXT.h} className="land" />
           {[[WEST, `${id}-w`, "180 280"], [EAST, `${id}-e`, "470 280"]].map(([d, clip, pivot]) => {
             const dist = d as typeof WEST
             return (
@@ -200,16 +211,17 @@ export function SightingsMap() {
             <rect className="park" x="420" y="95" width="170" height="112" rx="14" />
             <path className="footpath" d="M428 190C470 150 520 175 584 108M470 99C478 140 520 160 540 205" />
           </g>
-          <path className="water" d={RIVER} />
-          <path className="road road--casing" d={HIGH_STREET} />
-          <path className="road road--casing" d={AVENUE} />
+          <path className="water" d={RIVER_LONG} />
+          <path className="road road--casing" d={HIGH_STREET_LONG} />
+          <path className="road road--casing" d={AVENUE_LONG} />
           <path className="road road--casing bridge" d="M562 411L566 457" />
-          <path className="road" d={HIGH_STREET} />
-          <path className="road" d={AVENUE} />
+          <path className="road" d={HIGH_STREET_LONG} />
+          <path className="road" d={AVENUE_LONG} />
           <path className="road bridge" d="M562 411L566 457" />
           <text className="label"><textPath href={`#${id}-hs`} startOffset="54%">High Street</textPath></text>
           <text className="label label--water"><textPath href={`#${id}-rv`} startOffset="58%">River</textPath></text>
           <text className="label" x="482" y="146" transform="rotate(7 505 150)">Park</text>
+          <path className="route route--casing" d={ROUTE} mask={`url(#${id}-draw)`} />
           <path className="route" d={ROUTE} mask={`url(#${id}-draw)`} />
         </svg>
         <div className="map__shade" aria-hidden="true" />
@@ -242,15 +254,18 @@ export function SightingsMap() {
       <div className="entry map__card">
         <div className="entry__head">
           <span>Your report</span>
-          <span className="num">{lastKnown.time}</span>
+          {/* The story repeats every 9 seconds, so it carries a pause control (WCAG 2.2.2); not shown when motion is reduced */}
+          {looping && (
+            <button type="button" className="map__pause" aria-pressed={paused} onClick={togglePause}>
+              {paused ? "Play" : "Pause"}
+            </button>
+          )}
         </div>
-        <dl className="entry__cells">
-          <div><dt>Vehicle</dt><dd>Grey estate</dd></div>
-          <div><dt>Reward</dt><dd>Offered</dd></div>
-        </dl>
+        <p className="map__vehicle">Blue hatchback, reward offered</p>
         <ul className="entry__list" aria-label="Sightings">
           {sightings.map((s, i) => (
-            <li key={s.time}>
+            // Each row arrives as its pin does
+            <li key={s.time} style={{ "--d": `${landAt[i]}ms` } as React.CSSProperties}>
               <button
                 type="button"
                 className={lit === i ? "is-open" : undefined}
@@ -269,13 +284,6 @@ export function SightingsMap() {
         </ul>
         <p className="entry__foot">{sightings[lit].where}</p>
       </div>
-
-      {/* The story repeats every 9 seconds, so it carries a pause control (WCAG 2.2.2); not shown when motion is reduced */}
-      {looping && (
-        <button type="button" className="map__pause" aria-pressed={paused} onClick={togglePause}>
-          {paused ? "Play" : "Pause"}
-        </button>
-      )}
     </div>
   )
 }
