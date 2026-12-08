@@ -2,10 +2,11 @@
 
 import { useEffect, useRef } from "react"
 import { AnonArt, AreaArt, ChatArt, LocationArt, RoughArt, ShareArt } from "@/components/feature-art"
+import { ScrollScene } from "@/components/scroll-scene"
 
 // What else the app does, in two groups. Each fact comes from the app's terms and privacy pages (public/app/*.html) or
-// the FAQ: change them together. A card's drawing replays when it is hovered; touch screens have no hover, so there it
-// plays once as the card scrolls into view. `wide` cards take two columns of the lined grid.
+// the FAQ: change them together. Each drawing plays with scrolling (or swiping), and again when its card is hovered.
+// `wide` cards take two columns of the lined grid.
 const groups = [
   {
     id: "do",
@@ -73,22 +74,6 @@ export function FeaturesSection() {
     return () => window.removeEventListener("resize", set)
   }, [])
 
-  useEffect(() => {
-    if (!row.current || !window.matchMedia("(hover: none)").matches) return
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (!entry.isIntersecting) continue
-          entry.target.classList.add("is-on")
-          observer.unobserve(entry.target)
-        }
-      },
-      { threshold: 0.6 },
-    )
-    for (const card of row.current.querySelectorAll(".feature")) observer.observe(card)
-    return () => observer.disconnect()
-  }, [])
-
   return (
     <section className="section" id="features" aria-labelledby="features-h">
       <div className="container">
@@ -104,7 +89,7 @@ export function FeaturesSection() {
               <ul className="features__list" role="list" aria-labelledby={`features-${g.id}`}>
                 {g.features.map((f) => (
                   <li key={f.key} className={f.wide ? "feature feature--wide" : "feature"}>
-                    <div className="art" aria-hidden="true"><f.Art /></div>
+                    <ScrollScene className="art" replayOn=".feature"><f.Art /></ScrollScene>
                     <div className="feature__text">
                       {/* On phones the groups share one swipe row, so each card names its own; the h3 says it to screen readers */}
                       <p className="feature__group" aria-hidden="true">{g.title}</p>

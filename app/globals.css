@@ -489,6 +489,17 @@ main:has(.legal-page--download, .support) + footer .close { display: none; }
 .hero::before, .legal-page--download::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background-image: linear-gradient(var(--color-grid-strong) 1px, transparent 1px), linear-gradient(90deg, var(--color-grid-strong) 1px, transparent 1px); background-size: 48px 48px; background-position: center top; -webkit-mask-image: radial-gradient(85% 80% at var(--grid-at), black 45%, transparent); mask-image: radial-gradient(85% 80% at var(--grid-at), black 45%, transparent); }
 @media (max-width: 60rem) { .hero { --grid-at: 50% 22%; } }
 
+/* Scroll motion, site-wide ----------------------------------------------------------------------------------------
+   Blocks rise into place as they scroll in, and sink back on the way out. Plain CSS: a browser without view timelines,
+   or a visitor with reduced motion, sees everything still. A block with the keyboard focus is always fully shown.
+   Not for anything inside a box that hides or scrolls its overflow, or at the very foot of a page: neither would finish. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    :is(.head, .features, .features__hint, .side h3, .side li, .money > *, .chapter__cta, .safety > *, .safety__demo, .faq__label, .faq__card, .letter__note, .close__text, .lock):not(:focus-within) { animation: rise linear both; animation-timeline: view(); animation-range: entry 0px entry 240px; }
+  }
+}
+@keyframes rise { from { opacity: 0; translate: 0 36px; } }
+
 /* The full-width map ----------------------------------------------------------------------------------------------
    Wide screens only. The map box keeps its place and its pins; the town spills out of it to fill the hero, in place of
    the street grid. A wash of page colour over the town (under the pins, words and phone) keeps the words clear. */
