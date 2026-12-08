@@ -63,10 +63,10 @@ Rewrite for voice if you like, but keep every fact and add none:
   tracking, and others see a rough last-seen location unless it was a street or car park. No photo of the founder.
 
 ## Visuals
-- Owner decision, 2026-12-07: **graphite and orange** (replaces black and yellow the same day). Cool charcoal, one soft
-  orange, grey panels behind drawings and screens, pale grey for the light band. No police blue or yellow, no diagonal
-  stripes, chevrons or checks. Orange is never text or a focus ring on a light or grey background. This replaces the
-  palette advice below.
+- Owner decision, 2026-12-08: **black and white** (replaces graphite and orange). Light by default with a dark mode
+  switch in the header; no colour outside the app screens; pale panels behind drawings; one contrast band. No police
+  blue or yellow, no diagonal stripes, chevrons or checks. Links in text need underlines, since they have no colour of
+  their own. This replaces the palette advice below.
 - **Lead with the app's UI, not stock photography.** The four phone screens in `public/images/app/`
   (`hero`, `step-1`, `step-2`, `step-3`, 600×1172 WebP) are skeleton placeholders. Real screenshots will
   overwrite those same paths later, so keep using those files and paths in phone frames

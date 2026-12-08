@@ -35,7 +35,7 @@ const outcomes = [
 
 export function RewardsSection() {
   return (
-    <section className="section section--light" id="rewards" aria-labelledby="rewards-h">
+    <section className="section section--band" id="rewards" aria-labelledby="rewards-h">
       <div className="container">
         <div className="head">
           <h2 id="rewards-h">Whichever side you’re on</h2>

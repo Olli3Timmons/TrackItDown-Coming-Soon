@@ -3,6 +3,7 @@ import { Red_Hat_Display, Red_Hat_Text, Red_Hat_Mono } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import { Header } from '@/components/header'
 import { Footer } from '@/components/footer'
+import { ThemeProvider } from '@/components/theme-provider'
 import './globals.css'
 
 // Hallmark redesign (theme Furrow, app/globals.css stamp). next/font self-hosts the faces, so visitors make no
@@ -11,7 +12,8 @@ const display = Red_Hat_Display({ subsets: ['latin'], weight: ['600'], display: 
 const text = Red_Hat_Text({ subsets: ['latin'], weight: ['400', '500'], display: 'swap', variable: '--font-rh-text' })
 const mono = Red_Hat_Mono({ subsets: ['latin'], weight: ['400', '500'], display: 'swap', variable: '--font-rh-mono' })
 
-export const viewport: Viewport = { themeColor: '#17191c', colorScheme: 'dark', viewportFit: 'cover' }
+// The header switch repaints themeColor for dark mode; color-scheme comes from tokens.css
+export const viewport: Viewport = { themeColor: '#fafafa', viewportFit: 'cover' }
 
 export const metadata: Metadata = {
   // www is the primary domain on Vercel (the bare domain redirects to it)
@@ -52,9 +54,12 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: js }} />
       </head>
       <body>
-        <Header />
-        {children}
-        <Footer />
+        {/* Light until the visitor chooses; the choice is kept in their browser */}
+        <ThemeProvider attribute="data-theme" defaultTheme="light" enableSystem={false} disableTransitionOnChange>
+          <Header />
+          {children}
+          <Footer />
+        </ThemeProvider>
         <Analytics />
       </body>
     </html>
