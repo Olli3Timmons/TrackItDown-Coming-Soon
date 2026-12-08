@@ -87,8 +87,8 @@ html { scroll-behavior: smooth; }
 .nowrap { white-space: nowrap; }
 /* Sized to its own column, not the window, so a scrollbar never splits "Stolen vehicle?" */
 @media (min-width: 60rem) { .hero__text { container-type: inline-size; } .hero h1 { font-size: min(var(--text-display), 14.5cqi); } }
-/* Stage: the map bleeds off the outer edge of the container */
-.hero .map { margin-right: calc(-1 * var(--gutter)); border-radius: var(--radius-entry) 0 0 var(--radius-entry); }
+/* The app screen beside the map: only where there is room for all three columns (layout at the end of this file) */
+.hero__phone { display: none; }
 .hero .lead { margin-top: var(--space-lg); max-width: 34ch; color: var(--color-ink-2); }
 .hero__actions { display: grid; gap: var(--space-md); justify-items: start; margin-top: var(--space-xl); }
 
@@ -104,7 +104,8 @@ a.store:active { transform: translateY(1px); }
 /* The sightings map, drawn as a night map: blocks, side streets, two main roads, a park and a river */
 .map { position: relative; aspect-ratio: 640 / 560; border-radius: var(--radius-entry); overflow: hidden; box-shadow: inset 0 0 0 1px var(--color-rule); }
 .map__field { position: absolute; inset: 0; }
-.map__land { width: 100%; height: 100%; transition: opacity 900ms var(--ease-out), scale 1400ms var(--ease-out); }
+/* Sized inline: bigger than its box, which clips it except where the hero lets it out. The box, not the drawing, takes the pointer */
+.map__land { position: absolute; max-width: none; pointer-events: none; transition: opacity 900ms var(--ease-out), scale 1400ms var(--ease-out); }
 .map__land .land { fill: var(--color-land); }
 .map__land .blocks { fill: var(--color-block); }
 .map__land .streets { fill: none; stroke: color-mix(in oklab, var(--color-road) 70%, var(--color-land)); stroke-width: 3; }
@@ -386,7 +387,6 @@ a.store:active { transform: translateY(1px); }
   .bar__menu { display: block; }
   .bar__links + .bar__menu { margin-left: auto; }
   .hero { min-height: 0; padding-block: var(--space-xl) var(--space-2xl); }
-  .hero .map { margin-right: 0; border-radius: var(--radius-entry); }
   .hero__grid, .close__grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }
   .faq__cards, .support__ways { grid-template-columns: minmax(0, 1fr); }
   .features { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -456,3 +456,23 @@ main:has(.legal-page--download, .support) + footer .close { display: none; }
 .hero { --grid-at: 28% 42%; }
 .hero::before, .legal-page--download::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background-image: linear-gradient(var(--color-grid-strong) 1px, transparent 1px), linear-gradient(90deg, var(--color-grid-strong) 1px, transparent 1px); background-size: 48px 48px; background-position: center top; -webkit-mask-image: radial-gradient(85% 80% at var(--grid-at), black 45%, transparent); mask-image: radial-gradient(85% 80% at var(--grid-at), black 45%, transparent); }
 @media (max-width: 60rem) { .hero { --grid-at: 50% 22%; } }
+
+/* The full-width map ----------------------------------------------------------------------------------------------
+   Wide screens only. The map box keeps its place and its pins; the town spills out of it to fill the hero, in place of
+   the street grid. A wash of page colour over the town (under the pins, words and phone) keeps the words clear. */
+@media (min-width: 60.01rem) {
+  .hero { overflow: clip; }
+  .hero::before { content: none; }
+  .hero::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(90deg, var(--color-paper) calc(50% - 560px), color-mix(in srgb, var(--color-paper) 72%, transparent) calc(50% - 300px), transparent calc(50% - 60px), transparent calc(50% + 640px), var(--color-paper) calc(50% + 920px)), linear-gradient(var(--color-paper), transparent 14%, transparent 80%, var(--color-paper)); }
+  .hero .map { overflow: visible; box-shadow: none; }
+  .hero .map__shade { display: none; }
+  /* The map box is smaller here, so the card hangs a little below it to stay clear of the last-known pin */
+  .hero .map__card { bottom: -4%; }
+  .hero :where(.map__ring, .pin) { z-index: 2; }
+  .hero__text { position: relative; z-index: 2; }
+}
+@media (min-width: 80rem) {
+  .hero__grid { grid-template-columns: minmax(0, 4fr) minmax(0, 5fr) auto; gap: var(--space-xl); }
+  .hero__phone { position: relative; z-index: 2; display: grid; justify-items: center; gap: var(--space-xs); margin: 0; color: var(--color-muted); font-size: var(--text-xs); }
+  .hero__phone .screen { width: min(270px, calc((100dvh - 200px) * 880 / 1912)); overflow: hidden; border: 8px solid var(--color-deep); border-radius: 40px; }
+}
