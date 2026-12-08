@@ -141,8 +141,8 @@ export function SightingsMap() {
       sync()
     }, { threshold: 0.3 })
     io.observe(el)
-    // Hover and focus on the map or the card hold the loop (not the pause button, so Play acts at once)
-    const zones = [el.querySelector(".map__field"), el.querySelector(".map__card")].filter(Boolean) as HTMLElement[]
+    // Hover and focus on the map or the card's list hold the loop (not the pause button above it, so Play acts at once)
+    const zones = [el.querySelector(".map__field"), el.querySelector(".entry__list")].filter(Boolean) as HTMLElement[]
     const inZone = (n: Node | null) => zones.some((z) => n && z.contains(n))
     const enter = () => { held = true; sync() }
     const leave = (e: Event) => {
@@ -221,6 +221,7 @@ export function SightingsMap() {
           <text className="label"><textPath href={`#${id}-hs`} startOffset="54%">High Street</textPath></text>
           <text className="label label--water"><textPath href={`#${id}-rv`} startOffset="58%">River</textPath></text>
           <text className="label" x="482" y="146" transform="rotate(7 505 150)">Park</text>
+          <path className="route route--casing" d={ROUTE} mask={`url(#${id}-draw)`} />
           <path className="route" d={ROUTE} mask={`url(#${id}-draw)`} />
         </svg>
         <div className="map__shade" aria-hidden="true" />
@@ -253,15 +254,18 @@ export function SightingsMap() {
       <div className="entry map__card">
         <div className="entry__head">
           <span>Your report</span>
-          <span className="num">{lastKnown.time}</span>
+          {/* The story repeats every 9 seconds, so it carries a pause control (WCAG 2.2.2); not shown when motion is reduced */}
+          {looping && (
+            <button type="button" className="map__pause" aria-pressed={paused} onClick={togglePause}>
+              {paused ? "Play" : "Pause"}
+            </button>
+          )}
         </div>
-        <dl className="entry__cells">
-          <div><dt>Vehicle</dt><dd>Grey estate</dd></div>
-          <div><dt>Reward</dt><dd>Offered</dd></div>
-        </dl>
+        <p className="map__vehicle">Blue hatchback, reward offered</p>
         <ul className="entry__list" aria-label="Sightings">
           {sightings.map((s, i) => (
-            <li key={s.time}>
+            // Each row arrives as its pin does
+            <li key={s.time} style={{ "--d": `${landAt[i]}ms` } as React.CSSProperties}>
               <button
                 type="button"
                 className={lit === i ? "is-open" : undefined}
@@ -280,13 +284,6 @@ export function SightingsMap() {
         </ul>
         <p className="entry__foot">{sightings[lit].where}</p>
       </div>
-
-      {/* The story repeats every 9 seconds, so it carries a pause control (WCAG 2.2.2); not shown when motion is reduced */}
-      {looping && (
-        <button type="button" className="map__pause" aria-pressed={paused} onClick={togglePause}>
-          {paused ? "Play" : "Pause"}
-        </button>
-      )}
     </div>
   )
 }

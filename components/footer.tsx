@@ -48,7 +48,7 @@ export function Footer() {
           </div>
           {/* A neighbour's lock screen the moment the alert lands: the alert people nearby get (step 2's words, the map's
               sample values: no plates, no real places). Drawn in code, so it needs no screenshot. */}
-          <div className="lock" role="img" aria-label="A phone lock screen at 21:41 with a TrackItDown alert: stolen vehicle reported near you, a grey estate last seen at 21:40">
+          <div className="lock" role="img" aria-label="A phone lock screen at 21:41 with a TrackItDown alert: stolen vehicle reported near you, a blue hatchback last seen at 21:40">
             <div aria-hidden="true">
               <p className="lock__time">21:41</p>
               <div className="lock__note">
@@ -57,7 +57,7 @@ export function Footer() {
                   TrackItDown<span className="lock__when">now</span>
                 </p>
                 <p className="lock__title">Stolen vehicle reported near you</p>
-                <p>Grey estate, last seen at 21:40. Seen it? Report a sighting.</p>
+                <p>Blue hatchback, last seen at 21:40. Seen it? Report a sighting.</p>
               </div>
             </div>
           </div>
