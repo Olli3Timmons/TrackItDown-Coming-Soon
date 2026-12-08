@@ -28,6 +28,7 @@
 
 /* "Whichever side you're on": the two drawings that play with scrolling */
 .ln--ghost { stroke-dasharray: 5 7; stroke: color-mix(in oklab, var(--color-deep) 55%, transparent); }
+.scene__text--big { font: 600 30px var(--font-display); }
 .scene__photo { fill: color-mix(in oklab, var(--color-deep) 10%, var(--scene-white)); }
 .scene__ping { fill: var(--color-accent); stroke: var(--color-deep); stroke-width: 2.8; }
 /* --p is set on the wrapper as the page scrolls. Every part is a paused animation, wound to the right moment by its
