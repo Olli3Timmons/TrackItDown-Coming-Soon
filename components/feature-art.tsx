@@ -171,6 +171,89 @@ const stops = [
   { x: 294, y: 56, time: "23:05", ms: 1600 },
 ]
 
+// ---------- The two sides, in "Whichever side you're on" ----------
+// These play with scrolling (components/scroll-scene.tsx): each part starts at --s and takes --len of the way through.
+const step = (s: number, len: number) => ({ "--s": s, "--len": len }) as CSSProperties
+
+function ScrubLine({ d, s, len = 0.18, className = "" }: { d: string; s: number; len?: number; className?: string }) {
+  return <path className={`ln s-draw ${className}`} pathLength={1} style={step(s, len)} d={d} />
+}
+
+function ScrubCar({ s }: { s: number }) {
+  return (
+    <g>
+      <ScrubLine className="ln--white" s={s} len={0.2} d={BODY} />
+      <ScrubLine s={s + 0.1} d={GLASS} />
+      <ScrubLine s={s + 0.13} d={DETAILS} />
+      <ScrubLine className="ln--white" s={s + 0.11} len={0.14} d={wheel(45)} />
+      <ScrubLine className="ln--white" s={s + 0.13} len={0.14} d={wheel(155)} />
+    </g>
+  )
+}
+
+// A label that lands with a small orange mark on its corner
+function Arrived({ s, x, w, children }: { s: number; x: number; w: number; children: string }) {
+  return (
+    <g className="s-pop" style={step(s, 0.18)}>
+      <Chip x={x} y={26} w={w}>{children}</Chip>
+      <circle className="scene__ping" cx={x + w - 4} cy="28" r="8" />
+    </g>
+  )
+}
+
+// The owner: the car, then the space it left, the report, and the first sighting coming in
+export function OwnerArt() {
+  return (
+    <Scene>
+      <ScrubLine s={0} len={0.14} d="M-80 208 H440" />
+      <g className="s-leave" style={step(0.36, 0.14)}>
+        <g transform="translate(18 128)"><ScrubCar s={0.04} /></g>
+      </g>
+      <g className="s-in" style={step(0.4, 0.14)}>
+        <path className="ln ln--ghost" transform="translate(18 128)" d={`${BODY} ${circle(45, 62, 16)} ${circle(155, 62, 16)}`} />
+      </g>
+      <ScrubLine className="ln--white" s={0.46} d={box(236, 24, 106, 174, 18)} />
+      <g className="s-pop" style={step(0.6, 0.16)}>
+        <text className="scene__text scene__text--dark" x="289" y="56" textAnchor="middle">Your report</text>
+        <rect className="scene__photo" x="250" y="68" width="78" height="56" rx="8" />
+        <g transform="translate(289 96)">
+          <path className="ln ln--white" d={box(-27, -14, 54, 28, 10)} />
+          <path className="ln ln--thin" d="M7 -10 L16 -8 Q18 0 16 8 L7 10 Z M-15 -10 L-20 -8 Q-21 0 -20 8 L-15 10 Z" />
+        </g>
+        <rect className="scene__chip" x="250" y="140" width="78" height="30" rx="15" />
+        <text className="scene__text" x="289" y="160" textAnchor="middle">Listed</text>
+      </g>
+      <Arrived s={0.78} x={20} w={188}>New sighting, 22:15</Arrived>
+    </Scene>
+  )
+}
+
+// The spotter: sees it from well away, takes a picture of the vehicle only, and sends it
+export function SpotterArt() {
+  return (
+    <Scene>
+      <ScrubLine s={0} len={0.14} d="M-80 197 H440" />
+      <g transform="translate(184 133) scale(0.82)">
+        <ScrubCar s={0.04} />
+        <ScrubLine className="ln--accent-fill" s={0.34} len={0.12} d={REAR_WINDOW} />
+      </g>
+      <ScrubLine className="ln--white" s={0.28} d={box(18, 76, 74, 120, 14)} />
+      <g className="s-in" style={step(0.46, 0.12)}>
+        <path className="ln ln--ghost" d="M104 176 H178" />
+        <path className="ln" d="M104 166 v20 M178 166 v20" />
+      </g>
+      <g className="s-pop" style={step(0.54, 0.16)}><Chip x={108} y={96} w={184}>From a safe distance</Chip></g>
+      {/* The picture on the phone: the vehicle in a frame */}
+      <g className="s-pop" style={step(0.66, 0.16)}>
+        <path className="ln ln--thin" d="M31 112 v-9 h9 M70 103 h9 v9 M79 142 v9 h-9 M40 151 h-9 v-9" />
+        <path className="ln ln--thin ln--white" d={box(37, 118, 36, 18, 6)} />
+        <path className="scene__dot" d={circle(55, 174, 9)} />
+      </g>
+      <Arrived s={0.8} x={20} w={150}>Sighting sent</Arrived>
+    </Scene>
+  )
+}
+
 export function ShareArt() {
   return (
     <Scene>
