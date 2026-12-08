@@ -1,10 +1,14 @@
+import { OwnerArt, SpotterArt } from "@/components/feature-art"
+import { ScrollScene } from "@/components/scroll-scene"
 
-// The two people the app serves, then one reward worked through. The page's one light band.
+// The two people the app serves, each headed by a drawing that plays with scrolling, then one reward worked through.
+// The page's one light band.
 // Money facts come from the app's terms (public/app/terms.html): change both together.
 // £500 reward: platform fee 1.5% + 20p = £7.70; 95% = £475; our 5% = £25. Listing fee £5 + 28p.
 const sides = [
   {
     title: "Your vehicle was stolen",
+    Art: OwnerArt,
     steps: [
       "Report it to the police first and get a crime reference number.",
       "List it with photos, where it was last seen, and a reward or the listing fee.",
@@ -14,6 +18,7 @@ const sides = [
   },
   {
     title: "You’ve spotted one",
+    Art: SpotterArt,
     steps: [
       "Stay where you’re safe. Never approach or follow the vehicle, or confront anyone.",
       "Send where and when you saw it. Add a photo only if you can take one safely.",
@@ -40,6 +45,7 @@ export function RewardsSection() {
         <div className="sides">
           {sides.map((side) => (
             <div key={side.title} className="side">
+              <ScrollScene className="art side__art"><side.Art /></ScrollScene>
               <h3>{side.title}</h3>
               <ol>
                 {side.steps.map((step) => <li key={step}>{step}</li>)}

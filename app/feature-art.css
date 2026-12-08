@@ -26,24 +26,43 @@
 .scene__name { fill: var(--color-muted); }
 .ln.scene__button { fill: var(--scene-white); }
 
+/* "Whichever side you're on": the two drawings that play with scrolling */
+.ln--ghost { stroke-dasharray: 5 7; stroke: color-mix(in oklab, var(--color-deep) 55%, transparent); }
+.scene__photo { fill: color-mix(in oklab, var(--color-deep) 10%, var(--scene-white)); }
+.scene__ping { fill: var(--color-accent); stroke: var(--color-deep); stroke-width: 2.8; }
+/* --p is set on the wrapper as the page scrolls. Every part is a paused animation, wound to the right moment by its
+   negative delay, so it runs forwards and backwards with the scroll. Pops overshoot slightly, like a spring. */
+@media (prefers-reduced-motion: no-preference) {
+  .scrub :is(.s-draw, .s-pop, .s-in, .s-leave) { animation-duration: calc(var(--len, 0.2) * 1s); animation-delay: calc((var(--s, 0) - var(--p, 0)) * 1s); animation-timing-function: linear; animation-fill-mode: both; animation-play-state: paused; }
+  .scrub .s-draw { stroke-dasharray: 1 2; animation-name: art-draw; }
+  .scrub .s-draw:is(.ln--white, .ln--accent-fill) { animation-name: art-draw, art-wash; }
+  .scrub .s-pop { animation-name: art-pop; animation-timing-function: linear(0, 0.36 12%, 0.83 27%, 1.05 42%, 1.07 52%, 1.01 68%, 0.99 82%, 1); }
+  .scrub .s-in { animation-name: art-in; }
+  .scrub .s-leave { animation-name: art-leave; }
+}
+@keyframes art-in { from { opacity: 0; } }
+@keyframes art-leave { from { opacity: 1; } }
+
 /* How each drawing rests when its redraw shows a passing part */
-.a-pin, .a-during, .a-open, .a-name { opacity: 0; }
+.a-pin, .a-during, .a-open, .a-name, .s-leave { opacity: 0; }
 .a-sharp { opacity: 0.55; }
 
-/* The redraw: while the card is hovered, or once as it scrolls into view on touch screens (.is-on). Lines draw on, their
-   fills follow, labels fade in. The dash is set only here and every keyframe ends where the drawing rests, so without
-   motion the finished drawing simply shows. */
+/* The redraw in "More in the app", driven the same way: --p winds a 3.2 second timeline (REPLAY_MS in
+   components/scroll-scene.tsx), and each part starts at its own --d along it. Lines draw on, their fills follow, labels
+   fade in. The dash is set only here and every keyframe ends where the drawing rests, so without motion the finished
+   drawing simply shows. */
 @media (prefers-reduced-motion: no-preference) {
-  .feature:is(:hover, .is-on) .draw { stroke-dasharray: 1 2; animation: art-draw 900ms var(--ease-in-out) var(--d, 0ms) backwards; }
-  .feature:is(:hover, .is-on) .draw:is(.ln--white, .ln--accent-fill, .ln--veil) { animation: art-draw 900ms var(--ease-in-out) var(--d, 0ms) backwards, art-wash 350ms ease-out calc(var(--d, 0ms) + 700ms) backwards; }
-  .feature:is(:hover, .is-on) .a-pop { animation: art-pop 500ms var(--ease-out) var(--d, 0ms) backwards; }
-  .feature:is(:hover, .is-on) .a-during { animation: art-during 900ms linear var(--d, 0ms); }
-  .feature:is(:hover, .is-on) .a-dot { animation: art-dot 450ms ease-in-out var(--d, 0ms) 2; }
-  .feature:is(:hover, .is-on) .a-sharp { animation: art-sharp 900ms ease-out var(--d, 0ms) backwards; }
-  .feature:is(:hover, .is-on) .a-pin { animation: art-pin 800ms ease-in var(--d, 0ms) backwards; }
-  .feature:is(:hover, .is-on) .a-open { animation: art-open 2600ms ease-in-out backwards; }
-  .feature:is(:hover, .is-on) .a-shut { animation: art-shut 2600ms ease-in-out backwards; }
-  .feature:is(:hover, .is-on) .a-name { animation: art-name 600ms ease-in var(--d, 0ms) backwards; }
+  .scrub .draw { stroke-dasharray: 1 2; animation: art-draw 900ms var(--ease-in-out) both paused; }
+  .scrub .a-pop { animation: art-pop 500ms var(--ease-out) both paused; }
+  .scrub .a-during { animation: art-during 900ms linear both paused; }
+  .scrub .a-dot { animation: art-dot 450ms ease-in-out 2 both paused; }
+  .scrub .a-sharp { animation: art-sharp 900ms ease-out both paused; }
+  .scrub .a-pin { animation: art-pin 800ms ease-in both paused; }
+  .scrub .a-open { animation: art-open 2600ms ease-in-out both paused; }
+  .scrub .a-shut { animation: art-shut 2600ms ease-in-out both paused; }
+  .scrub .a-name { animation: art-name 600ms ease-in both paused; }
+  .scrub :is(.draw, .a-pop, .a-during, .a-dot, .a-sharp, .a-pin, .a-open, .a-shut, .a-name) { animation-delay: calc(var(--d, 0ms) - var(--p, 0) * 3200ms); }
+  .scrub .draw:is(.ln--white, .ln--accent-fill, .ln--veil) { animation: art-draw 900ms var(--ease-in-out) both paused, art-wash 350ms ease-out both paused; animation-delay: calc(var(--d, 0ms) - var(--p, 0) * 3200ms), calc(var(--d, 0ms) + 700ms - var(--p, 0) * 3200ms); }
 }
 @keyframes art-draw { from { stroke-dashoffset: 1.01; } }
 @keyframes art-wash { from { fill-opacity: 0; } }
