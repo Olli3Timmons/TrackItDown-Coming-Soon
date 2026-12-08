@@ -22,7 +22,7 @@ export function HeroSection() {
         {/* The same file and alt text as walkthrough step 2, so it is only downloaded once */}
         <figure className="hero__phone">
           <div className="screen">
-            <Image src="/images/app/step-2.webp" alt="The app's list of stolen vehicles nearby, each with a photo, number plate and reward" width={880} height={1912} />
+            <Image src="/images/app/step-2.webp" alt="The app's list of stolen vehicles nearby, each with a photo, number plate and reward" width={880} height={1912} loading="eager" />
           </div>
           <figcaption>Example data</figcaption>
         </figure>

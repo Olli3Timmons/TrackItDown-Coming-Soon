@@ -474,5 +474,6 @@ main:has(.legal-page--download, .support) + footer .close { display: none; }
 @media (min-width: 80rem) {
   .hero__grid { grid-template-columns: minmax(0, 4fr) minmax(0, 5fr) auto; gap: var(--space-xl); }
   .hero__phone { position: relative; z-index: 2; display: grid; justify-items: center; gap: var(--space-xs); margin: 0; color: var(--color-muted); font-size: var(--text-xs); }
+  .hero__phone figcaption { padding: var(--space-3xs) var(--space-xs); border-radius: var(--radius-pill); background: var(--color-paper); }
   .hero__phone .screen { width: min(270px, calc((100dvh - 200px) * 880 / 1912)); overflow: hidden; border: 8px solid var(--color-deep); border-radius: 40px; }
 }
