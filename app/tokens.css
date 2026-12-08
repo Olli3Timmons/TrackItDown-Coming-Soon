@@ -1,5 +1,5 @@
 :root {
-  color-scheme: dark;
+  color-scheme: light;
   --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
   --text-xs: 0.8125rem; --text-sm: 0.875rem; --text-md: 1rem; --text-lg: 1.25rem; --text-xl: 1.5625rem; --text-2xl: 1.953rem; --text-3xl: 2.441rem;
   --text-display-s: clamp(2.25rem, 4vw + 0.5rem, 3.75rem); --text-display: clamp(2.75rem, 5vw + 1rem, 5.25rem);
@@ -9,18 +9,29 @@
   --color-error: oklch(52% 0.19 27); --color-success: oklch(50% 0.12 150);
   --container: 1440px; --gutter: 64px; --gap-columns: 32px; --section-gap-s: 120px; --section-gap: 144px; --section-gap-l: 176px;
   --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky: 200; --z-sticky-nav: 300; --z-modal: 400; --z-toast: 500; --z-tooltip: 600;
-  /* Graphite and orange (owner, 2026-12-07). Cool charcoal, one soft orange, grey panels behind drawings and screens. */
-  --color-paper: #17191c; --color-paper-2: #23262b; --color-paper-3: #1d2024; --color-deep: #0c0d0e; --color-on-deep: #f2f2f0; --color-on-deep-2: #a7adb4; --color-water-soft: #2b2d2f; --color-road: #36373a; --color-land: #1e2125; --color-block: #2d3035; --color-road-main: #4c4d4f;
-  --color-ink: #f2f2f0; --color-ink-2: #d1d1d0; --color-muted: #a7adb4; --color-rule: #36373a;
-  --color-accent: #f28a57; --color-accent-ink: #1f0e05; --color-accent-soft: #3e2d27; --color-focus: #f28a57; --color-panel: #c5c9ce;
-  --color-green-soft: #362924;
-  --color-contour: #70757c; --color-water: #a7adb4; --color-hedge: #a7adb4;
-  --color-grid: #2b2d2f; --color-grid-strong: #3c3e40; --color-sheet: #36373a;
+  /* Black and white (owner, 2026-12-08). No colour outside the app screens. Light by default; dark values below. */
+  --color-paper: #fafafa; --color-paper-2: #ffffff; --color-paper-3: #f3f3f3; --color-deep: #1d1d1d; --color-on-deep: #f5f5f5; --color-on-deep-2: #c7c7c7; --color-water-soft: #dfdfdf; --color-road: #ffffff; --color-land: #efefef; --color-block: #e5e5e5; --color-road-main: #ffffff;
+  --color-ink: #151515; --color-ink-2: #3a3a3a; --color-muted: #666666; --color-rule: #dcdcdc;
+  --color-accent: #151515; --color-accent-ink: #fafafa; --color-accent-soft: #e1e1e1; --color-focus: #151515; --color-panel: #ececec;
+  --color-green-soft: #dfdfdf;
+  --color-contour: #b5b5b5; --color-water: #666666; --color-hedge: #666666;
+  --color-grid: #ececec; --color-grid-strong: #e3e3e3; --color-sheet: #dadada;
   --font-display: var(--font-rh-display), "Red Hat Display", ui-sans-serif, sans-serif; --font-body: var(--font-rh-text), "Red Hat Text", ui-sans-serif, system-ui, sans-serif;
   --font-outlier: var(--font-rh-mono), "Red Hat Mono", ui-monospace, monospace;
   --radius-card: 10px; --radius-entry: 14px; --radius-pill: 6px; --rule-hair: 1px;
-  /* Dark: elevation is lightness and a hairline ring, never a drop shadow (a shadow on dark reads as glow) */
+  /* Elevation is lightness and a hairline ring, never a drop shadow */
   --shadow-card: 0 0 0 1px var(--color-rule);
   --shadow-lift: 0 0 0 1px var(--color-rule);
   --tracking-display: -0.035em; --display-weight: 600;
+}
+
+/* Chosen with the header switch (next-themes sets data-theme). Drawing panels stay pale, because the ink is dark. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-paper: #0f0f0f; --color-paper-2: #1a1a1a; --color-paper-3: #141414; --color-deep: #000000; --color-on-deep: #f2f2f2; --color-on-deep-2: #a3a3a3; --color-water-soft: #262626; --color-road: #333333; --color-land: #171717; --color-block: #262626; --color-road-main: #4a4a4a;
+  --color-ink: #f2f2f2; --color-ink-2: #d0d0d0; --color-muted: #a3a3a3; --color-rule: #333333;
+  --color-accent: #f2f2f2; --color-accent-ink: #111111; --color-accent-soft: #2a2a2a; --color-focus: #f2f2f2; --color-panel: #d4d4d4;
+  --color-green-soft: #262626;
+  --color-contour: #6e6e6e; --color-water: #a3a3a3; --color-hedge: #a3a3a3;
+  --color-grid: #212121; --color-grid-strong: #333333; --color-sheet: #333333;
 }

@@ -14,7 +14,7 @@ export default function PrivacyPage() {
       <section className="legal-page">
       <article className="mx-auto max-w-2xl px-4 py-16 text-muted-foreground [&_a]:text-link [&_a]:underline [&_h2]:mt-10 [&_h2]:mb-3 [&_h2]:text-xl [&_h2]:font-semibold [&_h2]:text-foreground [&_li]:mt-2 [&_p]:mt-3 [&_p]:leading-relaxed [&_ul]:list-disc [&_ul]:pl-5">
         <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">Privacy notice</h1>
-        <p>Last updated: 1 December 2026</p>
+        <p>Last updated: 8 December 2026</p>
 
         <p>
           This notice explains how Trackitdown Ltd (company no. 17532660, registered in England &amp; Wales) handles
@@ -39,7 +39,10 @@ export default function PrivacyPage() {
             If you send us a message through the form on our support page: your name, your email address and your
             message. We use them only to reply to you.
           </li>
-          <li>No cookies, and nothing is stored on your device.</li>
+          <li>
+            No cookies. If you switch between light and dark mode, your browser remembers that choice on your device.
+            It is not sent to us, and nothing else is stored.
+          </li>
           <li>
             Anonymous visit statistics through Vercel Web Analytics: pages viewed, the site that referred you, country,
             browser and device type. It does not use cookies and does not identify you.

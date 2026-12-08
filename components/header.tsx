@@ -2,6 +2,8 @@
 
 import { useEffect, useRef } from "react"
 import { LAUNCHED, MAIN_ACTION } from "@/lib/store"
+import { Moon, Sun } from "lucide-react"
+import { useTheme } from "next-themes"
 import Image from "next/image"
 import Link from "next/link"
 
@@ -17,6 +19,12 @@ const links = [
 
 export function Header() {
   const bar = useRef<HTMLElement>(null)
+  const { resolvedTheme, setTheme } = useTheme()
+
+  // Keeps the phone browser's own bar the same colour as the page
+  useEffect(() => {
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", resolvedTheme === "dark" ? "#0f0f0f" : "#fafafa")
+  }, [resolvedTheme])
 
   useEffect(() => {
     let last = window.scrollY
@@ -55,6 +63,11 @@ export function Header() {
             ))}
           </nav>
           {LAUNCHED && <Link className="btn btn--small bar__action" href={MAIN_ACTION.href}>{MAIN_ACTION.label}</Link>}
+          {/* Both faces are rendered and CSS picks one, so the server and the browser always agree */}
+          <button type="button" className="bar__theme" onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}>
+            <span className="to-dark"><Moon size={20} aria-hidden="true" /><span className="sr-only">Switch to dark mode</span></span>
+            <span className="to-light"><Sun size={20} aria-hidden="true" /><span className="sr-only">Switch to light mode</span></span>
+          </button>
           {/* Under 60rem the links fold into a native disclosure, so the menu works without script */}
           <details className="bar__menu">
             <summary aria-label="Menu">

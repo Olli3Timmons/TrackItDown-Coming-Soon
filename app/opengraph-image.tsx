@@ -6,7 +6,7 @@ export const size = { width: 1200, height: 630 }
 export const contentType = "image/png"
 
 // The site tokens (app/tokens.css) in hex, because the image renderer cannot read CSS custom properties
-const token = { paper: "#17191c", ink: "#f2f2f0", muted: "#a7adb4", accent: "#f28a57", tile: "#0c0d0e" }
+const token = { paper: "#fafafa", ink: "#151515", muted: "#666666", accent: "#151515", tile: "#1d1d1d", mark: "#ffffff" }
 
 // Link preview for WhatsApp, Facebook, X etc. Rendered at build time.
 export default function OpengraphImage() {
@@ -16,9 +16,9 @@ export default function OpengraphImage() {
         <div style={{ display: "flex", alignItems: "center", gap: 24 }}>
           <svg width="72" height="72" viewBox="0 0 1024 1024" aria-hidden="true">
             <rect width="1024" height="1024" rx="224" fill={token.tile} stroke={token.muted} strokeWidth="16" />
-            <rect x="237" y="218" width="550" height="166" rx="83" fill={token.ink} />
-            <rect x="429" y="218" width="166" height="550" rx="83" fill={token.ink} />
-            <circle cx="736" cy="691" r="77" fill={token.ink} />
+            <rect x="237" y="218" width="550" height="166" rx="83" fill={token.mark} />
+            <rect x="429" y="218" width="166" height="550" rx="83" fill={token.mark} />
+            <circle cx="736" cy="691" r="77" fill={token.mark} />
           </svg>
           <div style={{ fontSize: 40, fontWeight: 600 }}>TrackItDown</div>
         </div>
