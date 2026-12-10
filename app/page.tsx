@@ -16,8 +16,16 @@ const SITE = "https://www.trackitdown.co.uk"
 const jsonLd = [
   {
     "@context": "https://schema.org",
+    "@type": "WebSite",
+    // The name Google shows above search results; the alternates are how people type it
+    name: "Trackitdown",
+    alternateName: ["TrackItDown", "Track It Down"],
+    url: SITE,
+  },
+  {
+    "@context": "https://schema.org",
     "@type": "Organization",
-    name: "TrackItDown",
+    name: "Trackitdown",
     legalName: "Trackitdown Ltd",
     url: SITE,
     logo: `${SITE}/apple-icon.png`,
