@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     title: 'TrackItDown: stolen vehicle? Let your area look out.',
     description: 'Report it in under a minute. People nearby get an alert and send sightings to your map.',
     type: 'website',
-    url: 'https://www.trackitdown.co.uk',
+    url: './', // resolves to each page's own address
     siteName: 'TrackItDown',
   },
   // Preview image, favicon and Apple icon come from app/opengraph-image.tsx, app/icon.svg and app/apple-icon.png
