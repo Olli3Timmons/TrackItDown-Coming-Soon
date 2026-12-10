@@ -19,11 +19,11 @@ export function HeroSection() {
           </div>
         </div>
         <SightingsMap />
-        {/* The owner's side of the map's story. The same file and alt text as walkthrough step 4, so it is only downloaded once */}
+        {/* The app's own map. The same file and alt text as walkthrough step 3, so it is only downloaded once */}
         <figure className="hero__phone">
           <figcaption>Example data</figcaption>
           <div className="screen">
-            <Image src="/images/app/step-4.webp" alt="The app's inbox, with notifications that someone spotted your vehicle" width={880} height={1912} loading="eager" />
+            <Image src="/images/app/step-3.webp" alt="The app's map of stolen vehicles in an area, marked by reward" width={880} height={1912} loading="eager" />
           </div>
         </figure>
       </div>
