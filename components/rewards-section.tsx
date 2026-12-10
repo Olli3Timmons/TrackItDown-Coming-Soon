@@ -1,3 +1,4 @@
+import Link from "next/link"
 import { OwnerArt, SpotterArt } from "@/components/feature-art"
 import { ScrollScene } from "@/components/scroll-scene"
 
@@ -15,6 +16,7 @@ const sides = [
       "Pass each sighting to the police. Don’t go there yourself.",
       "If a sighting gets your vehicle back, you choose which one to credit.",
     ],
+    more: { href: "/stolen-car", label: "What to do first if your car is stolen" },
   },
   {
     title: "You’ve spotted one",
@@ -50,6 +52,7 @@ export function RewardsSection() {
               <ol>
                 {side.steps.map((step) => <li key={step}>{step}</li>)}
               </ol>
+              {side.more && <p className="side__more"><Link className="link" href={side.more.href}>{side.more.label}</Link></p>}
             </div>
           ))}
         </div>
