@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   // www is the primary domain on Vercel (the bare domain redirects to it)
   metadataBase: new URL('https://www.trackitdown.co.uk'),
   title: {
-    default: 'TrackItDown: report a stolen vehicle and let your area look out',
+    default: 'TrackItDown',
     template: '%s | TrackItDown',
   },
   description: 'Report a stolen car, van or bike in under a minute. People nearby get an alert, and their sightings appear on a map you can share with the police.',
