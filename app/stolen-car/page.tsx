@@ -7,10 +7,27 @@ import { LAUNCHED, platformsFor } from "@/lib/store"
 // checked 10 December 2026). If that guidance changes, change this page and the date with it.
 const GOVUK = "https://www.gov.uk/what-to-do-if-your-vehicle-has-been-stolen"
 
+const HEADLINE = "What to do if your car is stolen"
+const DESCRIPTION = "Your car has been stolen: report it to the police, get a crime reference number, tell your insurer, then DVLA. The steps in order, for UK drivers."
+
 export const metadata: Metadata = {
-  title: "What to do if your car is stolen (UK)",
-  description: "Your car has been stolen: report it to the police, get a crime reference number, tell your insurer, then DVLA. The steps in order, for UK drivers.",
+  title: `${HEADLINE} (UK)`,
+  description: DESCRIPTION,
   alternates: { canonical: "/stolen-car" },
+}
+
+const SITE = "https://www.trackitdown.co.uk"
+const publisher = { "@type": "Organization", name: "Trackitdown", url: SITE }
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  headline: HEADLINE,
+  description: DESCRIPTION,
+  image: `${SITE}/opengraph-image`,
+  dateModified: "2026-12-10", // the "We checked this page" date at the foot of the page
+  mainEntityOfPage: `${SITE}/stolen-car`,
+  author: publisher,
+  publisher,
 }
 
 const prose =
@@ -19,9 +36,14 @@ const prose =
 export default function StolenCarPage() {
   return (
     <main id="top">
+      <script
+        type="application/ld+json"
+        // Escape "<" so the JSON can't close the script tag
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
+      />
       <section className="legal-page">
         <article className={prose}>
-          <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">What to do if your car is stolen</h1>
+          <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">{HEADLINE}</h1>
           <p>
             Report it to the police, then tell your insurer. Here are the steps in order, for cars and vans in the UK.
           </p>
