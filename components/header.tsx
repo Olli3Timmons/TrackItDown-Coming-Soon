@@ -6,6 +6,7 @@ import { Moon, Sun } from "lucide-react"
 import { useTheme } from "next-themes"
 import Image from "next/image"
 import Link from "next/link"
+import { SectionLink } from "@/components/section-link"
 
 // nav: a retracting bar. It sticks to the top, slides up while you
 // read down and comes back the moment you scroll up. "/#…" so the links also work from /privacy and /terms.
@@ -50,16 +51,16 @@ export function Header() {
       <a className="skip" href="#top">Skip to content</a>
       <header className="bar" ref={bar}>
         <div className="container bar__row">
-          <Link className="wordmark" href="/#top" aria-label="TrackItDown home">
+          <SectionLink className="wordmark" href="/#top" aria-label="TrackItDown home">
             {/* The client's mark is white, so it sits on a dark app-icon tile */}
             <span className="wordmark__tile" aria-hidden="true">
               <Image src="/images/logo-mark.svg" alt="" width={16} height={16} />
             </span>
             <span>TrackItDown</span>
-          </Link>
+          </SectionLink>
           <nav className="bar__links" aria-label="Main">
             {links.map(({ href, label }) => (
-              <Link key={href} className="bar__link" href={href}>{label}</Link>
+              <SectionLink key={href} className="bar__link" href={href}>{label}</SectionLink>
             ))}
           </nav>
           {LAUNCHED && <Link className="btn btn--small bar__action" href={MAIN_ACTION.href}>{MAIN_ACTION.label}</Link>}
@@ -75,7 +76,7 @@ export function Header() {
             </summary>
             <nav aria-label="Main, small screens">
               {links.map(({ href, label }) => (
-                <Link key={href} href={href} onClick={(e) => { e.currentTarget.closest("details")?.removeAttribute("open") }}>{label}</Link>
+                <SectionLink key={href} href={href} onClick={(e) => { e.currentTarget.closest("details")?.removeAttribute("open") }}>{label}</SectionLink>
               ))}
             </nav>
           </details>

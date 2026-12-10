@@ -1,7 +1,7 @@
 import { LAUNCHED, platformsFor } from "@/lib/store"
 import { StoreButtons } from "@/components/store-buttons"
 import Image from "next/image"
-import Link from "next/link"
+import { SectionLink } from "@/components/section-link"
 import { SafetyLine } from "@/components/safety-line"
 
 // The close and the footer, shared with /download, /privacy and /terms. The close is the job (try): an ink band with
@@ -68,15 +68,15 @@ export function Footer() {
       <div className="container letter">
         <div className="letter__links">
           <div className="letter__brand">
-            <Link className="wordmark" href="/#top" aria-label="TrackItDown home">
+            <SectionLink className="wordmark" href="/#top" aria-label="TrackItDown home">
               <span className="wordmark__tile" aria-hidden="true"><Image src="/images/logo-mark.svg" alt="" width={16} height={16} /></span>
               <span>TrackItDown</span>
-            </Link>
+            </SectionLink>
             <p>Stolen vehicle reports, shared with people nearby</p>
           </div>
           <nav aria-label="Footer">
             <ul>
-              {links.map(({ href, label }) => <li key={label}><Link href={href}>{label}</Link></li>)}
+              {links.map(({ href, label }) => <li key={label}><SectionLink href={href}>{label}</SectionLink></li>)}
             </ul>
           </nav>
           <p className="letter__stay">Independent, not connected to any police force.</p>
