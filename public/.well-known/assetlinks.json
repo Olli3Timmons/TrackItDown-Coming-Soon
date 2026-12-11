@@ -1,0 +1,15 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls",
+      "delegate_permission/common.get_login_creds"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.olliet97.trackitdown.testbench",
+      "sha256_cert_fingerprints": [
+        "EF:00:31:EB:39:DE:E1:FF:BA:EC:97:A6:05:2E:46:6F:D4:AA:90:1D:38:48:FB:F4:83:39:A1:A9:4B:2D:3F:2D"
+      ]
+    }
+  }
+]

@@ -12,6 +12,15 @@ const nextConfig = {
   async rewrites() {
     return [{ source: "/app/:doc(privacy|terms|safety)", destination: "/app/:doc.html" }]
   },
+  // The app's passkeys: iOS wants this file, which has no extension, sent as JSON
+  async headers() {
+    return [
+      {
+        source: "/.well-known/apple-app-site-association",
+        headers: [{ key: "Content-Type", value: "application/json" }],
+      },
+    ]
+  },
 }
 
 export default nextConfig
