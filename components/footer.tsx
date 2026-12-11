@@ -12,6 +12,7 @@ const links = [
   { href: "/#safety", label: "Safety rules" },
   { href: "/#faq", label: "FAQ" },
   { href: "/stolen-car", label: "Car stolen?" },
+  { href: "/prevent-car-theft", label: "Prevent theft" },
   { href: "/about", label: "About" },
   { href: "/support", label: "Support" },
   { href: "/privacy", label: "Privacy" },

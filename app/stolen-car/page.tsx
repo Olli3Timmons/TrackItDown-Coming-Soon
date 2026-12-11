@@ -106,6 +106,9 @@ export default function StolenCarPage() {
             it on 10 December 2026.
           </p>
           <p>
+            To protect your next car, read <Link href="/prevent-car-theft">how to stop your car being stolen</Link>.
+          </p>
+          <p>
             <SafetyLine />
           </p>
         </article>
