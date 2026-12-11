@@ -3,7 +3,7 @@ import Link from "next/link"
 
 export const metadata: Metadata = {
   title: "Privacy",
-  description: "How Trackitdown Ltd handles data on trackitdown.co.uk.",
+  description: "How Trackitdown Ltd handles your data on trackitdown.co.uk: what the website collects, why, who processes it, how long we keep it and your rights.",
   alternates: { canonical: "/privacy" },
 }
 

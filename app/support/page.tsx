@@ -8,7 +8,7 @@ import { SupportForm } from "@/components/support-form"
 // questions (same source, so they can't drift; the FAQPage JSON-LD stays on the home page only).
 // No address on the page: messages go through the form, which emails them on from the server.
 export const metadata: Metadata = {
-  title: "Support",
+  title: "Help, support and account deletion",
   description: "Help with the TrackItDown app, how to delete your account, and common questions.",
   alternates: { canonical: "/support" },
 }
