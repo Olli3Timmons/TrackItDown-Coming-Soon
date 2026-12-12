@@ -27,7 +27,7 @@ const lists = [
       "Try to stop, block or take back a vehicle.",
       "Go onto private property for a closer look.",
       "Post a sighting on social media or in group chats.",
-      "Take a risk for a reward. Rewards are for information only.",
+      "Go after a vehicle to earn a reward. Rewards are for sightings.",
     ],
   },
 ]
