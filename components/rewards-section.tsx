@@ -75,7 +75,7 @@ export function RewardsSection() {
           ))}
           <p className="money__note">
             The platform fee isn’t normally refunded. Without a reward, listing costs £5.28 for 15 days (£5 plus a 28p
-            platform fee) and isn’t refunded. Rewards are for information only. <a className="link" href="/app/terms">Read the full terms</a>.
+            platform fee) and isn’t refunded. Rewards are for sightings. Never go after a vehicle to earn one. <a className="link" href="/app/terms">Read the full terms</a>.
           </p>
         </div>
       </div>
