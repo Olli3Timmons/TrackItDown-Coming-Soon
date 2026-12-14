@@ -20,7 +20,7 @@ export default function TermsPage() {
           <a href="/app/safety">safety rules</a>.
         </p>
         <p>
-          This website has no accounts, payments or sign-ups. How we handle data on it is explained in our{" "}
+          This website has no accounts or sign-ups. How we handle data on it is explained in our{" "}
           <Link href="/privacy">privacy notice</Link>.
         </p>
         <p>
