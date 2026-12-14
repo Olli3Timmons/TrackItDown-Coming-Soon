@@ -20,8 +20,8 @@ export const faqs = [
   },
   {
     q: "How do rewards for sightings work?",
-    // Money facts come from the app's terms (public/app/terms.html): change both together
-    a: "To list a vehicle you either offer a cash reward of £100 to £10,000, or pay a £5 listing fee for 15 days. When you pay either one, we add a platform fee of 1.5% plus 20p, which is 28p on the listing fee. The listing fee isn't refunded, and the platform fee only comes back if we refund everything you paid. A reward is paid up front and held by our payment provider, and its listing lasts 15 days, or 30 days with £250 or more. If a sighting leads to your vehicle being recovered and you credit it, that person gets 95% and we keep 5%. A reward nobody earns is refunded minus our 5%. Rewards are for sightings, so never go after a vehicle or confront anyone to earn one. The app's terms, at trackitdown.co.uk/app/terms, have the full details.",
+    // No prices or figures here: the app's terms (public/app/terms.html) carry them
+    a: "An owner can offer a cash reward when they list a vehicle. If a sighting leads to the vehicle being recovered and the owner credits it, the person who sent it can be paid from the reward, once they pass identity checks with our payment provider. Rewards are for sightings, so never go after a vehicle or confront anyone to earn one. The app's terms, at trackitdown.co.uk/app/terms, have the full details.",
   },
   {
     q: "Can I report a sighting anonymously?",
@@ -39,7 +39,7 @@ export const faqs = [
   },
   {
     q: "When will the app be available?",
-    // TODO(founder): launch date and whether the app is free, once known
+    // TODO(founder): launch date, once known. Never say or imply the app is free (owner, 2026-12-14)
     a: "It's coming soon to iPhone and Android. We don't have a launch date yet.",
   },
 ]

@@ -15,8 +15,8 @@ const steps = [
   {
     key: "report",
     title: "Report your vehicle",
-    text: "Add photos and where it was last seen. Offer a reward of £100 to £10,000.",
-    alt: "The app's Set a reward screen, set to £500",
+    text: "Add photos and where it was last seen. You can offer a reward for sightings.",
+    alt: "The app's Set a reward screen",
   },
   {
     key: "alert",
@@ -46,7 +46,7 @@ function StepCard({ step }: { step: string }) {
         <dl className="entry__cells entry__cells--stack">
           <div><dt>Photos</dt><dd>3 added</dd></div>
           <div><dt>Last known location</dt><dd>Pinned on the map</dd></div>
-          <div><dt>Reward</dt><dd className="num">£500</dd></div>
+          <div><dt>Reward</dt><dd>Offered</dd></div>
         </dl>
       </div>
     )
