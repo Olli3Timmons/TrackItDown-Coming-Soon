@@ -64,7 +64,7 @@ export default function StolenCarPage() {
           </ul>
           <p>
             You&rsquo;ll get a crime reference number. Keep it, because your insurer will need it. The police tell DVLA
-            about the theft, and tell them if the vehicle is found.
+            about the theft, and tell DVLA if the vehicle is found.
           </p>
 
           <h2>2. Tell your insurance company</h2>
