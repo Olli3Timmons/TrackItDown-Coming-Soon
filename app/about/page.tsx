@@ -19,8 +19,7 @@ export default function AboutPage() {
         <article className={prose}>
           <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">Why I started TrackItDown</h1>
           <p>
-            I started TrackItDown because I&rsquo;ve seen too many cars get stolen and never come back. I believe
-            communities can change that. The more people looking out, the better the chance of getting a stolen car home.
+            My own car was stolen, and too many others never come back. I believe communities can change that. The more people looking out, the better the chance of getting a stolen car home.
           </p>
         </article>
       </section>
