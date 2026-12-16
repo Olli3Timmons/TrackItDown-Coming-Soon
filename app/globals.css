@@ -181,12 +181,7 @@ a.store:active { transform: translateY(1px); }
 .entry__list button { display: flex; align-items: center; gap: var(--space-sm); width: 100%; min-height: 44px; padding: 0 var(--space-md); border: 0; border-bottom: var(--rule-hair) solid var(--color-rule); background: transparent; color: var(--color-ink); text-align: left; cursor: pointer; transition: background-color var(--dur-short) var(--ease-out); }
 .entry__list button:hover { background: var(--color-paper-3); }
 .entry__list button.is-open { background: var(--color-accent-soft); }
-.entry__rows { margin: 0; padding: 0; list-style: none; }
-.entry__rows li { display: flex; gap: var(--space-sm); padding: var(--space-sm) var(--space-md); border-bottom: var(--rule-hair) solid var(--color-rule); }
 .entry__foot { padding: var(--space-sm) var(--space-md); color: var(--color-muted); }
-.entry--note { padding: var(--space-md); display: grid; gap: var(--space-2xs); }
-.entry__app { color: var(--color-muted); font-size: var(--text-xs); }
-.entry__title { font-weight: 500; font-size: var(--text-md); }
 
 /* ---------- Sections ---------- */
 .section { padding-block: var(--section-gap); }
@@ -194,61 +189,50 @@ a.store:active { transform: translateY(1px); }
 .head { display: grid; gap: var(--space-md); margin-bottom: var(--space-2xl); }
 .head .lead { color: var(--color-ink-2); }
 
-/* How it works: the pinned chapter. Each stage spans from its own row to the last, so it sticks in the middle of the
-   screen until the next stage slides up over it; the text column scrolls normally beside it. */
-.chapter { --stage-h: min(760px, calc(100dvh - 120px)); display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); grid-template-rows: repeat(4, auto); column-gap: var(--space-2xl); row-gap: var(--space-3xl); margin: 0; padding: 0; list-style: none; }
+/* How it works: the pinned chapter. A phone stays put on the left while a grey block per step scrolls past on the right.
+   Without script, or with reduced motion, nothing is pinned: each phone simply sits beside its block. */
+.chapter { --stage-h: min(680px, calc(100dvh - 170px)); display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); grid-template-rows: repeat(4, auto); column-gap: var(--space-2xl); row-gap: var(--space-md); margin: 0; padding: 0; list-style: none; }
 .chapter__step { display: contents; }
-.chapter__text { grid-column: 1; grid-row: var(--row); display: grid; gap: var(--space-md); align-content: center; justify-items: start; min-height: var(--stage-h); }
+.chapter__text { grid-column: 2; grid-row: var(--row); display: grid; gap: var(--space-sm); align-content: center; justify-items: start; min-height: calc(var(--stage-h) * 0.66); padding: var(--space-xl) var(--space-lg); border-radius: var(--radius-entry); background: var(--color-paper-3); }
+:root[data-theme="dark"] .chapter__text { background: var(--color-paper-2); }
 .chapter__num { color: var(--color-accent); font-size: var(--text-md); font-weight: 500; }
 .chapter__text h3 { font-size: var(--text-2xl); max-width: 16ch; }
 .chapter__text p { max-width: 34ch; font-size: var(--text-lead); line-height: 1.45; color: var(--color-ink-2); }
-/* A tinted panel per step: the screen is drawn large and runs off the bottom, so its upper part (what matters) fills the
-   panel. The tint is solid, so while sticky each stage still covers the one below. */
-.chapter__stage { --pad: clamp(24px, 6%, 96px); grid-column: 2; grid-row: var(--row) / -1; align-self: start; position: sticky; top: calc((100dvh - var(--stage-h)) / 2); display: flex; justify-content: flex-start; align-items: flex-end; height: var(--stage-h); padding: var(--space-xl) 0 0 var(--pad); border-radius: 32px; background: var(--color-panel); overflow: hidden; }
-.chapter__stage .screen { width: min(420px, 62%); height: 100%; aspect-ratio: auto; border: 8px solid var(--color-deep); border-bottom: 0; border-radius: 44px 44px 0 0; box-shadow: none; }
-/* In dark mode the walkthrough holds only phones and cards, so its panel goes dark too (the drawings keep pale ones) */
-:root[data-theme="dark"] .chapter__stage { background: var(--color-block); }
-:root[data-theme="dark"] .chapter__stage .screen { box-shadow: 0 0 0 1px var(--color-road-main); }
-/* The dark header bar belongs to the hero's report card alone; the step cards are plain */
-.moment__card .entry__head { padding-bottom: 0; background: none; color: var(--color-muted); font-size: var(--text-xs); }
-/* The step crossing the middle of the screen is lit; the others wait at a lower contrast */
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) and (min-width: 60rem) {
-    .chapter__text { animation: chapter-focus linear both; animation-timeline: view(); animation-range: cover 10% cover 90%; }
-    @keyframes chapter-focus { 0% { opacity: 0.55; } 30%, 70% { opacity: 1; } 100% { opacity: 0.55; } }
-  }
-}
+.chapter__stage { grid-column: 1; grid-row: var(--row); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-md); }
 .screen { flex-shrink: 0; width: 260px; aspect-ratio: 880 / 1912; border-radius: 28px; box-shadow: var(--shadow-card); }
 .screen > img { object-position: top; }
-.moment__card { position: absolute; z-index: 2; right: var(--space-lg); bottom: var(--space-xl); width: 300px; max-width: calc(100% - 2 * var(--space-lg)); }
-/* The alert arrives near the top, as a notification does. The reward screen is blank below its slider, so its card
-   sits further in, over that space. */
-.moment__card--alert { top: var(--space-3xl); bottom: auto; }
-.moment__card--report { right: clamp(var(--space-lg), 18%, 160px); }
+/* The whole phone, sized by the height it has; the width follows the screenshot inside its 8px edge */
+.chapter__stage .screen { --phone-h: calc(var(--stage-h) - 150px); width: calc((var(--phone-h) - 16px) * 880 / 1912 + 16px); height: var(--phone-h); aspect-ratio: auto; border: 8px solid var(--color-deep); border-radius: 44px; box-shadow: none; }
+:root[data-theme="dark"] .chapter__stage .screen { box-shadow: 0 0 0 1px var(--color-road-main); }
+.shot { display: flex; flex-direction: column; align-items: center; gap: var(--space-md); }
+/* Labels naming parts of the screen: a short list under the phone, or beside it with a hairline where there is room */
+.callouts { display: grid; justify-items: center; gap: var(--space-2xs); margin: 0; padding: 0; list-style: none; font-size: var(--text-sm); line-height: 1.3; color: var(--color-ink-2); text-align: center; }
+.chapter__dots { display: none; gap: var(--space-sm); }
+.chapter__dots span { width: 8px; height: 8px; border-radius: 50%; background: var(--color-contour); }
+.chapter__dots .is-current { background: var(--color-ink); }
 .chapter__note { font-size: var(--text-sm); color: var(--color-muted); }
-.switch.is-checked { background: var(--color-accent); }
-.switch.is-checked .switch__knob { transform: translateX(20px); }
-
-/* The walkthrough's motion. .is-live is added by script and .is-on marks the stage now playing, so without script (or
-   with reduced motion) none of these hidden states exist and every card is drawn. */
-.chapter__stage .screen, .moment__card :is(.entry__cells > div, .entry__rows li, .entry__foot, .sighting__switch, .entry--note) { transition: opacity 500ms var(--ease-out), translate 500ms var(--ease-out), scale 500ms var(--ease-out); }
-.moment__card :is(.entry__cells > div, .entry__rows li):nth-child(1) { transition-delay: 200ms; }
-.moment__card :is(.entry__cells > div, .entry__rows li):nth-child(2) { transition-delay: 550ms; }
-.moment__card :is(.entry__cells > div, .entry__rows li):nth-child(3) { transition-delay: 900ms; }
-.moment__card :is(.entry__foot, .sighting__switch) { transition-delay: 1250ms; }
-.moment__card .entry--note { transition-delay: 300ms; }
-.moment__card :is(.switch, .switch__knob) { transition-delay: 1700ms; }
-.chapter.is-live .chapter__stage:not(.is-on) .moment__card :is(.entry__cells > div, .entry__rows li, .entry__foot, .sighting__switch) { opacity: 0; translate: 0 10px; transition-delay: 0ms; }
-.chapter.is-live .chapter__stage:not(.is-on) .entry--note { opacity: 0; translate: 0 -48px; scale: 0.94; transition-delay: 0ms; }
-.chapter.is-live .chapter__stage:not(.is-on) .switch { background: var(--color-grid-strong); transition-delay: 0ms; }
-.chapter.is-live .chapter__stage:not(.is-on) .switch__knob { transform: none; transition-delay: 0ms; }
-/* Wide screens: the four stages share one pinned place and cross-fade */
-@media (min-width: 60.01rem) {
-  .chapter.is-live .chapter__stage { grid-row: 1 / -1; transition: opacity 500ms var(--ease-out); }
-  .chapter.is-live .chapter__stage:not(.is-on) { opacity: 0; pointer-events: none; }
+@media (min-width: 80rem) {
+  .chapter__stage .screen { --phone-h: calc(var(--stage-h) - 40px); }
+  .shot { position: relative; }
+  .callouts { position: absolute; inset: 0; display: block; pointer-events: none; }
+  .callout { position: absolute; top: calc(8px + (100% - 16px) * var(--at)); translate: 0 -50%; display: flex; align-items: center; gap: var(--space-xs); width: 160px; text-align: left; }
+  .callout::before { content: ""; flex: none; width: var(--space-xl); height: var(--rule-hair); background: var(--color-contour); }
+  .callout--right { left: 100%; }
+  .callout--left { right: 100%; flex-direction: row-reverse; text-align: right; }
 }
-/* Stacked: each phone rises as it arrives */
-@media (max-width: 60rem) { .chapter.is-live .chapter__stage:not(.is-on) .screen { opacity: 0; translate: 0 24px; } }
+/* Wide screens: the four stages share one pinned place. .is-live is added by script and .is-on marks the stage showing.
+   The stages swap outright: a cross-fade would fade the labels. */
+@media (min-width: 60.01rem) {
+  .chapter.is-live .chapter__step:last-child .chapter__text { margin-bottom: calc(var(--stage-h) * 0.2); }
+  .chapter.is-live .chapter__stage { grid-row: 1 / -1; align-self: start; position: sticky; top: calc((100dvh - var(--stage-h)) / 2); height: var(--stage-h); }
+  .chapter.is-live .chapter__stage:not(.is-on) { opacity: 0; pointer-events: none; }
+  .chapter.is-live .chapter__dots { display: flex; }
+}
+/* Stacked: each phone rises as it arrives. Only the picture moves; the words are simply there */
+@media (max-width: 60rem) {
+  .chapter__stage .screen { transition: opacity var(--dur-long) var(--ease-out), translate var(--dur-long) var(--ease-out); }
+  .chapter.is-live .chapter__stage:not(.is-on) .screen { opacity: 0; translate: 0 24px; }
+}
 
 .chapter__cta { display: grid; justify-items: center; gap: var(--space-lg); margin-top: var(--space-3xl); text-align: center; }
 .chapter__cta .stores { justify-content: center; }
@@ -272,7 +256,7 @@ a.store:active { transform: translateY(1px); }
 .feature__text .feature__group { display: none; color: var(--color-accent); font-size: var(--text-sm); font-weight: 600; }
 .art { background: var(--color-panel); overflow: hidden; }
 /* The drawings' one filled touch is grey: their panels are pale in both modes */
-.art, .side__art, .chapter__stage { --color-accent: #b5b5b5; }
+.art, .side__art { --color-accent: #b5b5b5; }
 
 /* The contrast band: the same tokens, re-pointed. Black in light mode, a lifted charcoal in dark mode */
 .section--band { color-scheme: dark; --color-paper: #151515; --color-paper-2: #272727; --color-ink: #f2f2f2; --color-ink-2: #d1d1d1; --color-muted: #b4b4b4; --color-rule: #3d3d3d; --color-accent: #f2f2f2; --color-accent-ink: #151515; --color-focus: #f2f2f2; --shadow-card: 0 0 0 1px var(--color-rule); background: var(--color-paper); color: var(--color-ink); }
@@ -426,13 +410,12 @@ a.store:active { transform: translateY(1px); }
   .hero { min-height: 0; padding-block: var(--space-xl) var(--space-2xl); }
   .hero__grid, .close__grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }
   .faq__cards, .support__ways { grid-template-columns: minmax(0, 1fr); }
-  .chapter{ grid-template-columns: minmax(0, 1fr); grid-template-rows: none; row-gap: var(--space-3xl); }
-  .chapter__step { display: grid; gap: var(--space-xl); }
-  .chapter__text { min-height: 0; }
+  .chapter { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; row-gap: var(--space-2xl); }
+  .chapter__step { display: grid; gap: var(--space-lg); }
+  .chapter__text { min-height: 0; padding: var(--space-lg); }
   .chapter__text, .chapter__stage { grid-column: auto; grid-row: auto; }
-  .chapter__stage { position: relative; top: 0; height: auto; flex-direction: column; align-items: center; padding: var(--space-lg) var(--space-md) var(--space-md); border-radius: 24px; }
-  .chapter__stage .screen { width: min(300px, 100%); height: 420px; border-radius: 36px 36px 0 0; }
-  .moment__card { position: relative; inset: auto; width: min(320px, 100%); max-width: none; margin: calc(-1 * var(--space-2xl)) 0 0; }
+  .chapter__stage .screen { width: min(220px, 100%); height: auto; aspect-ratio: 880 / 1912; }
+  .shot { width: 100%; }
   .letter__links { grid-template-columns: minmax(0, 1fr); }
   .close__text { padding-bottom: 0; }
   .lock { height: 360px; justify-self: center; }
@@ -452,27 +435,6 @@ a.store:active { transform: translateY(1px); }
 
 /* /download already says the app is coming, so the shared close band would only repeat it; /support stays a plain help page */
 main:has(.legal-page--download, .support) + footer .close { display: none; }
-
-/* ---------- Route line beside How it works ----------
-   A grey track with a dashed orange route over it, and a stop at each step: the hero map's route, down the page. Where
-   the browser can tie it to scrolling it fills to the middle of the screen; elsewhere, and with reduced motion, it
-   simply shows in full. */
-.chapter { position: relative; padding-left: var(--space-xl); view-timeline-name: --route; }
-.chapter::before, .chapter::after { content: ""; position: absolute; top: 0; bottom: 0; left: 4px; width: 2px; pointer-events: none; }
-.chapter::before { background: var(--color-grid); }
-.chapter::after { background: repeating-linear-gradient(var(--color-accent) 0 8px, transparent 8px 14px); }
-.chapter__num { position: relative; }
-.chapter__num::before { content: ""; position: absolute; top: 50%; left: calc(5px - var(--space-xl)); width: 12px; height: 12px; translate: -50% -50%; border: 2px solid var(--color-accent); border-radius: 50%; background: var(--color-paper); z-index: 1; }
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .chapter::after { animation: route linear both; animation-timeline: --route; animation-range: cover 50vh cover calc(100% - 50vh); }
-    @keyframes route { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
-  }
-}
-@media (max-width: 60rem) {
-  .chapter { padding-left: var(--space-lg); }
-  .chapter__num::before { left: calc(5px - var(--space-lg)); }
-}
 
 /* ---------- More in the app: a swipe row on phones ----------
    The next card peeks in, so there is visibly more to see. */
@@ -519,7 +481,8 @@ main:has(.legal-page--download, .support) + footer .close { display: none; }
    Not for anything inside a box that hides or scrolls its overflow, or at the very foot of a page: neither would finish. */
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
-    :is(.head, .features, .features__hint, .side h3, .side li, .chapter__cta, .safety > *, .safety__demo, .faq__label, .faq__card, .letter__note, .close__text, .lock):not(:focus-within, .support *) { animation: rise linear both; animation-timeline: view(); animation-range: entry 0px entry 240px; }
+    /* The walkthrough's words never fade, so its head and closing buttons sit this out */
+    :is(.head, .features, .features__hint, .side h3, .side li, .safety > *, .safety__demo, .faq__label, .faq__card, .letter__note, .close__text, .lock):not(:focus-within, .support *, #how-it-works *) { animation: rise linear both; animation-timeline: view(); animation-range: entry 0px entry 240px; }
   }
 }
 @keyframes rise { from { opacity: 0; translate: 0 36px; } }
