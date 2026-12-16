@@ -220,13 +220,16 @@ a.store:active { transform: translateY(1px); }
   .callout--right { left: 100%; }
   .callout--left { right: 100%; flex-direction: row-reverse; text-align: right; }
 }
-/* Wide screens: the four stages share one pinned place. .is-live is added by script and .is-on marks the stage showing.
-   The stages swap outright: a cross-fade would fade the labels. */
-@media (min-width: 60.01rem) {
-  .chapter.is-live .chapter__step:last-child .chapter__text { margin-bottom: calc(var(--stage-h) * 0.2); }
-  .chapter.is-live .chapter__stage { grid-row: 1 / -1; align-self: start; position: sticky; top: calc((100dvh - var(--stage-h)) / 2); height: var(--stage-h); }
-  .chapter.is-live .chapter__stage:not(.is-on) { opacity: 0; pointer-events: none; }
-  .chapter.is-live .chapter__dots { display: flex; }
+/* Between these widths the label list sits under the phone and varies in length, so the phone is held at the top */
+@media (min-width: 60.01rem) and (max-width: 79.99rem) { .chapter__stage { justify-content: flex-start; } }
+/* Wide screens: the four stages share one pinned place. Keyed on .js (set before first paint) so nothing jumps when the
+   script arrives; the first stage shows until then. .is-live and .is-on are added by the script, which marks the stage
+   showing. The stages swap outright: a cross-fade would fade the labels. */
+@media (min-width: 60.01rem) and (prefers-reduced-motion: no-preference) {
+  .js .chapter__step:last-child .chapter__text { margin-bottom: calc(var(--stage-h) * 0.2); }
+  .js .chapter__stage { grid-row: 1 / -1; align-self: start; position: sticky; top: calc((100dvh - var(--stage-h)) / 2); height: var(--stage-h); }
+  .js .chapter:not(.is-live) .chapter__step + .chapter__step .chapter__stage, .js .chapter.is-live .chapter__stage:not(.is-on) { opacity: 0; pointer-events: none; }
+  .js .chapter__dots { display: flex; }
 }
 /* Stacked: each phone rises as it arrives. Only the picture moves; the words are simply there */
 @media (max-width: 60rem) {

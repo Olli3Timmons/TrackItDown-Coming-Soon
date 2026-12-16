@@ -7,8 +7,8 @@ import { StoreButtons } from "@/components/store-buttons"
 
 // The walkthrough: each step's text in a grey block beside its app screen, with labels naming parts of the screen. On
 // wide screens one phone stays pinned and swaps as each block crosses the middle; on phones each step is its block then
-// its screen. The server HTML is complete: without script, or with reduced motion, the wide layout slides each stage
-// over the last (CSS sticky). Nothing covers the screen and no words fade.
+// its screen. The server HTML is complete: without script, or with reduced motion, nothing is pinned and each screen
+// sits beside its block. Nothing covers the screen and no words fade.
 // The screens are public/images/app/step-N.webp, real app screenshots (880 x 1912) holding example data. Replace one by
 // overwriting its file, and keep its alt text and labels in step with what the screen shows.
 // A label is [side of the phone, how far down the screenshot (0 to 1), words].
