@@ -19,6 +19,27 @@ const nextConfig = {
         source: "/.well-known/apple-app-site-association",
         headers: [{ key: "Content-Type", value: "application/json" }],
       },
+      // Security headers on every page and file except /.well-known (the app's files keep their own headers).
+      // The site loads nothing from other companies, so the policy only allows its own address. 'unsafe-inline' is
+      // needed for the scripts and styles Next.js writes into each page. Production only: dev mode needs eval.
+      {
+        source: "/((?!\\.well-known).*)",
+        headers: [
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+          { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=(), usb=()" },
+          { key: "X-Frame-Options", value: "DENY" },
+          ...(process.env.NODE_ENV === "production"
+            ? [
+                {
+                  key: "Content-Security-Policy",
+                  value:
+                    "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+                },
+              ]
+            : []),
+        ],
+      },
     ]
   },
 }
