@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import Link from "next/link"
 import { SafetyLine } from "@/components/safety-line"
 import { LAUNCHED, platformsFor } from "@/lib/store"
+import { share } from "@/lib/share"
 
 // The official steps come from GOV.UK, "What to do if your vehicle has been stolen" (linked at the foot of the page,
 // checked 10 December 2026). If that guidance changes, change this page and the date with it.
@@ -14,6 +15,7 @@ export const metadata: Metadata = {
   title: `${HEADLINE} (UK)`,
   description: DESCRIPTION,
   alternates: { canonical: "/stolen-car" },
+  ...share(`${HEADLINE} (UK)`, DESCRIPTION, "article"),
 }
 
 const SITE = "https://www.trackitdown.co.uk"
@@ -24,6 +26,7 @@ const jsonLd = {
   headline: HEADLINE,
   description: DESCRIPTION,
   image: `${SITE}/opengraph-image`,
+  datePublished: "2026-12-10", // the day the page first went into the repo (git history)
   dateModified: "2026-12-10", // the "We checked this page" date at the foot of the page
   mainEntityOfPage: `${SITE}/stolen-car`,
   author: publisher,

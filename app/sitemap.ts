@@ -4,5 +4,8 @@ import { LAUNCHED } from "@/lib/store"
 // /download joins once it links to the stores (before launch it is noindex)
 export default function sitemap(): MetadataRoute.Sitemap {
   const pages = ["", "/about", "/stolen-car", "/prevent-car-theft", "/privacy", "/support", "/app/privacy", "/app/terms", "/app/safety", ...(LAUNCHED ? ["/download"] : [])]
-  return pages.map((p) => ({ url: `https://www.trackitdown.co.uk${p}` }))
+  // lastModified only where a date is kept on purpose: the advice pages' "we checked this page" dates (same as
+  // dateModified in each page). Other pages get none rather than a guess.
+  const checked: Record<string, string> = { "/stolen-car": "2026-12-10", "/prevent-car-theft": "2026-12-11" }
+  return pages.map((p) => ({ url: `https://www.trackitdown.co.uk${p}`, ...(checked[p] && { lastModified: checked[p] }) }))
 }

@@ -2,11 +2,16 @@ import type { Metadata } from "next"
 import Link from "next/link"
 import { SafetyLine } from "@/components/safety-line"
 import { LAUNCHED, platformsFor } from "@/lib/store"
+import { share } from "@/lib/share"
+
+const TITLE = "About us: why we started"
+const DESCRIPTION = "Why TrackItDown started: too many cars get stolen and never come back. How a community looking out can help owners get their cars home."
 
 export const metadata: Metadata = {
-  title: "About us: why we started",
-  description: "Why TrackItDown started: too many cars get stolen and never come back. How a community looking out can help owners get their cars home.",
+  title: TITLE,
+  description: DESCRIPTION,
   alternates: { canonical: "/about" },
+  ...share(TITLE, DESCRIPTION),
 }
 
 const prose =

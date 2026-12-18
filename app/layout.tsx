@@ -29,6 +29,7 @@ export const metadata: Metadata = {
     type: 'website',
     url: './', // resolves to each page's own address
     siteName: 'Trackitdown',
+    locale: 'en_GB',
   },
   // Preview image, favicon and Apple icon come from app/opengraph-image.tsx, app/icon.svg and app/apple-icon.png
   twitter: {
