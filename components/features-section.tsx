@@ -75,7 +75,7 @@ export function FeaturesSection() {
   }, [])
 
   return (
-    <section className="section" id="features" aria-labelledby="features-h">
+    <section className="section section--well" id="features" aria-labelledby="features-h">
       <div className="container">
         <div className="head">
           <h2 id="features-h">More in the app</h2>

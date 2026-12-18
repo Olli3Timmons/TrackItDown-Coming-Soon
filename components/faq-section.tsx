@@ -1,7 +1,3 @@
-
-import { AppArt, RewardArt, SafetyArt } from "@/components/feature-art"
-import { ScrollScene } from "@/components/scroll-scene"
-
 // Facts only (see the founder-confirmed list); unknowns say so honestly and carry a TODO.
 // Also feeds the FAQPage JSON-LD in app/page.tsx, so the markup always matches what's on screen.
 // "Where does TrackItDown work?" moved to the How it works intro, leaving eight (the taste-skill FAQ takes 5 to 8).
@@ -44,15 +40,14 @@ export const faqs = [
   },
 ]
 
-// The questions in three groups, each with its drawing; the words and the JSON-LD stay as they are
+// The questions in three groups; the words and the JSON-LD stay as they are
 const groups = [
-  { label: "Safety", items: [0, 1, 2], Art: SafetyArt },
-  { label: "Rewards and sightings", items: [3, 4, 5], Art: RewardArt },
-  { label: "The app", items: [6, 7], Art: AppArt },
+  { label: "Safety", items: [0, 1, 2] },
+  { label: "Rewards and sightings", items: [3, 4, 5] },
+  { label: "The app", items: [6, 7] },
 ]
 
-// The head (title and one line), then each group: its name and drawing on the left, its answers on the right. The left
-// side holds still while a long group scrolls past. Every answer is always visible.
+// The head, then each group as rows that open to show the answer (native disclosure: works without script)
 export function FaqSection() {
   return (
     <section className="section" id="faq" aria-labelledby="faq-h">
@@ -61,17 +56,16 @@ export function FaqSection() {
           <h2 id="faq-h">FAQ</h2>
           <p className="lead">About safety, rewards and when the app arrives.</p>
         </div>
-        {groups.map(({ label, items, Art }) => (
+        {groups.map(({ label, items }) => (
           <div key={label} className="faq__group" role="group" aria-labelledby={`faq-${items[0]}`}>
-            <div className="faq__side">
-              <h3 id={`faq-${items[0]}`} className="faq__label">{label}</h3>
-              <ScrollScene className="art faq__art"><Art /></ScrollScene>
-            </div>
+            <h3 id={`faq-${items[0]}`} className="faq__label">{label}</h3>
             <ul className="faq__cards">
               {items.map((i) => (
                 <li key={faqs[i].q} className="faq__card">
-                  <h4>{faqs[i].q}</h4>
-                  <p>{faqs[i].a}</p>
+                  <details className="faq__row">
+                    <summary><h4>{faqs[i].q}</h4></summary>
+                    <p>{faqs[i].a}</p>
+                  </details>
                 </li>
               ))}
             </ul>
