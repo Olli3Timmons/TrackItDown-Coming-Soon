@@ -184,10 +184,14 @@ a.store:active { transform: translateY(1px); }
 .entry__foot { padding: var(--space-sm) var(--space-md); color: var(--color-muted); }
 
 /* ---------- Sections ---------- */
-.section { padding-block: var(--section-gap); }
-.section--well { background: var(--color-paper-3); color: var(--color-ink); padding-block: var(--section-gap-s); }
+.section { padding-block: var(--section-gap-l); }
+.section--well { background: var(--color-paper-3); color: var(--color-ink); }
 .head { display: grid; gap: var(--space-md); margin-bottom: var(--space-2xl); }
 .head .lead { color: var(--color-ink-2); }
+/* Home sections: a centred head with room around it */
+.section .head { justify-items: center; margin-bottom: var(--space-3xl); text-align: center; }
+.section .head h2 { max-width: 18ch; font-size: var(--text-display-s); }
+.section .head .lead:not(.statement) { max-width: 34ch; }
 
 /* How it works: the pinned chapter. A phone stays put on the left while a grey block per step scrolls past on the right.
    Without script, or with reduced motion, nothing is pinned: each phone simply sits beside its block. */
@@ -243,17 +247,15 @@ a.store:active { transform: translateY(1px); }
 .chapter__cta strong { color: var(--color-ink); font-weight: 500; }
 
 /* More in the app: six tiles, each a drawing on a tint above its two lines */
-/* One lined frame holding two named groups. The inner hairlines are the list's background showing through 1px gaps */
-.features { border: var(--rule-hair) solid var(--color-rule); border-radius: 24px; overflow: hidden; }
-.features__group + .features__group { border-top: var(--rule-hair) solid var(--color-rule); }
-.features__title { max-width: none; padding: var(--space-md) var(--space-lg); border-bottom: var(--rule-hair) solid var(--color-rule); color: var(--color-accent); font-size: var(--text-md); letter-spacing: 0; }
-.features__list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--rule-hair); margin: 0; padding: 0; list-style: none; background: var(--color-rule); }
-.feature { display: grid; grid-template-rows: 220px auto; align-content: start; background: var(--color-paper); }
+/* Soft tiles in two named groups, on the grey band */
+.features { display: grid; gap: var(--space-xl); }
+.features__title { max-width: none; margin-bottom: var(--space-md); }
+.features__list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-md); margin: 0; padding: 0; list-style: none; }
+.feature { display: grid; grid-template-rows: 220px auto; align-content: start; border-radius: 24px; background: var(--color-paper-2); overflow: hidden; }
 .feature--wide { grid-column: span 2; }
 /* Four across needs a wide window, or the drawings get too small to read */
 @media (max-width: 79.99rem) { .features__list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-.feature .art { margin: var(--space-sm) var(--space-sm) 0; border-radius: var(--radius-entry); }
-.feature__text { display: grid; gap: var(--space-xs); align-content: start; padding: var(--space-lg); }
+.feature__text { display: grid; gap: var(--space-xs); align-content: start; padding: var(--space-xl) var(--space-lg); }
 .feature__text p { color: var(--color-ink-2); }
 .feature h4 { margin: 0; font-family: var(--font-display); font-weight: var(--display-weight); font-size: var(--text-title); letter-spacing: var(--tracking-display); line-height: 1.2; text-wrap: balance; }
 .feature__text .feature__group { display: none; color: var(--color-accent); font-size: var(--text-sm); font-weight: 600; }
@@ -264,32 +266,26 @@ a.store:active { transform: translateY(1px); }
 /* The contrast band: the same tokens, re-pointed. Black in light mode, a lifted charcoal in dark mode */
 .section--band { color-scheme: dark; --color-paper: #151515; --color-paper-2: #272727; --color-ink: #f2f2f2; --color-ink-2: #d1d1d1; --color-muted: #b4b4b4; --color-rule: #3d3d3d; --color-accent: #f2f2f2; --color-accent-ink: #151515; --color-focus: #f2f2f2; --shadow-card: 0 0 0 1px var(--color-rule); background: var(--color-paper); color: var(--color-ink); }
 :root[data-theme="dark"] .section--band { --color-paper: #1a1a1a; }
-/* No boxes: a drawing heads each side */
-.sides { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-xl); }
-.side__art { height: 280px; margin-bottom: var(--space-lg); border-radius: var(--radius-entry); }
-.side h3 { margin-bottom: var(--space-md); font-size: var(--text-2xl); }
-.side ol { display: grid; margin: 0; padding: 0; list-style: none; counter-reset: side; }
-.side li { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: var(--space-sm); padding-block: var(--space-md); border-top: var(--rule-hair) solid var(--color-rule); color: var(--color-ink-2); counter-increment: side; }
+/* A soft tile for each side, headed by its drawing */
+.sides { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2xl); }
+.side { padding: var(--space-lg); border-radius: 24px; background: var(--color-paper-2); text-align: center; }
+.side__art { height: 280px; margin-bottom: var(--space-xl); border-radius: var(--radius-entry); }
+.side h3 { margin-inline: auto; margin-bottom: var(--space-md); font-size: var(--text-2xl); }
+.side ol { display: grid; margin: 0; padding: 0; list-style: none; counter-reset: side; text-align: left; }
+.side li { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: var(--space-sm); padding-block: var(--space-md); color: var(--color-ink-2); counter-increment: side; }
 .side li::before { content: counter(side); display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--color-ink); color: var(--color-paper-2); font: 600 var(--text-xs)/1 var(--font-outlier); }
-.side__more { padding-top: var(--space-md); border-top: var(--rule-hair) solid var(--color-rule); }
+.side__more { padding-top: var(--space-md); }
 
 /* Safety: a Do list and a Don't list (the numbers belong to How it works), the working switch beside them */
 .safety__head { justify-items: center; margin-bottom: var(--space-3xl); text-align: center; }
-/* The independence line, writ large. Each word inks in as the sentence rises up the screen; without view timelines, or
-   with reduced motion, it is simply all there */
-.safety__head .statement { max-width: 18ch; margin-block: var(--space-lg); color: var(--color-ink); font: 600 var(--text-display)/1.1 var(--font-display); letter-spacing: var(--tracking-display); text-wrap: balance; view-timeline: --statement; }
+/* The independence line, writ large */
+.safety__head .statement { max-width: 18ch; margin-block: var(--space-lg); color: var(--color-ink); font: 600 var(--text-display)/1.1 var(--font-display); letter-spacing: var(--tracking-display); text-wrap: balance; }
 @media (max-width: 60rem) { .safety__head .statement { font-size: var(--text-3xl); } }
-@media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    .statement span { animation: ink-in linear both; animation-timeline: --statement; animation-range: cover calc(14% + var(--i) * 2.6%) cover calc(24% + var(--i) * 2.6%); }
-  }
-}
-@keyframes ink-in { from { opacity: 0.25; } }
 .safety { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)) minmax(0, 1.1fr); gap: var(--space-md); align-items: start; }
-.safety__list { align-self: stretch; padding-top: var(--space-lg); border-top: var(--rule-hair) solid var(--color-ink); }
+.safety__list { align-self: stretch; padding: var(--space-xl) var(--space-lg); border-radius: 24px; background: var(--color-paper-2); }
 .safety__list h3 { margin-bottom: var(--space-sm); font-size: var(--text-2xl); }
 .safety__list ul { margin: 0; padding: 0; list-style: none; }
-.safety__list li { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: var(--space-xs); padding-block: var(--space-sm); border-top: var(--rule-hair) solid var(--color-rule); color: var(--color-ink-2); }
+.safety__list li { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: var(--space-xs); padding-block: var(--space-sm); color: var(--color-ink-2); }
 .safety__list li::before { content: "✓" / ""; color: var(--color-accent); font-weight: 700; }
 .safety__list--dont li::before { content: "✕" / ""; color: var(--color-ink); }
 .safety__demo { display: grid; gap: var(--space-md); justify-items: center; margin: 0; }
@@ -309,9 +305,8 @@ a.store:active { transform: translateY(1px); }
 .safety__demo figcaption { font-size: var(--text-sm); color: var(--color-muted); }
 
 /* Questions: Rows beside the head block */
-/* FAQ: three groups of question cards; every answer shows, so nothing opens or jumps */
-.faq__head { justify-items: start; }
-.faq__group + .faq__group { margin-top: var(--space-2xl); }
+/* FAQ: three groups of questions. The cards are also used on /support, where every answer shows */
+.faq__group + .faq__group { margin-top: var(--space-3xl); }
 .faq__label { margin-bottom: var(--space-md); font-size: var(--text-lg); color: var(--color-ink-2); }
 .faq__cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-md); margin: 0; padding: 0; list-style: none; }
 .faq__card { display: grid; gap: var(--space-sm); align-content: start; padding: var(--space-lg); border-radius: var(--radius-entry); background: var(--color-paper-2); box-shadow: var(--shadow-card); }
@@ -463,18 +458,25 @@ main:has(.legal-page--download, .support) + footer .close { display: none; }
 .hero::before, .legal-page--download::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background-image: linear-gradient(var(--color-grid-strong) 1px, transparent 1px), linear-gradient(90deg, var(--color-grid-strong) 1px, transparent 1px); background-size: 48px 48px; background-position: center top; -webkit-mask-image: radial-gradient(85% 80% at var(--grid-at), black 45%, transparent); mask-image: radial-gradient(85% 80% at var(--grid-at), black 45%, transparent); }
 @media (max-width: 60rem) { .hero { --grid-at: 50% 22%; } }
 
-/* The home FAQ: a drawing beside each group. Scoped to the group, so the support page's cards keep their look */
-.faq__group { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-2xl); align-items: start; padding-top: var(--space-xl); border-top: var(--rule-hair) solid var(--color-ink); }
-.faq__side { position: sticky; top: 112px; display: grid; gap: var(--space-md); }
-.faq__group .faq__label { margin: 0; color: var(--color-ink); font-size: var(--text-2xl); }
-.faq__art { height: 280px; border-radius: var(--radius-entry); }
+/* The home FAQ: one centred column, each question a row that opens (a native disclosure, so it works without script).
+   Scoped to the group, so the support page's cards keep their look */
+.faq__group { max-width: 48rem; margin-inline: auto; }
+.faq__group .faq__label { margin: 0 0 var(--space-md); color: var(--color-ink); font-size: var(--text-2xl); }
 .faq__group .faq__cards { display: block; }
-.faq__group .faq__card { padding: var(--space-lg) 0; border-radius: 0; border-top: var(--rule-hair) solid var(--color-rule); background: transparent; box-shadow: none; }
-.faq__group .faq__card:first-child { padding-top: 0; border-top: 0; }
+.faq__group .faq__card { padding: 0; border-radius: 0; border-bottom: var(--rule-hair) solid var(--color-rule); background: transparent; box-shadow: none; }
+.faq__row summary { display: flex; align-items: center; justify-content: space-between; gap: var(--space-md); min-height: 64px; padding-block: var(--space-sm); cursor: pointer; list-style: none; }
+.faq__row summary::-webkit-details-marker { display: none; }
+.faq__row summary::after { content: "+" / ""; font-size: var(--text-xl); }
+.faq__row[open] summary::after { content: "\2212" / ""; }
+.faq__row p { padding-bottom: var(--space-lg); }
+
+/* The founder's note on the home page: centred, on its own grey band */
+main:has(.hero) + footer .letter__open { max-width: none; padding-block: var(--section-gap-l); background: var(--color-paper-3); text-align: center; }
+main:has(.hero) + footer .letter__note { justify-items: center; }
+main:has(.hero) + footer .letter__note blockquote { max-width: 28ch; }
+main:has(.hero) + footer .letter__mark { margin-left: 0; }
 @media (max-width: 60rem) {
-  .faq__group { grid-template-columns: minmax(0, 1fr); gap: var(--space-md); }
-  .faq__side { position: static; }
-  .faq__art { height: 200px; }
+  .section, main:has(.hero) + footer .letter__open { padding-block: var(--section-gap-s); }
 }
 
 /* Scroll motion, site-wide ----------------------------------------------------------------------------------------
@@ -488,7 +490,8 @@ main:has(.legal-page--download, .support) + footer .close { display: none; }
     :is(.head, .features, .features__hint, .side h3, .side li, .safety > *, .safety__demo, .faq__label, .faq__card, .letter__note, .close__text, .lock):not(:focus-within, .support *, #how-it-works *) { animation: rise linear both; animation-timeline: view(); animation-range: entry 0px entry 240px; }
   }
 }
-@keyframes rise { from { opacity: 0; translate: 0 36px; } }
+/* Movement only: words never fade */
+@keyframes rise { from { translate: 0 36px; } }
 
 /* The full-width map ----------------------------------------------------------------------------------------------
    Wide screens only. The map box keeps its place and its pins; the town spills out of it to fill the hero, in place of

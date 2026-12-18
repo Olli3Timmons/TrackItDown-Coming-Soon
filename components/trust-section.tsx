@@ -1,6 +1,6 @@
 "use client"
 
-import { Fragment, useState, type CSSProperties } from "react"
+import { useState } from "react"
 
 const INDEPENDENCE = "TrackItDown is independent. It isn’t connected to any police force."
 
@@ -40,12 +40,7 @@ export function TrustSection() {
       <div className="container">
         <div className="head safety__head">
           <h2 id="safety-h">Safety comes before any vehicle</h2>
-          {/* Writ large; a span per word so each can ink in with scrolling (app/globals.css). It reads as one sentence */}
-          <p className="lead statement">
-            {INDEPENDENCE.split(" ").map((word, i) => (
-              <Fragment key={i}><span style={{ "--i": i } as CSSProperties}>{word}</span>{" "}</Fragment>
-            ))}
-          </p>
+          <p className="lead statement">{INDEPENDENCE}</p>
           <a className="link" href="#faq">Read the safety questions</a>
         </div>
 
