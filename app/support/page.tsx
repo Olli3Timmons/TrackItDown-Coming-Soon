@@ -2,15 +2,20 @@ import type { Metadata } from "next"
 import Link from "next/link"
 import { faqs } from "@/components/faq-section"
 import { SupportForm } from "@/components/support-form"
+import { share } from "@/lib/share"
 
 // The app's support page: the App Store "Support URL", and the account-deletion link Google Play asks for
 // (#delete-account: keep that id). Emergencies first, then the ways to get help, then a few of the home page's
 // questions (same source, so they can't drift; the FAQPage JSON-LD stays on the home page only).
 // No address on the page: messages go through the form, which emails them on from the server.
+const TITLE = "Help, support and account deletion"
+const DESCRIPTION = "Help with the TrackItDown app: how to delete your account, answers to common questions, and a form to contact us."
+
 export const metadata: Metadata = {
-  title: "Help, support and account deletion",
-  description: "Help with the TrackItDown app, how to delete your account, and common questions.",
+  title: TITLE,
+  description: DESCRIPTION,
   alternates: { canonical: "/support" },
+  ...share(TITLE, DESCRIPTION),
 }
 
 const common = [0, 4, 6, 7].map((i) => faqs[i])

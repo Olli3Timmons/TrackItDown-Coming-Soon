@@ -29,6 +29,7 @@ const jsonLd = [
     legalName: "Trackitdown Ltd",
     url: SITE,
     logo: `${SITE}/apple-icon.png`,
+    identifier: { "@type": "PropertyValue", propertyID: "Companies House number", value: "17532660" },
     // TODO(founder): add "address" (registered office) once confirmed; no email: contact goes through /support
   },
   {

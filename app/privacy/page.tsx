@@ -1,10 +1,15 @@
 import type { Metadata } from "next"
 import Link from "next/link"
+import { share } from "@/lib/share"
+
+const TITLE = "Privacy"
+const DESCRIPTION = "How Trackitdown Ltd handles your data on trackitdown.co.uk: what the website collects, why, who processes it, how long we keep it and your rights."
 
 export const metadata: Metadata = {
-  title: "Privacy",
-  description: "How Trackitdown Ltd handles your data on trackitdown.co.uk: what the website collects, why, who processes it, how long we keep it and your rights.",
+  title: TITLE,
+  description: DESCRIPTION,
   alternates: { canonical: "/privacy" },
+  ...share(TITLE, DESCRIPTION),
 }
 
 

@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import Link from "next/link"
 import { SafetyLine } from "@/components/safety-line"
 import { LAUNCHED, platformsFor } from "@/lib/store"
+import { share } from "@/lib/share"
 
 // Every tip comes from the pages in SOURCES (read 11 December 2026). If you add one, it needs a source there.
 const SOURCES = {
@@ -17,6 +18,7 @@ export const metadata: Metadata = {
   title: `${HEADLINE} (UK)`,
   description: DESCRIPTION,
   alternates: { canonical: "/prevent-car-theft" },
+  ...share(`${HEADLINE} (UK)`, DESCRIPTION, "article"),
 }
 
 const SITE = "https://www.trackitdown.co.uk"
@@ -27,6 +29,7 @@ const jsonLd = {
   headline: HEADLINE,
   description: DESCRIPTION,
   image: `${SITE}/opengraph-image`,
+  datePublished: "2026-12-11", // the day the page first went into the repo (git history)
   dateModified: "2026-12-11", // the "We checked this page" date at the foot of the page
   mainEntityOfPage: `${SITE}/prevent-car-theft`,
   author: publisher,
