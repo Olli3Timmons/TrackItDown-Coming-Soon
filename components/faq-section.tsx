@@ -29,14 +29,14 @@ export const faqs = [
     a: "TrackItDown doesn't send reports to the police. Sightings appear on the owner's map, and the owner can share them with the police.",
   },
   {
-    q: "What data will the app collect?",
+    q: "What data does the app collect?",
     // TODO(founder): summarise the app privacy policy (location use, retention) once written
     a: "The app's privacy policy, at trackitdown.co.uk/app/privacy, explains what it collects and how it uses your location. This website only asks for your details if you send us a message.",
   },
   {
-    q: "When will the app be available?",
-    // TODO(founder): launch date, once known. Never say or imply the app is free (owner, 2026-12-14)
-    a: "It's coming soon to iPhone and Android. We don't have a launch date yet.",
+    q: "Where can I get the app?",
+    // TODO(founder): iPhone launch date, once known. Never say or imply the app is free (owner, 2026-12-14)
+    a: "On Google Play, for Android. It's coming to iPhone, but we don't have a date yet.",
   },
 ]
 
@@ -54,7 +54,7 @@ export function FaqSection() {
       <div className="container">
         <div className="head faq__head">
           <h2 id="faq-h">FAQ</h2>
-          <p className="lead">About safety, rewards and when the app arrives.</p>
+          <p className="lead">About safety, rewards and getting the app.</p>
         </div>
         {groups.map(({ label, items }) => (
           <div key={label} className="faq__group" role="group" aria-labelledby={`faq-${items[0]}`}>
