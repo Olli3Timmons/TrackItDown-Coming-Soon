@@ -3,6 +3,7 @@ import { headers } from "next/headers"
 import { redirect } from "next/navigation"
 import Link from "next/link"
 import { SafetyLine } from "@/components/safety-line"
+import { GooglePlayBadge } from "@/components/store-buttons"
 import { LAUNCHED, STORE_URLS, storeFor, platformsFor } from "@/lib/store"
 
 // A link that never changes, for print, social posts and QR codes. Before launch it says the app is not out yet
@@ -30,10 +31,10 @@ export default async function DownloadPage() {
           <>
             <h1>Get TrackItDown</h1>
             <p>Download the app for your phone.{!STORE_URLS.ios && " It isn’t on iPhone yet."}{!STORE_URLS.android && " It isn’t on Android yet."}</p>
-            {/* TODO(launch): swap these for the official App Store and Google Play badges (licensed once listed) */}
+            {/* TODO(launch): swap the App Store button for Apple’s official badge once it is listed */}
             <div className="btn-row download__stores">
               {STORE_URLS.ios && <a className="btn btn--primary" href={STORE_URLS.ios}>Download on the App Store</a>}
-              {STORE_URLS.android && <a className="btn btn--primary" href={STORE_URLS.android}>Get it on Google Play</a>}
+              {STORE_URLS.android && <GooglePlayBadge href={STORE_URLS.android} />}
             </div>
           </>
         ) : (
