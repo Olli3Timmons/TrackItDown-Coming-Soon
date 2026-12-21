@@ -48,11 +48,11 @@ export default function StolenCarPage() {
         <article className={prose}>
           <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">{HEADLINE}</h1>
           <p>
-            If your car has been stolen, report it to the police on 101 and get a crime reference number. Then call your
-            insurer, and tell DVLA if they pay out. Here are the steps in order, for cars and vans in the UK.
+            <strong>If your car is being stolen right now, call 999.</strong>{" "}Don&rsquo;t try to stop the thieves yourself.
           </p>
           <p>
-            <strong>If it&rsquo;s being stolen right now, call 999.</strong>{" "}Don&rsquo;t try to stop the thieves yourself.
+            If your car has been stolen, report it to the police on 101 and get a crime reference number. Then call your
+            insurer, and tell DVLA if they pay out. Here are the steps in order, for cars and vans in the UK.
           </p>
         </article>
       </section>

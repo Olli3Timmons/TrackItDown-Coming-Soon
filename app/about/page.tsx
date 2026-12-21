@@ -5,7 +5,7 @@ import { LAUNCHED, platformsFor } from "@/lib/store"
 import { share } from "@/lib/share"
 
 const TITLE = "About us: why we started"
-const DESCRIPTION = "Why TrackItDown started: too many cars get stolen and never come back. How a community looking out can help owners get their cars home."
+const DESCRIPTION = "Why TrackItDown started: my own car was stolen, and too many others never come back. How people nearby can help by looking out."
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -24,7 +24,8 @@ export default function AboutPage() {
         <article className={prose}>
           <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">Why I started TrackItDown</h1>
           <p>
-            My own car was stolen, and too many others never come back. I believe communities can change that. The more people looking out, the better the chance of getting a stolen car home.
+            My own car was stolen, and too many others never come back. I wanted people nearby to be able to help, by saying
+            where and when they saw it.
           </p>
         </article>
       </section>

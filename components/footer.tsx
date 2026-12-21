@@ -29,8 +29,8 @@ export function Footer() {
           <blockquote>
             <p>
               <span className="letter__mark">&ldquo;</span><span className="letter__lead">I started TrackItDown after my own car
-              was stolen.</span>{" "}I know how helpless it feels, and how much faster recovery could be if communities worked
-              together.&rdquo;
+              was stolen.</span>{" "}I know how helpless it feels, and I wanted people nearby to be able to
+              help.&rdquo;
             </p>
           </blockquote>
           <figcaption>

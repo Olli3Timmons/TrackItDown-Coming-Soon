@@ -33,7 +33,7 @@ const lists = [
 ]
 
 export function TrustSection() {
-  const [anon, setAnon] = useState(true)
+  const [anon, setAnon] = useState(false) // off, as in the app: anonymity is a choice
 
   return (
     <section className="section section--well" id="safety" aria-labelledby="safety-h">

@@ -41,6 +41,11 @@
   .scrub .s-in { animation-name: art-in; }
   .scrub .s-leave { animation-name: art-leave; }
 }
+/* In the walkthrough the labels land at full strength: words never fade */
+@media (prefers-reduced-motion: no-preference) {
+  .chapter__art.scrub :is(.s-pop, .a-pop) { animation-name: art-land; }
+}
+@keyframes art-land { 0% { opacity: 0; transform: translateY(8px); } 1% { opacity: 1; } }
 @keyframes art-in { from { opacity: 0; } }
 @keyframes art-leave { from { opacity: 1; } }
 
