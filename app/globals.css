@@ -97,8 +97,10 @@ html { scroll-behavior: smooth; }
 .hero__actions { display: grid; gap: var(--space-md); justify-items: start; margin-top: var(--space-xl); }
 
 /* Store buttons: our own black two-line buttons with a plain phone icon, the same in light and dark. No store logos. */
-.stores { display: flex; flex-wrap: wrap; gap: var(--space-sm); margin: 0; padding: 0; list-style: none; }
+.stores { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-sm); margin: 0; padding: 0; list-style: none; }
 .store { display: grid; grid-template-columns: auto 1fr; align-content: center; column-gap: var(--space-sm); min-width: 188px; min-height: 56px; padding: var(--space-xs) var(--space-sm); border: 1px solid #8a8a8a; border-radius: var(--radius-card); background: #000000; color: #ffffff; line-height: 1.25; text-decoration: none; transition: transform var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out); }
+.store-badge { display: block; width: 218px; margin-left: -14px; } /* the official file has 14px of clear space round the black badge; this lines the black edge up with the button above */
+.store-badge img { display: block; width: 100%; height: auto; }
 .store__icon { grid-row: span 2; align-self: center; width: 28px; height: 28px; }
 .store__lead { font-size: var(--text-xs); font-weight: 500; }
 .store__name { font: 600 var(--text-lg)/1.25 var(--font-display); letter-spacing: -0.01em; }
