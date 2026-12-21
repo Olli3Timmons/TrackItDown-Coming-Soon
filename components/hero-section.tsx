@@ -1,10 +1,9 @@
-import Image from "next/image"
 import { LAUNCHED, MAIN_ACTION } from "@/lib/store"
 import { SightingsMap } from "@/components/sightings-map"
 import { StoreButtons } from "@/components/store-buttons"
 
-// hero: Stage. On wide screens the sightings map, the signature, fills the whole hero: words on the left, a real app
-// screen on the right (80rem and up). On narrow screens the words stack over the map and the walkthrough shows the app.
+// hero: Stage. On wide screens the sightings map, the signature, fills the whole hero, with the words on the left. On
+// narrow screens the words stack over the map.
 export function HeroSection() {
   return (
     <section className="hero" aria-labelledby="hero-h">
@@ -19,13 +18,6 @@ export function HeroSection() {
           </div>
         </div>
         <SightingsMap />
-        {/* The app's own map. The same file and alt text as walkthrough step 3, so it is only downloaded once */}
-        <figure className="hero__phone">
-          <figcaption>Example data</figcaption>
-          <div className="screen">
-            <Image src="/images/app/step-3.webp" alt="The app's map of stolen vehicles in an area, marked by reward" width={880} height={1912} loading="eager" />
-          </div>
-        </figure>
       </div>
     </section>
   )

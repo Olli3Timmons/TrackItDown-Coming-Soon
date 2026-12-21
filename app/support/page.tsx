@@ -34,12 +34,13 @@ export default function SupportPage() {
             <h2 id="urgent-h">Is a vehicle being stolen right now?</h2>
             <p>
               <strong>Call 999.</strong>{" "}If it has already been stolen, report it to the police on 101 or on your
-              force&rsquo;s website first. TrackItDown is independent of the police and can&rsquo;t respond to emergencies.
+              force&rsquo;s website first. Never approach a stolen vehicle, or confront anyone. TrackItDown is independent of
+              the police and can&rsquo;t respond to emergencies.
             </p>
           </aside>
 
           <ul className="support__ways">
-            <li className="faq__card">
+            <li className="faq__card support__contact">
               <h2>Contact us</h2>
               <p>In the app, go to You &rarr; Contact us. Or send us a message here and we&rsquo;ll reply by email.</p>
               <SupportForm />
@@ -47,14 +48,15 @@ export default function SupportPage() {
             <li className="faq__card">
               <h2>Privacy and your data</h2>
               <p>What the app collects and how it&rsquo;s used.</p>
-              <Link className="link" href="/app/privacy">Read the privacy policy</Link>
+              {/* Plain links to /app/…: those pages are static files, so Next.js can't preload them and would log a 404 */}
+              <a className="link" href="/app/privacy">Read the privacy policy</a>
             </li>
             <li className="faq__card">
               <h2>Terms and safety rules</h2>
               <p>The terms for using TrackItDown, and its safety rules.</p>
               <span className="support__links">
-                <Link className="link" href="/app/terms">Terms of use</Link>
-                <Link className="link" href="/app/safety">Safety rules</Link>
+                <a className="link" href="/app/terms">Terms of use</a>
+                <a className="link" href="/app/safety">Safety rules</a>
               </span>
             </li>
           </ul>
@@ -65,7 +67,7 @@ export default function SupportPage() {
             <p>
               Can&rsquo;t use the app? Send us a message with the form above, using the email address you signed up
               with, and we&rsquo;ll delete your account. What is deleted, and what we must keep, is in the{" "}
-              <Link className="link" href="/app/privacy">privacy policy</Link>.
+              <a className="link" href="/app/privacy">privacy policy</a>.
             </p>
           </section>
 

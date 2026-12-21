@@ -2,40 +2,42 @@
 
 import { useEffect, useRef } from "react"
 import Image from "next/image"
+import { AreaArt, OwnerArt, SpotterArt } from "@/components/feature-art"
 import { SafetyLine } from "@/components/safety-line"
+import { ScrollScene } from "@/components/scroll-scene"
 import { StoreButtons } from "@/components/store-buttons"
 
-// The walkthrough: each step's text in a grey block beside its app screen, with labels naming parts of the screen. On
-// wide screens one phone stays pinned and swaps as each block crosses the middle; on phones each step is its block then
-// its screen. The server HTML is complete: without script, or with reduced motion, nothing is pinned and each screen
-// sits beside its block. Nothing covers the screen and no words fade.
-// The screens are public/images/app/step-N.webp, real app screenshots (880 x 1912) holding example data. Replace one by
-// overwriting its file, and keep its alt text and labels in step with what the screen shows.
+// The walkthrough: each step's text in a grey block beside its picture. On wide screens the picture stays pinned and swaps
+// as each block crosses the middle; on phones each step is its block then its picture. The server HTML is complete:
+// without script, or with reduced motion, nothing is pinned and each picture sits beside its block. No words fade.
+// A picture is an ink drawing (Art), or an app screen: public/images/app/step-N.webp, a real screenshot (880 x 1912)
+// holding example data, with labels naming its parts. Steps 1 to 3 are drawings until there are screenshots with no money
+// or real places in them (owner, 2026-12-21). To add one, save the file and swap Art for its alt text and labels.
 // A label is [side of the phone, how far down the screenshot (0 to 1), words].
-const steps: { title: string; text: string; alt: string; labels: ["left" | "right", number, string][] }[] = [
+type Screen = { alt: string; labels: ["left" | "right", number, string][] }
+const steps: { title: string; text: string; Art?: () => React.ReactNode; screen?: Screen }[] = [
   {
     title: "Report your vehicle",
     text: "Add photos and where it was last seen. You can offer a reward for sightings.",
-    alt: "The app's Set a reward screen",
-    labels: [["right", 0.096, "Progress through the report"], ["left", 0.33, "A reward, if you want to offer one"], ["right", 0.93, "On to the next step"]],
+    Art: OwnerArt,
   },
   {
     title: "People nearby get an alert",
     text: "They see your vehicle, its number plate and any reward.",
-    alt: "The app's list of stolen vehicles nearby, each with a photo, number plate and reward",
-    labels: [["left", 0.107, "Search by plate, make or model"], ["right", 0.17, "How far to search"], ["left", 0.485, "Number plate"], ["right", 0.94, "Report a theft"]],
+    Art: AreaArt,
   },
   {
     title: "Someone spots it",
     text: "A map shows the stolen vehicles around them. They send you a sighting from a safe distance, and can stay anonymous.",
-    alt: "The app's map of stolen vehicles in an area, marked by reward",
-    labels: [["right", 0.107, "Search the map"], ["left", 0.35, "Stolen vehicles around you"], ["right", 0.88, "How many are in this area"]],
+    Art: SpotterArt,
   },
   {
     title: "You hear about it",
     text: "Every sighting appears on a live map you can share with the police. Don’t go to the vehicle yourself.",
-    alt: "The app's inbox, with notifications that someone spotted your vehicle",
-    labels: [["right", 0.157, "Your notifications"], ["left", 0.33, "Each sighting as it comes in"], ["right", 0.435, "A reminder not to approach"]],
+    screen: {
+      alt: "The app's inbox, with notifications that someone spotted your vehicle",
+      labels: [["right", 0.157, "Your notifications"], ["left", 0.33, "Each sighting as it comes in"], ["right", 0.435, "A reminder not to approach"]],
+    },
   },
 ]
 
@@ -87,7 +89,7 @@ export function HowItWorksSection() {
         <div className="head">
           <h2 id="steps-h">From report to sighting</h2>
           <p className="lead">Works anywhere in the UK, including Scotland and Northern Ireland.</p>
-          <p className="chapter__note">Screens show example data.</p>
+          <p className="chapter__note">Example data throughout.</p>
         </div>
 
         <ol className="chapter" ref={list}>
@@ -100,17 +102,20 @@ export function HowItWorksSection() {
                 <p>{s.text}</p>
               </div>
               <div className="chapter__stage">
-                <div className="shot">
-                  <div className="screen" data-slot={`step-${i + 1}`} data-kind="product" data-alt={s.alt}>
-                    <Image src={`/images/app/step-${i + 1}.webp`} alt={s.alt} width={880} height={1912} />
+                {s.Art && <ScrollScene className="art chapter__art"><s.Art /></ScrollScene>}
+                {s.screen && (
+                  <div className="shot">
+                    <div className="screen" data-slot={`step-${i + 1}`} data-kind="product" data-alt={s.screen.alt}>
+                      <Image src={`/images/app/step-${i + 1}.webp`} alt={s.screen.alt} width={880} height={1912} />
+                    </div>
+                    {/* role="list": Safari drops list semantics when the bullets are removed */}
+                    <ul className="callouts" role="list">
+                      {s.screen.labels.map(([side, at, text]) => (
+                        <li key={text} className={`callout callout--${side}`} style={{ "--at": at } as React.CSSProperties}>{text}</li>
+                      ))}
+                    </ul>
                   </div>
-                  {/* role="list": Safari drops list semantics when the bullets are removed */}
-                  <ul className="callouts" role="list">
-                    {s.labels.map(([side, at, text]) => (
-                      <li key={text} className={`callout callout--${side}`} style={{ "--at": at } as React.CSSProperties}>{text}</li>
-                    ))}
-                  </ul>
-                </div>
+                )}
                 <div className="chapter__dots" aria-hidden="true">
                   {steps.map((d, n) => <span key={d.title} className={n === i ? "is-current" : undefined} />)}
                 </div>
