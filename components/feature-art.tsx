@@ -254,6 +254,36 @@ export function SpotterArt() {
   )
 }
 
+// The owner's map, for the walkthrough's last step: three separate sightings and the button that shares them. No line
+// joins the pins: that would look like the app follows the vehicle.
+const pins = [
+  { x: 58, y: 92, time: "22:15", s: 0.1 },
+  { x: 196, y: 172, time: "22:48", s: 0.32 },
+  { x: 254, y: 92, time: "23:05", s: 0.54 },
+]
+
+export function MapArt() {
+  return (
+    <Scene>
+      <path className="scene__road" d="M-80 92 H440 M-80 172 H440 M152 -20 V240 M302 -20 L192 240" />
+      {pins.map(({ x, y, time, s }) => (
+        <g key={time}>
+          <ScrubLine className="ln--white" s={s} d={`M${x} ${y} c-4 -11 -15 -17 -15 -29 a15 15 0 0 1 30 0 c0 12 -11 18 -15 29 z`} />
+          <circle className="scene__dot s-pop" style={step(s + 0.12, 0.14)} cx={x} cy={y - 29} r="5" />
+          <g className="s-pop" style={step(s + 0.12, 0.14)}>
+            <rect className="scene__chip" x={x + 20} y={y - 44} width="62" height="30" rx="15" />
+            <text className="scene__text" x={x + 51} y={y - 24} textAnchor="middle">{time}</text>
+          </g>
+        </g>
+      ))}
+      <g className="s-pop" style={step(0.8, 0.18)}>
+        <path className="ln scene__button" d={box(16, 170, 112, 36, 18)} />
+        <text className="scene__text scene__text--dark" x="72" y="193" textAnchor="middle">Share map</text>
+      </g>
+    </Scene>
+  )
+}
+
 // ---------- One for each group of questions in the FAQ, also played by scrolling ----------
 
 // Safety: the police first, 999 if it is happening now, and the crime reference

@@ -193,8 +193,8 @@ a.store:active { transform: translateY(1px); }
 .section .head h2 { max-width: 18ch; font-size: var(--text-display-s); }
 .section .head .lead:not(.statement) { max-width: 34ch; }
 
-/* How it works: the pinned chapter. A phone stays put on the left while a grey block per step scrolls past on the right.
-   Without script, or with reduced motion, nothing is pinned: each phone simply sits beside its block. */
+/* How it works: the pinned chapter. A drawing stays put on the left while a grey block per step scrolls past on the right.
+   Without script, or with reduced motion, nothing is pinned: each drawing simply sits beside its block. */
 .chapter { --stage-h: min(680px, calc(100dvh - 170px)); display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); grid-template-rows: repeat(4, auto); column-gap: var(--space-2xl); row-gap: var(--space-md); margin: 0; padding: 0; list-style: none; }
 .chapter__step { display: contents; }
 .chapter__text { grid-column: 2; grid-row: var(--row); display: grid; gap: var(--space-sm); align-content: center; justify-items: start; min-height: calc(var(--stage-h) * 0.66); padding: var(--space-xl) var(--space-lg); border-radius: var(--radius-entry); background: var(--color-paper-3); }
@@ -203,45 +203,20 @@ a.store:active { transform: translateY(1px); }
 .chapter__text h3 { font-size: var(--text-2xl); max-width: 16ch; }
 .chapter__text p { max-width: 34ch; font-size: var(--text-lead); line-height: 1.45; color: var(--color-ink-2); }
 .chapter__stage { grid-column: 1; grid-row: var(--row); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-md); }
-.screen { flex-shrink: 0; width: 260px; aspect-ratio: 880 / 1912; border-radius: 28px; box-shadow: var(--shadow-card); }
-.screen > img { object-position: top; }
-/* The whole phone, sized by the height it has; the width follows the screenshot inside its 8px edge */
-.chapter__stage .screen { --phone-h: calc(var(--stage-h) - 150px); width: calc((var(--phone-h) - 16px) * 880 / 1912 + 16px); height: var(--phone-h); aspect-ratio: auto; border: 8px solid var(--color-deep); border-radius: 44px; box-shadow: none; }
-:root[data-theme="dark"] .chapter__stage .screen { box-shadow: 0 0 0 1px var(--color-road-main); }
-.shot { display: flex; flex-direction: column; align-items: center; gap: var(--space-md); }
-/* Labels naming parts of the screen: a short list under the phone, or beside it with a hairline where there is room */
-.callouts { display: grid; justify-items: center; gap: var(--space-2xs); margin: 0; padding: 0; list-style: none; font-size: var(--text-sm); line-height: 1.3; color: var(--color-ink-2); text-align: center; }
 .chapter__art { width: 100%; max-width: 560px; aspect-ratio: 360 / 220; border-radius: var(--radius-entry); }
 .chapter__dots { display: none; gap: var(--space-sm); }
 .chapter__dots span { width: 8px; height: 8px; border-radius: 50%; background: var(--color-contour); }
 .chapter__dots .is-current { background: var(--color-ink); }
 .chapter__note { font-size: var(--text-sm); color: var(--color-muted); }
-@media (min-width: 80rem) {
-  .chapter__stage .screen { --phone-h: calc(var(--stage-h) - 40px); }
-  .shot { position: relative; }
-  .callouts { position: absolute; inset: 0; display: block; pointer-events: none; }
-  .callout { position: absolute; top: calc(8px + (100% - 16px) * var(--at)); translate: 0 -50%; display: flex; align-items: center; gap: var(--space-xs); width: 160px; text-align: left; }
-  .callout::before { content: ""; flex: none; width: var(--space-xl); height: var(--rule-hair); background: var(--color-contour); }
-  .callout--right { left: 100%; }
-  .callout--left { right: 100%; flex-direction: row-reverse; text-align: right; }
-}
-/* Between these widths the label list sits under the phone and varies in length, so the phone is held at the top */
-@media (min-width: 60.01rem) and (max-width: 79.99rem) { .chapter__stage:has(.shot) { justify-content: flex-start; } }
 /* Wide screens: the four stages share one pinned place. Keyed on .js (set before first paint) so nothing jumps when the
    script arrives; the first stage shows until then. .is-live and .is-on are added by the script, which marks the stage
-   showing. The stages swap outright: a cross-fade would fade the labels. */
+   showing. The stages swap outright: a cross-fade would fade words. */
 @media (min-width: 60.01rem) and (prefers-reduced-motion: no-preference) {
   .js .chapter__step:last-child .chapter__text { margin-bottom: calc(var(--stage-h) * 0.2); }
   .js .chapter__stage { grid-row: 1 / -1; align-self: start; position: sticky; top: calc((100dvh - var(--stage-h)) / 2); height: var(--stage-h); }
   .js .chapter:not(.is-live) .chapter__step + .chapter__step .chapter__stage, .js .chapter.is-live .chapter__stage:not(.is-on) { opacity: 0; pointer-events: none; }
   .js .chapter__dots { display: flex; }
 }
-/* Stacked: each phone rises as it arrives. Only the picture moves; the words are simply there */
-@media (max-width: 60rem) {
-  .chapter__stage .screen { transition: opacity var(--dur-long) var(--ease-out), translate var(--dur-long) var(--ease-out); }
-  .chapter.is-live .chapter__stage:not(.is-on) .screen { opacity: 0; translate: 0 24px; }
-}
-
 .chapter__cta { display: grid; justify-items: center; gap: var(--space-lg); margin-top: var(--space-3xl); text-align: center; }
 .chapter__cta .stores { justify-content: center; }
 .chapter__cta p { max-width: 52ch; font-size: var(--text-sm); color: var(--color-muted); }
@@ -410,8 +385,6 @@ a.store:active { transform: translateY(1px); }
   .chapter__step { display: grid; gap: var(--space-lg); }
   .chapter__text { min-height: 0; padding: var(--space-lg); }
   .chapter__text, .chapter__stage { grid-column: auto; grid-row: auto; }
-  .chapter__stage .screen { width: min(220px, 100%); height: auto; aspect-ratio: 880 / 1912; }
-  .shot { width: 100%; }
   .letter__links { grid-template-columns: minmax(0, 1fr); }
   .close__text { padding-bottom: 0; }
   .lock { height: 360px; justify-self: center; }
