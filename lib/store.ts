@@ -2,7 +2,10 @@
 // "coming soon" and open /download. They are our own design: Apple and Google license their badges for listed apps.
 // TODO(founder): at launch, paste the two store listing URLs here. That one change points the store buttons at the
 // stores, adds "Get the app" to the nav, and turns on /download's store links and phone redirect.
-export const STORE_URLS: { ios: string | null; android: string | null } = { ios: null, android: null }
+export const STORE_URLS: { ios: string | null; android: string | null } = {
+  ios: null,
+  android: "https://play.google.com/store/apps/details?id=com.olliet97.trackitdown",
+}
 
 export const LAUNCHED = Boolean(STORE_URLS.ios || STORE_URLS.android)
 
