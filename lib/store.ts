@@ -22,13 +22,13 @@ export const MAIN_ACTION = LAUNCHED
   ? { label: "Get the app", href: "/download" }
   : { label: "See how it works", href: "/#how-it-works" }
 
-// The two store buttons. Before launch both open /download, which says the app isn't out. If one store lists first, the
-// other stops linking: /download would send that phone to the wrong store.
+// The two stores. Before launch both open /download, which says the app isn't out. If one store lists first, the other
+// has no link: the page says in words that its phone is still to come.
 export function storeButtons(urls: typeof STORE_URLS = STORE_URLS) {
   const soon = urls.ios || urls.android ? null : "/download"
   return [
-    { name: "App Store", lead: urls.ios ? "Download on the" : "Coming soon to the", href: urls.ios ?? soon },
-    { name: "Google Play", lead: urls.android ? "Get it on" : "Coming soon to", href: urls.android ?? soon },
+    { name: "Google Play", phone: "Android", lead: urls.android ? "Get it on" : "Coming soon to", href: urls.android ?? soon },
+    { name: "App Store", phone: "iPhone", lead: urls.ios ? "Download on the" : "Coming soon to the", href: urls.ios ?? soon },
   ]
 }
 
