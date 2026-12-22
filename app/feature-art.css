@@ -1,4 +1,4 @@
-/* The ink drawings in "More in the app" (components/feature-art.tsx) */
+/* The ink drawings (components/feature-art.tsx) */
 .scene { --scene-white: oklch(99% 0.004 85); display: block; width: 100%; height: 100%; overflow: visible; }
 
 /* Line widths are in the drawing's own units. Don't use vector-effect: non-scaling-stroke here: it breaks the dash maths
@@ -10,6 +10,16 @@
 .ln--accent { stroke: var(--color-deep); stroke-width: 4.5; }
 .ln--veil { fill: color-mix(in oklab, var(--color-deep) 14%, transparent); }
 
+/* A drawing on the page itself, with no panel behind it: the lines turn white in dark mode */
+.ink { --color-deep: var(--color-ink); --color-accent: var(--color-contour); aspect-ratio: 360 / 220; overflow: hidden; }
+.ink .scene { --scene-white: var(--color-paper); }
+.ink .scene__road { stroke: var(--color-accent-soft); }
+.section--well .ink .scene { --scene-white: var(--color-paper-3); }
+.ink .scene__text--soft { fill: var(--scene-white); }
+/* Phones: the drawings shrink, so their words grow to stay at 12px or more */
+@media (max-width: 40rem) { .ink .scene__text:not(.scene__text--big) { font-size: 15px; } }
+.ln--fat { stroke-width: 5; }
+
 .scene__road { fill: none; stroke: var(--scene-white); stroke-width: 18; }
 .scene__chip { fill: var(--color-deep); }
 .scene__reply { fill: var(--scene-white); stroke: var(--color-deep); stroke-width: 2.8; }
@@ -17,14 +27,12 @@
 .scene__text--dark { fill: var(--color-deep); }
 .scene__text--soft { fill: var(--color-on-deep-2); font-weight: 400; }
 .scene__text--quiet { fill: color-mix(in oklab, var(--color-deep) 70%, var(--scene-white)); font-weight: 400; font-size: 13px; }
-.scene__text--time { font: 500 12px var(--font-outlier); }
 .scene__dot { fill: var(--color-deep); }
 .scene__on { fill: var(--color-accent); stroke: var(--color-deep); stroke-width: 2.8; }
 .scene__off { fill: var(--scene-white); stroke: var(--color-deep); stroke-width: 2.8; }
 .scene__arrow { fill: var(--color-deep); }
 .scene__arrow--off { fill: color-mix(in oklab, var(--color-deep) 35%, var(--scene-white)); }
 .scene__name { fill: var(--color-muted); }
-.ln.scene__button { fill: var(--scene-white); }
 
 /* "Whichever side you're on": the two drawings that play with scrolling */
 .ln--ghost { stroke-dasharray: 5 7; stroke: color-mix(in oklab, var(--color-deep) 55%, transparent); }
@@ -41,11 +49,11 @@
   .scrub .s-in { animation-name: art-in; }
   .scrub .s-leave { animation-name: art-leave; }
 }
-/* In the walkthrough the labels land at full strength: words never fade */
+/* Labels land at full strength, and the phone's two states swap outright: words never fade */
 @media (prefers-reduced-motion: no-preference) {
-  .chapter__art.scrub :is(.s-pop, .a-pop) { animation-name: art-land; }
+  .scrub.scrub :is(.s-pop, .a-pop) { animation-name: art-land; }
 }
-@keyframes art-land { 0% { opacity: 0; transform: translateY(8px); } 1% { opacity: 1; } }
+@keyframes art-land { 0% { opacity: 0; transform: translateY(8px); } 0.01% { opacity: 1; } }
 @keyframes art-in { from { opacity: 0; } }
 @keyframes art-leave { from { opacity: 1; } }
 
@@ -77,6 +85,6 @@
 @keyframes art-dot { 50% { transform: translateY(-5px); } }
 @keyframes art-sharp { from { opacity: 1; } }
 @keyframes art-pin { 0%, 55% { opacity: 1; } 100% { opacity: 0; } }
-@keyframes art-open { 0% { opacity: 0; } 30%, 65% { opacity: 1; } 80%, 100% { opacity: 0; } }
-@keyframes art-shut { 0%, 65% { opacity: 0; } 85%, 100% { opacity: 1; } }
+@keyframes art-open { 0% { opacity: 0; } 1%, 69% { opacity: 1; } 70%, 100% { opacity: 0; } }
+@keyframes art-shut { 0%, 69% { opacity: 0; } 70%, 100% { opacity: 1; } }
 @keyframes art-name { 0% { opacity: 1; } 100% { opacity: 0; transform: translateX(40px); } }

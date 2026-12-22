@@ -49,18 +49,19 @@ export function Footer() {
             <p className="close__safety"><SafetyLine /></p>
             <StoreButtons />
           </div>
-          {/* A neighbour's lock screen the moment the alert lands: the alert people nearby get (step 2's words, the map's
-              sample values: no plates, no real places). Drawn in code, so it needs no screenshot. */}
-          <div className="lock" role="img" aria-label="A phone lock screen at 21:41 with a TrackItDown alert: stolen vehicle reported near you, a blue hatchback last seen at 21:40">
+          {/* A neighbour's lock screen the moment the alert lands: the alert people nearby get (the app's own words, as in the hero: no
+              plates, no real places). Drawn in code, so it needs no screenshot.
+              Hidden on the home page, which opens with it. */}
+          <div className="lock" role="img" aria-label="A phone lock screen at 22:06 with a TrackItDown alert. Car stolen in your area. It’s blue. Don’t approach it.">
             <div aria-hidden="true">
-              <p className="lock__time">21:41</p>
+              <p className="lock__time">22:06</p>
               <div className="lock__note">
                 <p className="lock__app">
                   <span className="wordmark__tile"><Image src="/images/logo-mark.svg" alt="" width={12} height={12} /></span>
                   TrackItDown<span className="lock__when">now</span>
                 </p>
-                <p className="lock__title">Stolen vehicle reported near you</p>
-                <p>Blue hatchback, last seen at 21:40. Seen it? Report a sighting.</p>
+                <p className="lock__title">Car stolen in your area</p>
+                <p>It’s blue. Don’t approach it.</p>
               </div>
             </div>
           </div>

@@ -36,7 +36,7 @@ export function StoreButtons() {
           )
         })}
       </ul>
-      {stores.map(({ phone, href }) => !href && <p key={phone} className="stores__soon">Coming to {phone}. No date yet.</p>)}
+      {stores.map(({ phone, href }) => !href && <p key={phone} className="stores__soon">Coming to {phone}.</p>)}
     </div>
   )
 }

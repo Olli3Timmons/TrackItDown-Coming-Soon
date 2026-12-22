@@ -32,7 +32,7 @@ test("store buttons show what is live: Google Play links, iPhone is words, no Ap
     await page.goto(path)
     const main = page.locator("main")
     await expect(main.getByRole("link", { name: "Get it on Google Play" }).first()).toHaveAttribute("href", PLAY)
-    await expect(main.getByText("Coming to iPhone. No date yet.").first()).toBeVisible()
+    await expect(main.getByText("Coming to iPhone.", { exact: true }).first()).toBeVisible()
     await expect(page.locator('a[href*="apps.apple.com"]')).toHaveCount(0)
   }
 })
