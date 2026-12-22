@@ -60,7 +60,7 @@ const more: Record<number, { href: string; label: string }> = {
 export function FaqSection() {
   return (
     <section className="section" id="faq" aria-labelledby="faq-h">
-      <div className="container">
+      <div className="container faq">
         <div className="head faq__head">
           <h2 id="faq-h">FAQ</h2>
           <p className="lead">About safety, rewards and getting the app.</p>

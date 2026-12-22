@@ -9,8 +9,8 @@ import type { CSSProperties, ReactNode } from "react"
 const at = (ms: number) => ({ "--d": `${ms}ms` }) as CSSProperties
 
 // Lines that draw on are all <path>s: pathLength is unreliable on circle and rect in some browsers
-const circle = (x: number, y: number, r: number) => `M${x - r} ${y} a${r} ${r} 0 1 0 ${2 * r} 0 a${r} ${r} 0 1 0 ${-2 * r} 0 z`
-const box = (x: number, y: number, w: number, h: number, r: number) =>
+export const circle = (x: number, y: number, r: number) => `M${x - r} ${y} a${r} ${r} 0 1 0 ${2 * r} 0 a${r} ${r} 0 1 0 ${-2 * r} 0 z`
+export const box = (x: number, y: number, w: number, h: number, r: number) =>
   `M${x + r} ${y} h${w - 2 * r} a${r} ${r} 0 0 1 ${r} ${r} v${h - 2 * r} a${r} ${r} 0 0 1 ${-r} ${r} h${2 * r - w} a${r} ${r} 0 0 1 ${-r} ${-r} v${2 * r - h} a${r} ${r} 0 0 1 ${r} ${-r} z`
 
 function Line({ d, ms = 0, className = "" }: { d: string; ms?: number; className?: string }) {
@@ -21,12 +21,12 @@ function Scene({ children }: { children: ReactNode }) {
   return <svg className="scene" viewBox="0 0 360 220">{children}</svg>
 }
 
-const BODY = "M10 62 L8 45 Q8 40 12 37 L26 15 Q29 10 36 10 L108 9 Q118 9 125 15 L148 33 L180 39 Q194 42 195 52 L195 58 Q195 62 190 62 L175 62 A20 20 0 0 0 135 62 L65 62 A20 20 0 0 0 25 62 Z"
+export const BODY = "M10 62 L8 45 Q8 40 12 37 L26 15 Q29 10 36 10 L108 9 Q118 9 125 15 L148 33 L180 39 Q194 42 195 52 L195 58 Q195 62 190 62 L175 62 A20 20 0 0 0 135 62 L65 62 A20 20 0 0 0 25 62 Z"
 const REAR_WINDOW = "M29 33 L39 18 Q41 15 45 15 L58 15 L58 33 Z"
 const GLASS = `${REAR_WINDOW} M63 15 L90 15 L90 33 L63 33 Z M95 15 L110 15 Q116 15 121 19 L139 33 L95 33 Z`
 const DETAILS = "M60 36 L60 57 M92 36 L92 60 M143 36 Q146 48 138 58 M66 57 L134 57 M68 41 h10 M101 41 h10 M138 30 q9 -2 10 5 l-9 1 M184 44 q9 2 10 8 h-9 z M9 43 h7 v9 h-6 M42 5 L104 5 M48 6 L46 10 M98 5 L101 10"
 // Tyre, rim and five spokes; the numbers are the spoke ends, 9 from the hub
-const wheel = (x: number) =>
+export const wheel = (x: number) =>
   `${circle(x, 62, 16)} ${circle(x, 62, 10)} M${x} 62 v-9 M${x} 62 l8.6 -2.8 M${x} 62 l5.3 7.3 M${x} 62 l-5.3 7.3 M${x} 62 l-8.6 -2.8`
 
 // Side view, facing right, 200 x 80
@@ -38,6 +38,33 @@ function Car({ ms = 0 }: { ms?: number }) {
       <Line ms={ms + 600} d={DETAILS} />
       <Line className="ln--white" ms={ms + 500} d={wheel(45)} />
       <Line className="ln--white" ms={ms + 600} d={wheel(155)} />
+    </g>
+  )
+}
+
+const VAN = "M10 76 L8 24 Q8 12 20 12 H148 Q158 12 164 20 L186 46 L212 53 Q224 57 224 69 L223 76 H206 A20 20 0 0 0 166 76 H72 A20 20 0 0 0 32 76 Z"
+export function Van() {
+  return (
+    <g>
+      <path className="ln ln--white" d={VAN} />
+      <path className="ln" d="M150 20 L174 46 H142 V20 Z M136 18 V72 M136 46 H60 M118 54 h10 M20 24 h-10 v18 h8 M212 58 q8 2 10 8 h-8 z M178 46 q8 -4 10 3 l-8 1" />
+      <g transform="translate(7 14)"><path className="ln ln--white" d={wheel(45)} /></g>
+      <g transform="translate(31 14)"><path className="ln ln--white" d={wheel(155)} /></g>
+    </g>
+  )
+}
+
+function Bike() {
+  return (
+    <g>
+      <path className="ln ln--white" d={`${circle(30, 60, 22)} ${circle(140, 60, 22)}`} />
+      <path className="ln ln--thin" d={`${circle(30, 60, 14)} ${circle(140, 60, 14)} ${circle(30, 60, 3)} ${circle(140, 60, 3)}`} />
+      <path className="ln" d="M30 60 L62 40 M30 60 H78 M140 60 L116 14 M116 14 l-14 -4 M120 38 L104 60" />
+      <path className="ln ln--white" d="M66 32 Q76 14 104 20 L112 34 L96 42 H70 Z" />
+      <path className="ln ln--white" d="M24 32 Q46 22 68 32 L64 42 H36 Z" />
+      <path className="ln ln--white" d={`M70 44 H102 L98 68 H74 Z ${circle(122, 24, 8)}`} />
+      <path className="ln ln--thin" d="M76 51 h22 M76 57 h21 M70 66 L20 70" />
+      <path className="ln" d="M122 44 Q140 28 162 44" />
     </g>
   )
 }
@@ -54,7 +81,7 @@ function CarAbove({ ms = 0 }: { ms?: number }) {
 }
 
 // A dark label; the width is set by hand because SVG text doesn't size its box
-function Chip({ x, y, w, children }: { x: number; y: number; w: number; children: string }) {
+export function Chip({ x, y, w, children }: { x: number; y: number; w: number; children: string }) {
   return (
     <g>
       <rect className="scene__chip" x={x} y={y} width={w} height="32" rx="16" />
@@ -106,7 +133,7 @@ export function RoughArt() {
     <Scene>
       <path className="scene__road" d="M-80 190 H440 M60 -20 V190 M292 -20 V190" />
       <g className="a-sharp" style={at(1900)}>
-        <g transform="translate(80 108)"><Car /></g>
+        <g transform="translate(64 94)"><Van /></g>
       </g>
       {/* The exact spot, which others don't get */}
       <g className="a-pin" style={at(1600)}>
@@ -151,7 +178,7 @@ export function AnonArt() {
   return (
     <Scene>
       <Line d="M-80 152 H440" />
-      <g transform="translate(80 72)"><Car /></g>
+      <g transform="translate(94 70)"><Bike /></g>
       {/* The spotter's photo: of the vehicle, never of people */}
       <Line className="ln--accent" ms={1200} d="M62 74 v-22 h22 M276 52 h22 v22 M298 144 v22 h-22 M84 166 h-22 v-22" />
       <g transform="translate(84 174)">
@@ -169,11 +196,11 @@ export function AnonArt() {
 // These play with scrolling (components/scroll-scene.tsx): each part starts at --s and takes --len of the way through.
 export const step = (s: number, len: number) => ({ "--s": s, "--len": len }) as CSSProperties
 
-function ScrubLine({ d, s, len = 0.18, className = "" }: { d: string; s: number; len?: number; className?: string }) {
+export function ScrubLine({ d, s, len = 0.18, className = "" }: { d: string; s: number; len?: number; className?: string }) {
   return <path className={`ln s-draw ${className}`} pathLength={1} style={step(s, len)} d={d} />
 }
 
-function ScrubCar({ s }: { s: number }) {
+export function ScrubCar({ s }: { s: number }) {
   return (
     <g>
       <ScrubLine className="ln--white" s={s} len={0.2} d={BODY} />
@@ -244,64 +271,6 @@ export function SpotterArt() {
         <path className="scene__dot" d={circle(55, 174, 9)} />
       </g>
       <Arrived s={0.8} x={20} w={150}>Sighting sent</Arrived>
-    </Scene>
-  )
-}
-
-// ---------- The walkthrough's first three moments; its last is the town map ----------
-
-// The police first, then the report. The car has gone from its space
-export function ReportArt() {
-  return (
-    <Scene>
-      <ScrubLine s={0} len={0.14} d="M-20 206 H380" />
-      <path className="ln ln--ghost" transform="translate(8 134) scale(0.9)" d={`${BODY} ${circle(45, 62, 16)} ${circle(155, 62, 16)}`} />
-      <ScrubLine className="ln--white" s={0.1} d={box(20, 22, 150, 80, 10)} />
-      <g className="s-pop" style={step(0.24, 0.14)}><text className="scene__text scene__text--dark" x="34" y="50">Crime reference</text><path className="ln ln--thin" d="M34 68 h118 M34 84 h76" /></g>
-      <ScrubLine className="ln--white" s={0.34} d={box(212, 12, 132, 194, 20)} />
-      <g className="s-pop" style={step(0.5, 0.14)}>
-        <rect className="scene__photo" x="226" y="28" width="104" height="66" rx="8" />
-        <g transform="translate(236 46) scale(0.42)"><path className="ln ln--white ln--fat" d={BODY} /><path className="ln ln--white ln--fat" d={`${wheel(45)} ${wheel(155)}`} /></g>
-      </g>
-      <g className="s-pop" style={step(0.62, 0.14)}><text className="scene__text scene__text--dark" x="278" y="120" textAnchor="middle">Last seen 21:40</text><path className="ln ln--thin" d="M228 136 h100" /></g>
-      <g className="s-pop" style={step(0.78, 0.18)}><Chip x={222} y={154} w={112}>Report theft</Chip></g>
-    </Scene>
-  )
-}
-
-// Phones inside the area get the alert; the one outside it doesn't
-const phonesInArea = [{ x: 96, y: 92, s: 0.4 }, { x: 214, y: 34, s: 0.54 }, { x: 206, y: 136, s: 0.68 }]
-export function AlertArt() {
-  const phone = (x: number, y: number) => `${box(x, y, 34, 60, 8)} M${x + 12} ${y + 8} h10`
-  return (
-    <Scene>
-      <path className="scene__road" d="M-20 128 H380 M150 -10 V230 M290 -10 L250 230" />
-      <ScrubLine s={0.06} len={0.3} d={circle(166, 112, 100)} />
-      <g className="s-pop" style={step(0.24, 0.12)}><circle className="scene__dot" cx="166" cy="112" r="7" /></g>
-      <ScrubLine className="ln--white" s={0.1} d={phone(316, 118)} />
-      {phonesInArea.map(({ x, y, s }) => (
-        <g key={x}>
-          <ScrubLine className="ln--white" s={s - 0.26} d={phone(x, y)} />
-          <g className="s-pop" style={step(s, 0.14)}><rect className="scene__chip" x={x + 5} y={y + 20} width="24" height="13" rx="4" /><circle className="scene__ping" cx={x + 33} cy={y + 2} r="8" /></g>
-        </g>
-      ))}
-      <g className="s-pop" style={step(0.8, 0.18)}><Chip x={6} y={8} w={168}>Vehicle in your area</Chip></g>
-    </Scene>
-  )
-}
-
-// Seen from across the road, and sent from there
-export function SeenArt() {
-  return (
-    <Scene>
-      <ScrubLine s={0} len={0.14} d="M-20 98 H380 M-20 206 H380" />
-      <ScrubLine className="ln--thin" s={0.06} len={0.14} d="M176 152 h34 M236 152 h34 M296 152 h34" />
-      <g transform="translate(184 44) scale(0.7)"><ScrubCar s={0.06} /></g>
-      <ScrubLine className="ln--white" s={0.24} d={box(22, 14, 128, 192, 20)} />
-      <g className="s-pop" style={step(0.42, 0.14)}><text className="scene__text scene__text--dark" x="86" y="44" textAnchor="middle">Sighting</text><text className="scene__text scene__text--dark scene__text--big" x="86" y="92" textAnchor="middle">22:15</text></g>
-      <g className="s-pop" style={step(0.56, 0.14)}><path className="ln ln--thin" d="M40 112 h92 M40 130 h60" /></g>
-      <g className="s-pop" style={step(0.66, 0.16)}><Chip x={42} y={150} w={88}>Send</Chip></g>
-      <g className="s-pop" style={step(0.8, 0.18)}><Chip x={172} y={166} w={176}>From across the road</Chip></g>
     </Scene>
   )
 }
