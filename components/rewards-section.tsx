@@ -1,6 +1,7 @@
 import Link from "next/link"
 import { OwnerArt, SpotterArt } from "@/components/feature-art"
 import { ScrollScene } from "@/components/scroll-scene"
+import { StoreButtons } from "@/components/store-buttons"
 
 // The two people the app serves, each headed by a drawing that plays with scrolling. The page's one light band.
 // No prices, fees or money figures on the site (owner's call, 2026-12-14): the app's terms carry them.
@@ -49,6 +50,7 @@ export function RewardsSection() {
             </div>
           ))}
         </div>
+        <div className="section__cta"><StoreButtons /></div>
       </div>
     </section>
   )

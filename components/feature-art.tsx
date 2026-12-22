@@ -173,7 +173,7 @@ const stops = [
 
 // ---------- The two sides, in "Whichever side you're on" ----------
 // These play with scrolling (components/scroll-scene.tsx): each part starts at --s and takes --len of the way through.
-const step = (s: number, len: number) => ({ "--s": s, "--len": len }) as CSSProperties
+export const step = (s: number, len: number) => ({ "--s": s, "--len": len }) as CSSProperties
 
 function ScrubLine({ d, s, len = 0.18, className = "" }: { d: string; s: number; len?: number; className?: string }) {
   return <path className={`ln s-draw ${className}`} pathLength={1} style={step(s, len)} d={d} />
@@ -254,32 +254,60 @@ export function SpotterArt() {
   )
 }
 
-// The owner's map, for the walkthrough's last step: three separate sightings and the button that shares them. No line
-// joins the pins: that would look like the app follows the vehicle.
-const pins = [
-  { x: 58, y: 92, time: "22:15", s: 0.1 },
-  { x: 196, y: 172, time: "22:48", s: 0.32 },
-  { x: 254, y: 92, time: "23:05", s: 0.54 },
-]
+// ---------- The walkthrough's first three moments; its last is the town map ----------
 
-export function MapArt() {
+// The police first, then the report. The car has gone from its space
+export function ReportArt() {
   return (
     <Scene>
-      <path className="scene__road" d="M-80 92 H440 M-80 172 H440 M152 -20 V240 M302 -20 L192 240" />
-      {pins.map(({ x, y, time, s }) => (
-        <g key={time}>
-          <ScrubLine className="ln--white" s={s} d={`M${x} ${y} c-4 -11 -15 -17 -15 -29 a15 15 0 0 1 30 0 c0 12 -11 18 -15 29 z`} />
-          <circle className="scene__dot s-pop" style={step(s + 0.12, 0.14)} cx={x} cy={y - 29} r="5" />
-          <g className="s-pop" style={step(s + 0.12, 0.14)}>
-            <rect className="scene__chip" x={x + 20} y={y - 44} width="62" height="30" rx="15" />
-            <text className="scene__text" x={x + 51} y={y - 24} textAnchor="middle">{time}</text>
-          </g>
+      <ScrubLine s={0} len={0.14} d="M-20 206 H380" />
+      <path className="ln ln--ghost" transform="translate(8 134) scale(0.9)" d={`${BODY} ${circle(45, 62, 16)} ${circle(155, 62, 16)}`} />
+      <ScrubLine className="ln--white" s={0.1} d={box(20, 22, 150, 80, 10)} />
+      <g className="s-pop" style={step(0.24, 0.14)}><text className="scene__text scene__text--dark" x="34" y="50">Crime reference</text><path className="ln ln--thin" d="M34 68 h118 M34 84 h76" /></g>
+      <ScrubLine className="ln--white" s={0.34} d={box(212, 12, 132, 194, 20)} />
+      <g className="s-pop" style={step(0.5, 0.14)}>
+        <rect className="scene__photo" x="226" y="28" width="104" height="66" rx="8" />
+        <g transform="translate(236 46) scale(0.42)"><path className="ln ln--white ln--fat" d={BODY} /><path className="ln ln--white ln--fat" d={`${wheel(45)} ${wheel(155)}`} /></g>
+      </g>
+      <g className="s-pop" style={step(0.62, 0.14)}><text className="scene__text scene__text--dark" x="278" y="120" textAnchor="middle">Last seen 21:40</text><path className="ln ln--thin" d="M228 136 h100" /></g>
+      <g className="s-pop" style={step(0.78, 0.18)}><Chip x={222} y={154} w={112}>Report theft</Chip></g>
+    </Scene>
+  )
+}
+
+// Phones inside the area get the alert; the one outside it doesn't
+const phonesInArea = [{ x: 96, y: 92, s: 0.4 }, { x: 214, y: 34, s: 0.54 }, { x: 206, y: 136, s: 0.68 }]
+export function AlertArt() {
+  const phone = (x: number, y: number) => `${box(x, y, 34, 60, 8)} M${x + 12} ${y + 8} h10`
+  return (
+    <Scene>
+      <path className="scene__road" d="M-20 128 H380 M150 -10 V230 M290 -10 L250 230" />
+      <ScrubLine s={0.06} len={0.3} d={circle(166, 112, 100)} />
+      <g className="s-pop" style={step(0.24, 0.12)}><circle className="scene__dot" cx="166" cy="112" r="7" /></g>
+      <ScrubLine className="ln--white" s={0.1} d={phone(316, 118)} />
+      {phonesInArea.map(({ x, y, s }) => (
+        <g key={x}>
+          <ScrubLine className="ln--white" s={s - 0.26} d={phone(x, y)} />
+          <g className="s-pop" style={step(s, 0.14)}><rect className="scene__chip" x={x + 5} y={y + 20} width="24" height="13" rx="4" /><circle className="scene__ping" cx={x + 33} cy={y + 2} r="8" /></g>
         </g>
       ))}
-      <g className="s-pop" style={step(0.8, 0.18)}>
-        <path className="ln scene__button" d={box(16, 170, 112, 36, 18)} />
-        <text className="scene__text scene__text--dark" x="72" y="193" textAnchor="middle">Share map</text>
-      </g>
+      <g className="s-pop" style={step(0.8, 0.18)}><Chip x={6} y={8} w={168}>Vehicle in your area</Chip></g>
+    </Scene>
+  )
+}
+
+// Seen from across the road, and sent from there
+export function SeenArt() {
+  return (
+    <Scene>
+      <ScrubLine s={0} len={0.14} d="M-20 98 H380 M-20 206 H380" />
+      <ScrubLine className="ln--thin" s={0.06} len={0.14} d="M176 152 h34 M236 152 h34 M296 152 h34" />
+      <g transform="translate(184 44) scale(0.7)"><ScrubCar s={0.06} /></g>
+      <ScrubLine className="ln--white" s={0.24} d={box(22, 14, 128, 192, 20)} />
+      <g className="s-pop" style={step(0.42, 0.14)}><text className="scene__text scene__text--dark" x="86" y="44" textAnchor="middle">Sighting</text><text className="scene__text scene__text--dark scene__text--big" x="86" y="92" textAnchor="middle">22:15</text></g>
+      <g className="s-pop" style={step(0.56, 0.14)}><path className="ln ln--thin" d="M40 112 h92 M40 130 h60" /></g>
+      <g className="s-pop" style={step(0.66, 0.16)}><Chip x={42} y={150} w={88}>Send</Chip></g>
+      <g className="s-pop" style={step(0.8, 0.18)}><Chip x={172} y={166} w={176}>From across the road</Chip></g>
     </Scene>
   )
 }

@@ -25,7 +25,7 @@ export const metadata: Metadata = {
   description: 'Report a stolen car, van or bike in under a minute. People nearby get an alert, and their sightings appear on a map you can share with the police.',
   openGraph: {
     title: 'TrackItDown: stolen vehicle? Let your area look out.',
-    description: 'Report it in under a minute. People nearby get an alert and send sightings to your map.',
+    description: 'Report a stolen vehicle in under a minute. People nearby get an alert and send sightings to your map.',
     type: 'website',
     url: './', // resolves to each page's own address
     siteName: 'Trackitdown',
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'TrackItDown: stolen vehicle? Let your area look out.',
-    description: 'Report it in under a minute. People nearby get an alert and send sightings to your map.',
+    description: 'Report a stolen vehicle in under a minute. People nearby get an alert and send sightings to your map.',
   },
 }
 
