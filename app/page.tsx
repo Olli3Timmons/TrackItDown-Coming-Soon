@@ -4,6 +4,7 @@ import { FeaturesSection } from "@/components/features-section"
 import { RewardsSection } from "@/components/rewards-section"
 import { TrustSection } from "@/components/trust-section"
 import { FaqSection, faqs } from "@/components/faq-section"
+import { FounderNote } from "@/components/founder-note"
 
 import type { Metadata } from "next"
 
@@ -57,6 +58,7 @@ export default function HomePage() {
       <RewardsSection />
       <TrustSection />
       <FaqSection />
+      <FounderNote />
     </main>
   )
 }

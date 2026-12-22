@@ -4,9 +4,9 @@ import Image from "next/image"
 import { SectionLink } from "@/components/section-link"
 import { SafetyLine } from "@/components/safety-line"
 
-// The close and the footer, shared with /download, /privacy and /terms. The close is the job (try): an ink band with
-// the platforms, the store buttons and a neighbour's lock screen as the alert lands (drawn in code).
-// Then footer: letter close, the founder's note signed, the links and the legal line. "/#…" so the links also work from the other pages.
+// The close and the footer, on every page (/download and /support hide the close: see globals.css). The close is the job
+// (try): the platforms and the store buttons. Then the links and the legal line. "/#…" so the links also work from the
+// other pages.
 const links = [
   { href: "/#how-it-works", label: "How it works" },
   { href: "/#safety", label: "Safety rules" },
@@ -22,49 +22,12 @@ const links = [
 export function Footer() {
   return (
     <footer id="contact">
-      {/* The founder's note opens the close, signed, so the ink band is the last thing before the links */}
-      <div className="container letter__open">
-        <figure className="letter__note">
-          {/* Two tones: the reason he built it at full ink, the rest quieter; the opening mark hangs in the margin */}
-          <blockquote>
-            <p>
-              <span className="letter__mark">&ldquo;</span><span className="letter__lead">I started TrackItDown after my own car
-              was stolen.</span>{" "}I know how helpless it feels, and I wanted people nearby to be able to
-              help.&rdquo;
-            </p>
-          </blockquote>
-          <figcaption>
-            {/* The app's mark stands in for a photo: none has been supplied */}
-            <span className="wordmark__tile" aria-hidden="true"><Image src="/images/logo-mark.svg" alt="" width={16} height={16} /></span>
-            <span className="letter__by"><strong>Oliver</strong><span>Founder of TrackItDown</span></span>
-          </figcaption>
-        </figure>
-      </div>
-
       <section className="close" aria-labelledby="close-h">
-        <div className="container close__grid">
-          <div className="close__text">
-            <h2 id="close-h">{LAUNCHED ? `Get TrackItDown on ${platformsFor()}` : `TrackItDown is coming to ${platformsFor()}`}</h2>
-            <p className="close__lead">When a vehicle is stolen near you, you&rsquo;ll get an alert. Seen it? Send the owner a sighting.</p>
-            <p className="close__safety"><SafetyLine /></p>
-            <StoreButtons />
-          </div>
-          {/* A neighbour's lock screen the moment the alert lands: the alert people nearby get (the app's own words, as in the hero: no
-              plates, no real places). Drawn in code, so it needs no screenshot.
-              Hidden on the home page, which opens with it. */}
-          <div className="lock" role="img" aria-label="A phone lock screen at 22:06 with a TrackItDown alert. Car stolen in your area. It’s blue. Don’t approach it.">
-            <div aria-hidden="true">
-              <p className="lock__time">22:06</p>
-              <div className="lock__note">
-                <p className="lock__app">
-                  <span className="wordmark__tile"><Image src="/images/logo-mark.svg" alt="" width={12} height={12} /></span>
-                  TrackItDown<span className="lock__when">now</span>
-                </p>
-                <p className="lock__title">Car stolen in your area</p>
-                <p>It’s blue. Don’t approach it.</p>
-              </div>
-            </div>
-          </div>
+        <div className="container close__text">
+          <h2 id="close-h">{LAUNCHED ? `Get TrackItDown on ${platformsFor()}` : `TrackItDown is coming to ${platformsFor()}`}</h2>
+          <p className="close__lead">When a vehicle is stolen near you, you&rsquo;ll get an alert. Seen it? Send the owner a sighting.</p>
+          <p className="close__safety"><SafetyLine /></p>
+          <StoreButtons />
         </div>
       </section>
 

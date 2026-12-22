@@ -49,6 +49,17 @@ test.describe("on a small phone", () => {
   })
 })
 
+test("a wrong address says so, follows the dark switch and leads on", async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem("theme", "dark"))
+  const res = await page.goto("/no-such-page")
+  expect(res?.status()).toBe(404)
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("We can’t find that page")
+  // The site's own dark page colour, whatever the device asks for (the test browser asks for light)
+  await expect(page.locator("body")).toHaveCSS("background-color", "rgb(15, 15, 15)")
+  await page.locator("main").getByRole("link", { name: "What to do if your car is stolen" }).click()
+  await expect(page).toHaveURL("/stolen-car")
+})
+
 for (const javaScriptEnabled of [true, false]) {
   test.describe(`support form, JavaScript ${javaScriptEnabled ? "on" : "off"}`, () => {
     test.use({ javaScriptEnabled })

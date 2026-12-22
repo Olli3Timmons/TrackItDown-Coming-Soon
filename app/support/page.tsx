@@ -23,70 +23,66 @@ const common = [0, 4, 6, 7].map((i) => faqs[i])
 export default function SupportPage() {
   return (
     <main id="top">
-      <section className="legal-page support">
-        <div className="support__inner">
-          <div className="head">
-            <h1>Support</h1>
-            <p className="lead">Questions about the TrackItDown app, this website or your data? Send us a message.</p>
+      <div className="page container support">
+        <div className="page__top">
+          <h1>Support</h1>
+          <p className="lead">Questions about the TrackItDown app, this website or your data? Send us a message.</p>
+        </div>
+
+        <aside className="support__urgent" aria-labelledby="urgent-h">
+          <h2 id="urgent-h">Is a vehicle being stolen right now?</h2>
+          <p>
+            <strong>Call 999.</strong>{" "}If it has already been stolen, report it to the police on 101 or on your
+            force&rsquo;s website first. Never approach a stolen vehicle, or confront anyone. TrackItDown is independent of
+            the police and can&rsquo;t respond to emergencies.
+          </p>
+        </aside>
+
+        <section className="page__row" aria-labelledby="contact-h">
+          <div className="page__side">
+            <h2 id="contact-h">Contact us</h2>
+            <p>In the app, go to You &rarr; Contact us. Or send us a message here and we&rsquo;ll reply by email.</p>
           </div>
+          <SupportForm />
+        </section>
 
-          <aside className="support__urgent" aria-labelledby="urgent-h">
-            <h2 id="urgent-h">Is a vehicle being stolen right now?</h2>
-            <p>
-              <strong>Call 999.</strong>{" "}If it has already been stolen, report it to the police on 101 or on your
-              force&rsquo;s website first. Never approach a stolen vehicle, or confront anyone. TrackItDown is independent of
-              the police and can&rsquo;t respond to emergencies.
-            </p>
-          </aside>
-
-          <ul className="support__ways">
-            <li className="faq__card support__contact">
-              <h2>Contact us</h2>
-              <p>In the app, go to You &rarr; Contact us. Or send us a message here and we&rsquo;ll reply by email.</p>
-              <SupportForm />
-            </li>
-            <li className="faq__card">
-              <h2>Privacy and your data</h2>
-              <p>What the app collects and how it&rsquo;s used.</p>
-              {/* Plain links to /app/…: those pages are static files, so Next.js can't preload them and would log a 404 */}
-              <a className="link" href="/app/privacy">Read the privacy policy</a>
-            </li>
-            <li className="faq__card">
-              <h2>Terms and safety rules</h2>
-              <p>The terms for using TrackItDown, and its safety rules.</p>
-              <span className="support__links">
-                <a className="link" href="/app/terms">Terms of use</a>
-                <a className="link" href="/app/safety">Safety rules</a>
-              </span>
-            </li>
-          </ul>
-
-          <section className="support__delete" id="delete-account" aria-labelledby="delete-h">
-            <h2 id="delete-h">Delete your account</h2>
+        <section className="page__row" id="delete-account" aria-labelledby="delete-h">
+          <h2 id="delete-h">Delete your account</h2>
+          <div className="page__body">
             <p>In the app, go to You &rarr; Danger zone &rarr; Delete account.</p>
             <p>
               Can&rsquo;t use the app? Send us a message with the form above, using the email address you signed up
               with, and we&rsquo;ll delete your account. What is deleted, and what we must keep, is in the{" "}
-              <a className="link" href="/app/privacy">privacy policy</a>.
+              <a href="/app/privacy">privacy policy</a>.
             </p>
-          </section>
+          </div>
+        </section>
 
-          <section className="support__common" aria-labelledby="common-h">
-            <div className="support__common-head">
-              <h2 id="common-h">Common questions</h2>
-              <Link className="link" href="/#faq">See all questions</Link>
-            </div>
-            <ul className="faq__cards support__cards">
-              {common.map(({ q, a }) => (
-                <li key={q} className="faq__card">
-                  <h3>{q}</h3>
-                  <p>{a}</p>
-                </li>
-              ))}
-            </ul>
-          </section>
-        </div>
-      </section>
+        <section className="page__row" aria-labelledby="rules-h">
+          <h2 id="rules-h">Privacy, terms and safety</h2>
+          {/* Plain links to /app/…: those pages are static files, so Next.js can't preload them and would log a 404 */}
+          <div className="page__body">
+            <p><a href="/app/privacy">Privacy policy</a>: what the app collects and how it&rsquo;s used.</p>
+            <p><a href="/app/terms">Terms of use</a>: the terms for using TrackItDown.</p>
+            <p><a href="/app/safety">Safety rules</a>: how to use it safely.</p>
+          </div>
+        </section>
+
+        <section className="page__row" aria-labelledby="common-h">
+          <div className="page__side">
+            <h2 id="common-h">Common questions</h2>
+            <p><Link href="/#faq">See all questions</Link></p>
+          </div>
+          <div className="page__body support__answers">
+            {common.map(({ q, a }) => (
+              <div key={q}>
+                <h3>{q}</h3>
+                <p>{a}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+      </div>
     </main>
   )
 }

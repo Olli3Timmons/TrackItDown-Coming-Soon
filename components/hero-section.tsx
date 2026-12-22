@@ -28,11 +28,11 @@ export function HeroSection() {
           <Lock className="phone__lock" size={18} />
           <p className="phone__time">22:06</p>
           <div className="phone__note">
-            <p className="lock__app">
+            <p className="phone__app">
               <span className="wordmark__tile"><Image src="/images/logo-mark.svg" alt="" width={12} height={12} /></span>
-              TrackItDown<span className="lock__when">now</span>
+              TrackItDown<span className="phone__when">now</span>
             </p>
-            <p className="lock__title">Car stolen in your area</p>
+            <p className="phone__title">Car stolen in your area</p>
             <p>It’s blue. Don’t approach it.</p>
           </div>
           <p className="phone__example">Example alert</p>

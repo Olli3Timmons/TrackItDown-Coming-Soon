@@ -305,3 +305,41 @@ export function SeenArt() {
     </Scene>
   )
 }
+
+// ---------- The advice pages. These stand still: the reader may be in a hurry ----------
+
+// The first thing to do once a car has gone: ring the police, and get a crime reference
+export function StolenArt() {
+  return (
+    <Scene>
+      <Line d="M-20 206 H380" />
+      <path className="ln ln--ghost" transform="translate(8 134) scale(0.9)" d={`${BODY} ${circle(45, 62, 16)} ${circle(155, 62, 16)}`} />
+      <Line className="ln--white" d={box(20, 22, 160, 80, 10)} />
+      <text className="scene__text scene__text--dark" x="34" y="50">Crime reference</text>
+      <path className="ln ln--thin" d="M34 68 h128 M34 84 h76" />
+      <Line className="ln--white" d={box(216, 12, 128, 194, 20)} />
+      <text className="scene__text scene__text--dark" x="280" y="52" textAnchor="middle">Police</text>
+      <text className="scene__text scene__text--dark scene__text--big" x="280" y="98" textAnchor="middle">101</text>
+      <Chip x={236} y={146} w={88}>Call</Chip>
+    </Scene>
+  )
+}
+
+// A key in a signal-blocking pouch, and the car parked under a street light
+export function PouchArt() {
+  return (
+    <Scene>
+      <Line d="M-20 208 H380" />
+      <Line d="M300 190 V44 Q300 30 286 30 H262" />
+      <Line className="ln--white" d="M238 38 Q240 24 254 24 H266 V38 Z" />
+      <path className="ln ln--thin ln--ghost" d="M236 48 L214 128 M252 48 V122 M268 48 L282 128" />
+      <g transform="translate(162 138) scale(0.9)"><Car /></g>
+      <Line className="ln--white" d={box(18, 74, 116, 134, 12)} />
+      <Line className="ln--thin" d="M18 100 H134" />
+      <Line className="ln--white" d={box(46, 128, 34, 58, 13)} />
+      <Line className="ln--thin" d={`${circle(63, 146, 6)} ${circle(63, 167, 6)} M57 128 v-6 a6 6 0 0 1 12 0 v6`} />
+      <Line className="ln--thin" d="M92 144 q8 13 0 26 M103 136 q13 21 0 42" />
+      <Chip x={4} y={20} w={144}>Signal blocked</Chip>
+    </Scene>
+  )
+}
