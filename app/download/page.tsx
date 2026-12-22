@@ -10,7 +10,7 @@ import { LAUNCHED, STORE_URLS, storeFor, platformsFor } from "@/lib/store"
 
 const TITLE = "Download the app"
 const DESCRIPTION = LAUNCHED
-  ? `Get TrackItDown on ${platformsFor()}.${STORE_URLS.ios ? "" : " It’s coming to iPhone, with no date yet."} Report a stolen vehicle, or get an alert when one is stolen near you.`
+  ? `Get TrackItDown on ${platformsFor()}.${STORE_URLS.ios ? "" : " It’s coming to iPhone."} Report a stolen vehicle, or get an alert when one is stolen near you.`
   : `TrackItDown is coming to ${platformsFor()}.`
 
 // A link that never changes, for print, social posts and QR codes. Before launch it says the app is not out yet
