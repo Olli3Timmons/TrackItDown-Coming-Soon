@@ -1,0 +1,66 @@
+import { test, expect } from "@playwright/test"
+
+const PLAY = /^https:\/\/play\.google\.com\/store\/apps\/details\?id=com\.olliet97\.trackitdown/
+const IPHONE = "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 Mobile/15E148"
+const ANDROID = "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 Chrome/131.0 Mobile Safari/537.36"
+
+test("an Android phone goes from /download straight to Google Play", async ({ request }) => {
+  const res = await request.get("/download", { headers: { "user-agent": ANDROID }, maxRedirects: 0 })
+  expect(res.status()).toBe(307)
+  expect(res.headers().location).toMatch(PLAY)
+})
+
+test("a computer gets a QR code and the Google Play badge", async ({ page }) => {
+  await page.goto("/download")
+  await expect(page.getByRole("img", { name: /QR code/ })).toBeVisible()
+  await expect(page.locator("main").getByRole("link", { name: "Get it on Google Play" })).toHaveAttribute("href", PLAY)
+})
+
+test.describe("an iPhone", () => {
+  test.use({ userAgent: IPHONE, viewport: { width: 375, height: 812 } })
+
+  test("is told the app isn't on iPhone yet, and where to go next", async ({ page }) => {
+    await page.goto("/download")
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("TrackItDown isn’t on iPhone yet")
+    await page.getByRole("link", { name: "Here’s what to do first" }).click()
+    await expect(page).toHaveURL("/stolen-car")
+  })
+})
+
+test("store buttons show what is live: Google Play links, iPhone is words, no App Store link", async ({ page }) => {
+  for (const path of ["/", "/stolen-car", "/prevent-car-theft"]) {
+    await page.goto(path)
+    const main = page.locator("main")
+    await expect(main.getByRole("link", { name: "Get it on Google Play" }).first()).toHaveAttribute("href", PLAY)
+    await expect(main.getByText("Coming to iPhone. No date yet.").first()).toBeVisible()
+    await expect(page.locator('a[href*="apps.apple.com"]')).toHaveCount(0)
+  }
+})
+
+test.describe("on a small phone", () => {
+  test.use({ viewport: { width: 320, height: 640 } })
+
+  test("Get the app and the menu both fit in the header and work", async ({ page }) => {
+    await page.goto("/about")
+    const header = page.getByRole("banner")
+    await expect(header.getByLabel("Menu")).toBeInViewport({ ratio: 1 })
+    await header.getByRole("link", { name: "Get the app" }).first().click()
+    await expect(page).toHaveURL("/download")
+  })
+})
+
+for (const javaScriptEnabled of [true, false]) {
+  test.describe(`support form, JavaScript ${javaScriptEnabled ? "on" : "off"}`, () => {
+    test.use({ javaScriptEnabled })
+
+    test("keeps the message when it can't be sent", async ({ page }) => {
+      await page.goto("/support")
+      await page.getByLabel("Your name").fill("Test Person")
+      await page.getByLabel("Your email").fill("test@example.com")
+      await page.getByLabel("How can we help?").fill("A test message that must not be lost.")
+      await page.getByRole("button", { name: "Send message" }).click()
+      await expect(page.locator(".contact__error")).toContainText("couldn't send your message")
+      await expect(page.getByLabel("How can we help?")).toHaveValue("A test message that must not be lost.")
+    })
+  })
+}

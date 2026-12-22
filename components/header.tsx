@@ -17,10 +17,19 @@ const links = [
   { href: "/#safety", label: "Safety" },
   { href: "/#faq", label: "FAQ" },
 ]
+const menu = LAUNCHED ? [MAIN_ACTION, ...links] : links
 
 export function Header() {
   const bar = useRef<HTMLElement>(null)
   const { resolvedTheme, setTheme } = useTheme()
+  // In the bar, or on phones in the menu, where there is room for its words. Both faces are rendered and CSS picks one,
+  // so the server and the browser always agree.
+  const themeSwitch = (
+    <button type="button" className="bar__theme" onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}>
+      <span className="to-dark"><Moon size={20} aria-hidden="true" /><span className="bar__theme-words">Switch to dark mode</span></span>
+      <span className="to-light"><Sun size={20} aria-hidden="true" /><span className="bar__theme-words">Switch to light mode</span></span>
+    </button>
+  )
 
   // Keeps the phone browser's own bar the same colour as the page
   useEffect(() => {
@@ -64,20 +73,17 @@ export function Header() {
             ))}
           </nav>
           {LAUNCHED && <Link className="btn btn--small bar__action" href={MAIN_ACTION.href}>{MAIN_ACTION.label}</Link>}
-          {/* Both faces are rendered and CSS picks one, so the server and the browser always agree */}
-          <button type="button" className="bar__theme" onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}>
-            <span className="to-dark"><Moon size={20} aria-hidden="true" /><span className="sr-only">Switch to dark mode</span></span>
-            <span className="to-light"><Sun size={20} aria-hidden="true" /><span className="sr-only">Switch to light mode</span></span>
-          </button>
+          {themeSwitch}
           {/* Under 60rem the links fold into a native disclosure, so the menu works without script */}
           <details className="bar__menu">
             <summary aria-label="Menu">
               <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 14h14" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" /></svg>
             </summary>
             <nav aria-label="Main, small screens">
-              {links.map(({ href, label }) => (
+              {menu.map(({ href, label }) => (
                 <SectionLink key={href} href={href} onClick={(e) => { e.currentTarget.closest("details")?.removeAttribute("open") }}>{label}</SectionLink>
               ))}
+              {themeSwitch}
             </nav>
           </details>
         </div>

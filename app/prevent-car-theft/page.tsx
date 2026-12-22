@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import Link from "next/link"
 import { SafetyLine } from "@/components/safety-line"
+import { StoreButtons } from "@/components/store-buttons"
 import { LAUNCHED, platformsFor } from "@/lib/store"
 import { share } from "@/lib/share"
 
@@ -100,10 +101,14 @@ export default function PreventCarTheftPage() {
             Report it to the police, then tell your insurer. Our guide takes you through{" "}
             <Link href="/stolen-car">what to do if your car is stolen</Link>.
           </p>
+
+          <h2>Look out for your area</h2>
           <p>
-            TrackItDown, our app, {LAUNCHED ? "is on" : "is coming to"} {platformsFor()}. It lets you report a stolen
-            vehicle so people nearby get an alert. <Link href="/#how-it-works">See how it works</Link>.
+            TrackItDown, our app, {LAUNCHED ? "is on" : "is coming to"} {platformsFor()}. When a vehicle is stolen near
+            you, you get an alert. If you see it, send the owner a sighting from where you&rsquo;re safe. If yours is ever
+            stolen, you can report it there too. <Link href="/#how-it-works">See how it works</Link>.
           </p>
+          <StoreButtons />
 
           <h2>Where this advice comes from</h2>
           <ul>

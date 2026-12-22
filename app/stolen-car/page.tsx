@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import Link from "next/link"
 import { SafetyLine } from "@/components/safety-line"
+import { StoreButtons } from "@/components/store-buttons"
 import { LAUNCHED, platformsFor } from "@/lib/store"
 import { share } from "@/lib/share"
 
@@ -83,6 +84,7 @@ export default function StolenCarPage() {
             vehicle so people nearby get an alert, and their sightings appear on a map you can share with the police.{" "}
             <Link href="/#how-it-works">See how it works</Link>.
           </p>
+          <StoreButtons />
 
           <h2>4. If your insurer pays out, tell DVLA</h2>
           <p>
