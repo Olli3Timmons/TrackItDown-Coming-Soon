@@ -20,6 +20,25 @@
 @media (max-width: 40rem) { .ink .scene__text:not(.scene__text--big) { font-size: 15px; } }
 .ln--fat { stroke-width: 5; }
 
+/* The night street (components/street-art.tsx): a fixed scale, centred, so it runs off both edges of any screen */
+.ink--wide { position: relative; aspect-ratio: auto; height: 560px; }
+.street { position: absolute; bottom: 0; left: 50%; width: 1292px; height: 560px; margin-left: -646px; }
+.street .ln { stroke-width: 2.6; }
+/* The plain class too: copies made with <use> don't see that they are inside .street */
+.street .ln--fine, .ln--fine { stroke-width: 1.5; }
+.street .ln--thin { stroke-width: 1.8; }
+.street .ln--fat { stroke-width: 5; }
+.street .ln--slate { stroke-dasharray: 22 10; opacity: 0.5; }
+.street .ln--road { stroke-dasharray: 44 36; }
+.street .ln--gone { stroke-width: 3; stroke: var(--color-deep); }
+.scene__lit { fill: var(--color-deep); }
+.ln--bars { stroke: var(--scene-white); }
+.ink .street .scene__text:not(.scene__text--big) { font-size: 16px; }
+@media (max-width: 40rem) {
+  .ink--wide { height: 440px; }
+  .street { width: 1015px; height: 440px; margin-left: -507px; }
+}
+
 .scene__road { fill: none; stroke: var(--scene-white); stroke-width: 18; }
 .scene__chip { fill: var(--color-deep); }
 .scene__reply { fill: var(--scene-white); stroke: var(--color-deep); stroke-width: 2.8; }
