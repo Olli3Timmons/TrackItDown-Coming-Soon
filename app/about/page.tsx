@@ -14,40 +14,40 @@ export const metadata: Metadata = {
   ...share(TITLE, DESCRIPTION),
 }
 
-const prose =
-  "mx-auto max-w-2xl px-4 py-16 text-muted-foreground [&_a]:text-link [&_a]:underline [&_h2]:mt-10 [&_h2]:mb-3 [&_h2]:text-xl [&_h2]:font-semibold [&_h2]:text-foreground [&_p]:mt-3 [&_p]:leading-relaxed"
-
 export default function AboutPage() {
   return (
     <main id="top">
-      <section className="legal-page">
-        <article className={prose}>
-          <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">Why I started TrackItDown</h1>
-          <p>
+      <article className="page container">
+        <div className="page__top">
+          <h1>Why I started TrackItDown</h1>
+          <p className="lead">
             My own car was stolen, and too many others never come back. I wanted people nearby to be able to help, by saying
             where and when they saw it.
           </p>
-        </article>
-      </section>
-      <section className="legal-page legal-page--body">
-        <article className={prose}>
+        </div>
+        <section className="page__row">
           <h2>How TrackItDown helps</h2>
-          <p>
-            TrackItDown {LAUNCHED ? "is an app on" : "is an app coming to"} {platformsFor()}. You report a stolen vehicle,
-            people nearby get an alert, and their sightings appear on a map you can share with the police.{" "}
-            <Link href="/#how-it-works">See how it works</Link>.
-          </p>
-          <p>
-            <SafetyLine />
-          </p>
-
+          <div className="page__body">
+            <p>
+              TrackItDown {LAUNCHED ? "is an app on" : "is an app coming to"} {platformsFor()}. You report a stolen vehicle,
+              people nearby get an alert, and their sightings appear on a map you can share with the police.{" "}
+              <Link href="/#how-it-works">See how it works</Link>.
+            </p>
+            <p>
+              <SafetyLine />
+            </p>
+          </div>
+        </section>
+        <section className="page__row">
           <h2>Who we are</h2>
-          <p>
-            Trackitdown Ltd, registered in England &amp; Wales, company no. 17532660. We&rsquo;re independent, not
-            connected to any police force. To get in touch, use the form on our <Link href="/support">support page</Link>.
-          </p>
-        </article>
-      </section>
+          <div className="page__body">
+            <p>
+              Trackitdown Ltd, registered in England &amp; Wales, company no. 17532660. We&rsquo;re independent, not
+              connected to any police force. To get in touch, use the form on our <Link href="/support">support page</Link>.
+            </p>
+          </div>
+        </section>
+      </article>
     </main>
   )
 }
