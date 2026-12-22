@@ -21,3 +21,5 @@ assets-incoming/
 *.tsbuildinfo
 # taste-skill build state (history, gate, checker profiles)
 .taste-skill/
+# Playwright output
+test-results/
