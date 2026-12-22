@@ -5,7 +5,8 @@ import { Pin, Town } from "@/components/town-map"
 
 // hero: the alert (owner's pick, 2026-12-22). A phone lock screen shows what a person nearby gets. On wide screens it
 // stands inside the alert area on the town map; on phones it rises from the bottom of the first screen and the map waits
-// for the last step of the walkthrough. Example data only. The alert's words must match the app's.
+// for the last step of the walkthrough. Example data only. The alert's words are
+// the app's own, as it sends them when there is no make or town to name (app repo: match_alert_zones). Change them together.
 export function HeroSection() {
   return (
     <section className="hero" aria-labelledby="hero-h">
@@ -22,7 +23,7 @@ export function HeroSection() {
           <div className="hero__actions"><StoreButtons /></div>
         </div>
       </div>
-      <div className="phone" role="img" aria-label="Example: a phone lock screen at 22:06 with a TrackItDown alert. Stolen vehicle reported near you, a blue hatchback last seen at 21:40.">
+      <div className="phone" role="img" aria-label="Example: a phone lock screen at 22:06 with a TrackItDown alert. Car stolen in your area. It’s blue. Don’t approach it.">
         <div aria-hidden="true">
           <Lock className="phone__lock" size={18} />
           <p className="phone__time">22:06</p>
@@ -31,8 +32,8 @@ export function HeroSection() {
               <span className="wordmark__tile"><Image src="/images/logo-mark.svg" alt="" width={12} height={12} /></span>
               TrackItDown<span className="lock__when">now</span>
             </p>
-            <p className="lock__title">Stolen vehicle reported near you</p>
-            <p>Blue hatchback, last seen at 21:40. Seen it? Report a sighting.</p>
+            <p className="lock__title">Car stolen in your area</p>
+            <p>It’s blue. Don’t approach it.</p>
           </div>
           <p className="phone__example">Example alert</p>
         </div>
