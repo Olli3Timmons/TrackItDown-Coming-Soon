@@ -6,20 +6,10 @@ import { Footer } from '@/components/footer'
 import { ThemeProvider } from '@/components/theme-provider'
 import './globals.css'
 
-// Our own copies of the Red Hat fonts (Open Font License, app/fonts/OFL.txt), so a build never waits on Google (a bad
-// answer from Google stopped a deployment on 2026-12-22). They hold Western European letters; any others fall back to the
-// visitor’s own fonts. Three weights in running use: 400, 500 (text) and 600 (display). One file holds every weight.
-const display = localFont({ src: './fonts/red-hat-display.woff2', weight: '600', display: 'swap', variable: '--font-rh-display' })
-const text = localFont({
-  src: [{ path: './fonts/red-hat-text.woff2', weight: '400' }, { path: './fonts/red-hat-text.woff2', weight: '500' }],
-  display: 'swap',
-  variable: '--font-rh-text',
-})
-const mono = localFont({
-  src: [{ path: './fonts/red-hat-mono.woff2', weight: '400' }, { path: './fonts/red-hat-mono.woff2', weight: '500' }],
-  display: 'swap',
-  variable: '--font-rh-mono',
-})
+// Our own copy of Figtree (Open Font License, app/fonts/OFL.txt), so a build never waits on Google (a bad answer from
+// Google stopped a deployment on 2026-12-22). One file holds every weight in use: 400, 500 (text) and 600 (display). It
+// covers Western European letters; any others fall back to the visitor’s own fonts. Owner's pick, 2026-12-22.
+const figtree = localFont({ src: './fonts/figtree.woff2', weight: '400 600', display: 'swap', variable: '--font-figtree' })
 
 // The header switch repaints themeColor for dark mode; color-scheme comes from tokens.css
 export const viewport: Viewport = { themeColor: '#fafafa', viewportFit: 'cover' }
@@ -59,7 +49,7 @@ export default function RootLayout({
   return (
     // suppressHydrationWarning: the script above adds a class to <html> before React hydrates
     // data-scroll-behavior: the nav's section links glide (globals.css), and Next.js keeps page-to-page navigation instant
-    <html lang="en-GB" data-scroll-behavior="smooth" className={`${display.variable} ${text.variable} ${mono.variable}`} suppressHydrationWarning>
+    <html lang="en-GB" data-scroll-behavior="smooth" className={figtree.variable} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: js }} />
       </head>

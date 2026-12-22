@@ -181,12 +181,12 @@ export function AnonArt() {
       <g transform="translate(94 70)"><Bike /></g>
       {/* The spotter's photo: of the vehicle, never of people */}
       <Line className="ln--accent" ms={1200} d="M62 74 v-22 h22 M276 52 h22 v22 M298 144 v22 h-22 M84 166 h-22 v-22" />
-      <g transform="translate(84 174)">
-        <rect className="scene__chip" width="192" height="36" rx="18" />
+      <g transform="translate(99 174)">
+        <rect className="scene__chip" width="162" height="36" rx="18" />
         <text className="scene__text scene__text--soft" x="22" y="23">From:</text>
         {/* A name, drawn as a bar, slides away and "anonymous" takes its place */}
-        <g className="a-name" style={at(2000)}><rect className="scene__name" x="72" y="13" width="82" height="10" rx="5" /></g>
-        <g className="a-pop" style={at(2400)}><text className="scene__text" x="72" y="23">anonymous</text></g>
+        <g className="a-name" style={at(2000)}><rect className="scene__name" x="66" y="13" width="74" height="10" rx="5" /></g>
+        <g className="a-pop" style={at(2400)}><text className="scene__text" x="66" y="23">anonymous</text></g>
       </g>
     </Scene>
   )
