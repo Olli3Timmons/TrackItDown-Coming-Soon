@@ -47,6 +47,15 @@ const groups = [
   { label: "The app", items: [6, 7] },
 ]
 
+// The page each answer mentions, by its place in the list. The app's own pages are files, not routes, so all of these are
+// plain links.
+const more: Record<number, { href: string; label: string }> = {
+  1: { href: "/stolen-car", label: "What to do first if your car is stolen" },
+  3: { href: "/app/terms", label: "Read the app’s terms" },
+  6: { href: "/app/privacy", label: "Read the app’s privacy policy" },
+  7: { href: "/download", label: "Get the app" },
+}
+
 // The head, then each group as rows that open to show the answer (native disclosure: works without script)
 export function FaqSection() {
   return (
@@ -65,6 +74,7 @@ export function FaqSection() {
                   <details className="faq__row">
                     <summary><h4>{faqs[i].q}</h4></summary>
                     <p>{faqs[i].a}</p>
+                    {more[i] && <p><a className="link" href={more[i].href}>{more[i].label}</a></p>}
                   </details>
                 </li>
               ))}

@@ -1,65 +1,18 @@
 "use client"
 
 import { useEffect, useRef } from "react"
-import { AnonArt, AreaArt, ChatArt, LocationArt, RoughArt, ShareArt } from "@/components/feature-art"
+import { AnonArt, AreaArt, ChatArt, LocationArt, RoughArt } from "@/components/feature-art"
 import { ScrollScene } from "@/components/scroll-scene"
 
-// What else the app does, in two groups. Each fact comes from the app's terms and privacy pages (public/app/*.html) or
-// the FAQ: change them together. Each drawing plays with scrolling (or swiping), and again when its card is hovered.
-// `wide` cards take two columns of the lined grid.
-const groups = [
-  {
-    id: "do",
-    title: "Things you do",
-    features: [
-      {
-        key: "chat",
-        title: "Message each other",
-        text: "Owners and spotters can send messages in the app, and you can block anyone who messages you.",
-        Art: ChatArt,
-        wide: true,
-      },
-      {
-        key: "area",
-        title: "Choose your alert area",
-        text: "Pick where you want to hear about stolen vehicles. Its centre is rounded to about a kilometre before it’s stored.",
-        Art: AreaArt,
-      },
-      {
-        key: "share",
-        title: "One map to share",
-        text: "Sightings sit together on your map, which you can share with the police.",
-        Art: ShareArt,
-      },
-    ],
-  },
-  {
-    id: "private",
-    title: "What stays private",
-    features: [
-      {
-        key: "rough",
-        title: "Others see a rough location",
-        text: "Where a vehicle was last seen is shown to about a kilometre, unless you say it was taken from a street or car park.",
-        Art: RoughArt,
-      },
-      {
-        key: "location",
-        title: "No background tracking",
-        text: "The app asks for your location only while you’re using it.",
-        Art: LocationArt,
-      },
-      {
-        key: "anon",
-        title: "Stay anonymous",
-        text: "Turn on anonymous mode and the owner sees your sighting, not who sent it.",
-        Art: AnonArt,
-        wide: true,
-      },
-    ],
-  },
+// What else the app does. Each fact comes from the app's terms and privacy pages (public/app/*.html) or the FAQ: change
+// them together. Each drawing plays with scrolling (or swiping), and again when its card is hovered.
+const features = [
+  { title: "Message each other", text: "Owners and spotters can send messages in the app, and you can block anyone who messages you.", Art: ChatArt },
+  { title: "Choose your alert area", text: "Pick where you want to hear about stolen vehicles. Its centre is rounded to about a kilometre before it’s stored.", Art: AreaArt },
+  { title: "Others see a rough location", text: "Where a vehicle was last seen is shown to about a kilometre, unless you say it was taken from a street or car park.", Art: RoughArt },
+  { title: "No background tracking", text: "The app asks for your location only while you’re using it.", Art: LocationArt },
+  { title: "Stay anonymous", text: "Turn on anonymous mode and the owner sees your sighting, not who sent it.", Art: AnonArt },
 ]
-const count = groups.reduce((n, g) => n + g.features.length, 0)
 
 export function FeaturesSection() {
   const row = useRef<HTMLDivElement>(null)
@@ -77,32 +30,23 @@ export function FeaturesSection() {
   return (
     <section className="section section--well" id="features" aria-labelledby="features-h">
       <div className="container">
-        <div className="head">
+        <div className="head features__head">
           <h2 id="features-h">More in the app</h2>
           <p className="lead">Built so people can help without giving much away.</p>
         </div>
         <div className="features" ref={row} role="group" aria-labelledby="features-h">
-          {groups.map((g) => (
-            <div className="features__group" key={g.id}>
-              <h3 className="features__title" id={`features-${g.id}`}>{g.title}</h3>
-              {/* role="list": Safari drops list semantics when the bullets are removed */}
-              <ul className="features__list" role="list" aria-labelledby={`features-${g.id}`}>
-                {g.features.map((f) => (
-                  <li key={f.key} className={f.wide ? "feature feature--wide" : "feature"}>
-                    <ScrollScene className="art" replayOn=".feature"><f.Art /></ScrollScene>
-                    <div className="feature__text">
-                      {/* On phones the groups share one swipe row, so each card names its own; the h3 says it to screen readers */}
-                      <p className="feature__group" aria-hidden="true">{g.title}</p>
-                      <h4>{f.title}</h4>
-                      <p>{f.text}</p>
-                    </div>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
+          {/* role="list": Safari drops list semantics when the bullets are removed */}
+          <ul className="features__list" role="list">
+            {features.map(({ title, text, Art }) => (
+              <li key={title} className="feature">
+                <ScrollScene className="ink" replayOn=".feature"><Art /></ScrollScene>
+                <h3>{title}</h3>
+                <p>{text}</p>
+              </li>
+            ))}
+          </ul>
         </div>
-        <p className="features__hint" aria-hidden="true">Swipe to see all {count}.</p>
+        <p className="features__hint" aria-hidden="true">Swipe to see all {features.length}.</p>
       </div>
     </section>
   )
