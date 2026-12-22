@@ -1,16 +1,25 @@
 import type { Metadata, Viewport } from 'next'
-import { Red_Hat_Display, Red_Hat_Text, Red_Hat_Mono } from 'next/font/google'
+import localFont from 'next/font/local'
 import { Analytics } from '@vercel/analytics/next'
 import { Header } from '@/components/header'
 import { Footer } from '@/components/footer'
 import { ThemeProvider } from '@/components/theme-provider'
 import './globals.css'
 
-// Hallmark redesign (theme Furrow, app/globals.css stamp). next/font self-hosts the faces, so visitors make no
-// requests to Google. Three weights in running use: 400, 500 (text) and 600 (display).
-const display = Red_Hat_Display({ subsets: ['latin'], weight: ['600'], display: 'swap', variable: '--font-rh-display' })
-const text = Red_Hat_Text({ subsets: ['latin'], weight: ['400', '500'], display: 'swap', variable: '--font-rh-text' })
-const mono = Red_Hat_Mono({ subsets: ['latin'], weight: ['400', '500'], display: 'swap', variable: '--font-rh-mono' })
+// Our own copies of the Red Hat fonts (Open Font License, app/fonts/OFL.txt), so a build never waits on Google (a bad
+// answer from Google stopped a deployment on 2026-12-22). They hold Western European letters; any others fall back to the
+// visitor’s own fonts. Three weights in running use: 400, 500 (text) and 600 (display). One file holds every weight.
+const display = localFont({ src: './fonts/red-hat-display.woff2', weight: '600', display: 'swap', variable: '--font-rh-display' })
+const text = localFont({
+  src: [{ path: './fonts/red-hat-text.woff2', weight: '400' }, { path: './fonts/red-hat-text.woff2', weight: '500' }],
+  display: 'swap',
+  variable: '--font-rh-text',
+})
+const mono = localFont({
+  src: [{ path: './fonts/red-hat-mono.woff2', weight: '400' }, { path: './fonts/red-hat-mono.woff2', weight: '500' }],
+  display: 'swap',
+  variable: '--font-rh-mono',
+})
 
 // The header switch repaints themeColor for dark mode; color-scheme comes from tokens.css
 export const viewport: Viewport = { themeColor: '#fafafa', viewportFit: 'cover' }
