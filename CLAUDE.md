@@ -369,7 +369,7 @@ Too much:
 
 - Next.js 16.2.0 (App Router), React 19.2.4, TypeScript 5.7.3. Package manager: npm.
 - Styling: hand-written CSS classes. Tailwind CSS 4.2 is set up but used only on the Privacy and Terms pages.
-- Fonts and icons: Red Hat Display, Text and Mono, self-hosted through `next/font`. `lucide-react`.
+- Fonts and icons: Figtree everywhere, one file kept in `app/fonts/` with its licence and loaded through `next/font/local`. Don't load fonts from Google. `lucide-react`. (22 December 2026)
 - Theme: light and dark mode through `next-themes`.
 - Animation: CSS scroll-driven animations and `IntersectionObserver`. No animation library.
 - Component libraries: none.
