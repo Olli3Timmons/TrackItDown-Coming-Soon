@@ -4,7 +4,7 @@ This file covers the TrackItDown website only. The mobile app has its own file.
 
 Source of truth: this file and the live site. `TASTE-BRIEF.md`, `AUDIT.md` and other old notes are history, not instructions.
 
-Last compiled: 16 December 2026, from an interview with Oliver.
+Last compiled: 16 December 2026, from an interview with Oliver. Updated 22 December 2026, after the overhaul.
 
 ## 1. Who I am
 
@@ -21,8 +21,8 @@ Last compiled: 16 December 2026, from an interview with Oliver.
 
 The one action:
 
-- Before launch: "See how it works". The store buttons say "coming soon".
-- After launch: "Get the app". Adding the store links in `lib/store.ts` makes the switch.
+- "Get the app". Android has been live on Google Play since 21 December 2026.
+- iPhone is still to come, with no date. The store buttons say "Coming to iPhone." and nothing more. (22 December 2026)
 
 Other things visitors can do: read the advice pages, contact me through the form on `/support`, and read About, Privacy and Terms.
 
@@ -89,7 +89,7 @@ New sections should be this clear. Show what happens, don't just decorate or des
 
 ### What not good enough looks like
 
-A picture that doesn't show what its heading says, or needs extra cards to explain it. See the known faults in section 12 for the current example.
+A picture that doesn't show what its heading says, or needs extra cards to explain it. The old first step did this: it said "Report your vehicle" but showed a reward slider.
 
 ### When standards conflict
 
@@ -117,6 +117,8 @@ Commands that must pass:
 - `npm test`: every test passes.
 - `npm run lint`: no errors and no new warnings.
 - `npm run build`: completes with no errors.
+- `npm run test:e2e`: every browser journey passes. It builds the site first. Never run its support form tests against the live site, because they send real emails.
+- `node scripts/check-must-survive.mjs <address>`: passes against the production build.
 
 Visual checks, run against the production build, not just the dev server:
 
@@ -159,7 +161,7 @@ Without JavaScript:
 
 Known exceptions:
 
-- `/download` is hidden from search until launch, so its SEO score is low.
+- `/download` sends Android phones straight to Google Play, so test it as an iPhone or a computer.
 - Locally, the Vercel analytics script returns 404 and logs a console error.
 
 Run Lighthouse on affected pages when layout, images, fonts or scripts change.
@@ -167,8 +169,8 @@ Run Lighthouse on affected pages when layout, images, fonts or scripts change.
 ### Tests
 
 - Test anything in `lib/` and the server action. Tests sit beside the code.
-- Add browser tests for the key journeys: the launch switch, the store buttons and the support form.
-- One approved exception to the package ban: Playwright may be added as a dev-only package for journey tests, after showing me the change. No other packages.
+- The key journeys are tested in `tests/journeys.spec.ts`: the store buttons, `/download` on each device, the support form and the "not found" page. Keep them up to date.
+- Playwright is the one approved exception to the package ban, as a dev-only package. No other packages.
 - Layout and styling are covered by screenshots, not tests.
 
 ## 5. Claims
@@ -177,7 +179,7 @@ Run Lighthouse on affected pages when layout, images, fonts or scripts change.
 
 - Any police partnership, endorsement or "working with the police".
 - Anything that looks official: police imagery, livery, badges or blue-and-yellow patterns.
-- A launch date.
+- A launch date for iPhone.
 - That the app or a listing is free.
 - Statistics, user numbers or recovery rates.
 - Testimonials, reviews or press logos. None exist.
@@ -195,14 +197,14 @@ Run Lighthouse on affected pages when layout, images, fonts or scripts change.
 Also:
 
 - No visible email address. Contact is through `/support` only. The generated app legal pages in `public/app/` show a `@trackitdown.co.uk` address. That is an existing exception: don't copy it anywhere else.
-- No official App Store or Google Play badges until the app is listed.
+- Google's official badge is in use, unaltered. No Apple badge until the iPhone app is listed. (21 December 2026)
 
 ### Allowed claims
 
 - Report a stolen car, van or bike in under a minute (timed).
 - People nearby get an alert and send sightings, which appear on a map the owner can share with the police.
 - Anonymous reporting is optional, not the default.
-- UK-wide, including Scotland and Northern Ireland. Coming to iPhone and Android.
+- UK-wide, including Scotland and Northern Ireland. On Android now, coming to iPhone.
 - Owners and spotters can message and block each other. People choose an alert area.
 - No background location tracking. Others see only a rough last-seen location unless it was a street or car park.
 
@@ -298,9 +300,10 @@ References:
 
 Our own style:
 
-- Black and white, with light and dark modes. No colour outside the app screens.
+- Black and white, with light and dark modes. No colour outside the app screens and Google's badge.
 - Never black and yellow. Never police blue and yellow, badges, chevrons or checks.
-- Show the app's own screens and our ink line drawings, not stock photos.
+- Show the app's own screens and our ink line drawings, not stock photos. Drawings only, until I have new Android screenshots with no money or real places. (22 December 2026)
+- The home page follows one made-up theft through one evening, starting with the alert a neighbour gets. Inner pages use the same look: a large heading, then ruled rows. (22 December 2026)
 - Drawings animate as you scroll. Nothing flashy, no siren or strobe motion, and reduced motion is respected.
 
 ### Never
@@ -330,7 +333,7 @@ What may animate:
 
 - Line drawings: they draw and pop into place. This is the main effect.
 - Page blocks: a short upward rise as they arrive.
-- The hero map: its entrance and sighting loop.
+- The hero: the alert area opens and the alert lands, once.
 - Controls and header: small hover, press and hide-on-scroll changes.
 
 How it is triggered:
@@ -338,7 +341,7 @@ How it is triggered:
 - Scroll position drives drawings and blocks. Scrolling back reverses them.
 - On computers, hovering replays a drawing once (3.2 seconds).
 - On phones, drawings in a swipe row follow the swipe. Nothing may depend on hover.
-- Only the hero map loops. It keeps its pause button, and nothing else moves by itself.
+- Nothing loops. Only the hero's entrance moves by itself. Inner pages stay still, including their drawings.
 
 Timing:
 
@@ -373,7 +376,7 @@ Too much:
 - Hosting: Vercel. Analytics: Vercel Web Analytics.
 - Repo: `Olli3Timmons/TrackItDown-Coming-Soon` on GitHub.
 
-Commands: `npm run dev`, `npm run build`, `npm run lint`, `npm test`, and `npm run start -- -p <port>` for the production build.
+Commands: `npm run dev`, `npm run build`, `npm run lint`, `npm test`, `npm run test:e2e`, and `npm run start -- -p <port>` for the production build.
 
 ### Styling rules
 
@@ -405,13 +408,14 @@ Values: reuse, don't invent.
 Pages:
 
 - `/`: advert for the app. `app/page.tsx`
-- `/download`: store links. "Coming soon" until launch, hidden from search. `app/download/page.tsx`
+- `/download`: Android phones go to Google Play, iPhones are told it's still to come, computers get a QR code. `app/download/page.tsx`
 - `/stolen-car`: what to do if your car is stolen. `app/stolen-car/page.tsx`
 - `/prevent-car-theft`: how to stop your car being stolen. `app/prevent-car-theft/page.tsx`
 - `/about`: why TrackItDown started. `app/about/page.tsx`
 - `/support`: help and the contact form. `app/support/page.tsx`
 - `/privacy`, `/terms`: the website's own legal pages. `app/privacy/`, `app/terms/`
 - `/app/privacy`, `/app/terms`, `/app/safety`: the app's legal pages, generated. `public/app/*.html`
+- Any wrong address: the "not found" page. `app/not-found.tsx`
 
 Home page sections, in order (files in `components/`):
 
@@ -421,13 +425,14 @@ Home page sections, in order (files in `components/`):
 4. Whichever side you're on (`#rewards`). `rewards-section.tsx`
 5. Safety comes before any vehicle (`#safety`). `trust-section.tsx`
 6. FAQ (`#faq`). `faq-section.tsx`
+7. The founder's note, linking to `/about`. `founder-note.tsx`
 
-The founder's note, the closing download block and the footer links follow, in `footer.tsx` (`#contact`). They appear on every page.
+The closing download block and the footer links follow on every page, in `footer.tsx` (`#contact`). `/download` and `/support` hide the closing block.
 
 Shared pieces in `components/`:
 
 - `header.tsx`, `footer.tsx`, `theme-provider.tsx`: used by `app/layout.tsx`.
-- `sightings-map.tsx`: the hero map.
+- `town-map.tsx`: the made-up town, in the hero and the last step.
 - `feature-art.tsx` (drawings) and `scroll-scene.tsx` (plays them on scroll).
 - `store-buttons.tsx`, `safety-line.tsx`, `support-form.tsx`, `section-link.tsx`.
 - `ui/`: unused. Don't add to it.
@@ -437,7 +442,8 @@ Logic and other files:
 - `lib/store.ts`: launch switch and store wording. `lib/contact.ts`: form checks.
 - `app/support/actions.ts`: sends the email.
 - `app/sitemap.ts`, `app/robots.ts`, `app/opengraph-image.tsx`: search and sharing.
-- `public/images/app/`: app screenshots (`hero.webp` is unused).
+- `public/images/app/hero.webp`: an old app screenshot, unused.
+- `public/images/badges/`: Google's badge. `public/images/download-qr.svg`: the QR code for `/download`.
 
 Where new things go:
 
@@ -458,7 +464,7 @@ Things the app and app stores depend on:
 - `public/.well-known/` (`apple-app-site-association`, `assetlinks.json`) and their headers.
 - `public/app/*.html`: generated from the app repo with `npm run legal:export`, run there. Change them there.
 - The `/app/privacy`, `/app/terms` and `/app/safety` addresses and their rewrites in `next.config.mjs`.
-- `STORE_URLS` in `lib/store.ts`: this is the launch switch.
+- `STORE_URLS` in `lib/store.ts`: Google Play is set. Adding the App Store link is the iPhone launch switch.
 
 Words that are mine or legal:
 
@@ -500,6 +506,7 @@ What the site collects today:
 - Theme choice: kept in the visitor's browser only.
 - Vercel Web Analytics: anonymous page views, referrer, country, browser and device type. No cookies.
 - Vercel logs: technical logs, including IP address.
+- The Google Play link carries a tag, so Play Console can count visits from this site. It says nothing about the visitor.
 
 Never add without asking me:
 
@@ -526,14 +533,12 @@ If data handling changes, tell me first, then update `app/privacy/page.tsx` and 
 3. Add or change animation and drawings. Goes wrong: the style doesn't match the ink line drawings, or the effect leaves something half-drawn or half-faded. Instead: follow the motion rules. Check mid-scroll, short pages, page bottoms, phone width and reduced motion.
 4. Add a page. Goes wrong: its title, description or sharing details are missing or copied from another page, or the text overstates what the app does. Instead: give it its own title, description, canonical and sharing address. Add it to the sitemap, link to it, and check every claim.
 
-### Known faults (as of 16 December 2026)
+### Known faults (as of 22 December 2026)
 
 Don't fix these unless I ask. They show what "not good enough" means here.
 
-- "From report to sighting" on the home page: the first step says "Report your vehicle" but shows a reward slider, not the report form. Floating cards cover parts of the real screenshots. It runs to about five phone screens. Its screenshots show reward amounts, which breaks the no-pricing rule.
-- Text fades in three places on the live site. One of them leaves the founder's note on `/download` failing contrast when the page loads.
 - The site defaults to light mode. It should follow the visitor's device setting, with the switch kept.
-- The Police Scotland source on the advice pages is a March 2024 news item about thefts in Ayrshire. A general, current Police Scotland advice page would be better.
+- The Police Scotland source on `/prevent-car-theft` is a March 2024 news item. I've decided to keep it, so don't raise it. (22 December 2026)
 - Safari and real phones have gone untested.
 
 ## 13. Tools
@@ -566,6 +571,7 @@ Design:
 - Artifacts: publish two or three options privately so I can choose.
 - unslop-anything: reviewing for a generic or AI-made look.
 - MotionSites, Hallmark, taste-skill: only if I ask by name.
+- Don't install Open Design, gsap-skills or Impeccable's skill, and don't add a `DESIGN.md` file. (22 December 2026)
 
 Accounts:
 
@@ -573,40 +579,18 @@ Accounts:
 - Supabase and Stripe belong to the app. Don't use them for website work.
 - Gmail, Calendar and TikTok are not part of this project.
 
-## 14. Launch day checklist
+## 14. iPhone launch checklist
 
-Before starting:
-
-- [ ] Both listings are public and their links open. If only one is live, add only that link.
-- [ ] Ask me whether the app screenshots still match the released app.
-
-Switch:
-
-- [ ] Add the URLs to `STORE_URLS` in `lib/store.ts`.
-
-Edit by hand:
-
-- [ ] `components/faq-section.tsx`: rewrite "It's coming soon... We don't have a launch date yet." (also shown on `/support` and in search data).
-- [ ] Same file: change the questions "When will the app be available?" and "What data will the app collect?", and the line "when the app arrives".
-- [ ] `components/feature-art.tsx`: remove or change the "Coming soon" label in the app drawing.
-- [ ] `components/store-buttons.tsx` and `app/download/page.tsx`: use the official store badges, downloaded from Apple and Google and left unaltered.
-- [ ] Search the site for "coming", "soon", "yet", "will" and "launch" to catch anything left.
-
-Check what changes automatically:
-
-- [ ] Store buttons link to the right listings.
-- [ ] Nav shows "Get the app" (it replaces the "How it works" link).
-- [ ] The "See how it works" link under the hero buttons is gone.
-- [ ] Headlines and the sharing image name only the live platforms.
-- [ ] `/download` sends an iPhone to the App Store and Android to Google Play, and shows both on a computer.
-- [ ] `/download` is no longer `noindex` and appears in `/sitemap.xml`.
-
-Ship:
-
+- [ ] The App Store listing is public and its link opens.
+- [ ] Add its URL to `STORE_URLS` in `lib/store.ts`.
+- [ ] `components/faq-section.tsx`: rewrite "It's coming to iPhone, but we don't have a date yet." (also shown on `/support` and in search data).
+- [ ] `components/store-buttons.tsx`: use Apple's official badge, downloaded from Apple and left unaltered.
+- [ ] `scripts/check-must-survive.mjs` and `tests/journeys.spec.ts`: both expect no App Store link. Update them.
+- [ ] Search the site for "iPhone", "coming", "soon" and "yet" to catch anything left.
+- [ ] Check that headlines name both platforms, and that `/download` sends an iPhone to the App Store.
 - [ ] Run the usual checks and screenshots, then ask me before opening a pull request. Merge when I say.
 - [ ] On the live site, test on a real iPhone and Android phone.
-- [ ] Remind me to request indexing of `/download` in Google Search Console and Bing.
-- [ ] Propose the edit to this file that removes the pre-launch rules about launch dates, "coming soon" and store badges.
+- [ ] Propose the edit to this file that removes the "coming to iPhone" rules.
 
 Still never: "free", pricing, download numbers or ratings we can't evidence.
 
@@ -614,7 +598,7 @@ Still never: "free", pricing, download numbers or ratings we can't evidence.
 
 Not yet decided. Ask before any task that depends on one.
 
-- Store badges: the official badges must be used unaltered, but the site allows no colour outside app screens. Which badge versions are used at launch?
+- Which version of Apple's badge is used when the iPhone app launches?
 - How long are support messages kept? The Privacy page should say.
 - Do the advice-page sources cover Scotland and Northern Ireland on every point? Not yet checked.
 - The word list in section 6 and the priority order in section 4 are drafts awaiting sign-off.
