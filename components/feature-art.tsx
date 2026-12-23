@@ -1,7 +1,7 @@
 import type { CSSProperties, ReactNode } from "react"
 
-// The five drawings in "More in the app", in ink: bold outlines, white shapes, one grey touch. Each is
-// drawn finished; app/feature-art.css redraws it line by line when its card is hovered. The vehicle is generic: no badge,
+// The four drawings in "More in the app", in ink: bold outlines, white shapes, one grey touch. Each is
+// drawn finished; app/feature-art.css draws it line by line as the page scrolls. The vehicle is generic: no badge,
 // no plate, no people. Nothing here may show a feature the app doesn't have (no car followed along a route, no location
 // dot that moves with someone).
 
@@ -142,34 +142,6 @@ export function RoughArt() {
       </g>
       <Line className="ln--veil" ms={1900} d={circle(180, 116, 101)} />
       <g className="a-pop" style={at(2500)}><Chip x={120} y={30} w={120}>About 1 km</Chip></g>
-    </Scene>
-  )
-}
-
-const ARROW = "M300 92 L274 104 L284 108 L288 118 Z"
-
-export function LocationArt() {
-  return (
-    <Scene>
-      <Line d="M-80 196 H440" />
-      <g transform="translate(14 118) scale(0.98)"><Car /></g>
-      <Line className="ln--white" ms={300} d={box(236, 26, 100, 170, 18)} />
-      <Line className="ln--thin" ms={700} d={box(268, 35, 36, 9, 4.5)} />
-      {/* While the app is open, then closed (how it rests) */}
-      <g className="a-open">
-        <path className="scene__on" d={circle(286, 106, 28)} />
-        <path className="scene__arrow" d={ARROW} />
-        <text className="scene__text scene__text--dark" x="286" y="160" textAnchor="middle">App open</text>
-        <text className="scene__text scene__text--quiet" x="286" y="178" textAnchor="middle">Location on</text>
-      </g>
-      <g className="a-shut">
-        <path className="scene__off" d={circle(286, 106, 28)} />
-        <path className="scene__arrow scene__arrow--off" d={ARROW} />
-        <path className="ln" d="M268 88 L304 124" />
-        <text className="scene__text scene__text--dark" x="286" y="160" textAnchor="middle">App closed</text>
-        <text className="scene__text scene__text--quiet" x="286" y="178" textAnchor="middle">Location off</text>
-      </g>
-      <Chip x={20} y={26} w={196}>Only while you use it</Chip>
     </Scene>
   )
 }

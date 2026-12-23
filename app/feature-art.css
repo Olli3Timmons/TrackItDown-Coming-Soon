@@ -26,12 +26,7 @@
 .scene__text { fill: var(--scene-white); font: 600 14px var(--font-body); }
 .scene__text--dark { fill: var(--color-deep); }
 .scene__text--soft { fill: var(--color-on-deep-2); font-weight: 400; }
-.scene__text--quiet { fill: color-mix(in oklab, var(--color-deep) 70%, var(--scene-white)); font-weight: 400; font-size: 13px; }
 .scene__dot { fill: var(--color-deep); }
-.scene__on { fill: var(--color-accent); stroke: var(--color-deep); stroke-width: 2.8; }
-.scene__off { fill: var(--scene-white); stroke: var(--color-deep); stroke-width: 2.8; }
-.scene__arrow { fill: var(--color-deep); }
-.scene__arrow--off { fill: color-mix(in oklab, var(--color-deep) 35%, var(--scene-white)); }
 .scene__name { fill: var(--color-muted); }
 
 /* "Whichever side you're on": the two drawings that play with scrolling */
@@ -58,11 +53,10 @@
 @keyframes art-leave { from { opacity: 1; } }
 
 /* How each drawing rests when its redraw shows a passing part */
-.a-pin, .a-during, .a-open, .a-name, .s-leave { opacity: 0; }
+.a-pin, .a-during, .a-name, .s-leave { opacity: 0; }
 .a-sharp { opacity: 0.55; }
 
-/* The redraw in "More in the app", driven the same way: --p winds a 3.2 second timeline (REPLAY_MS in
-   components/scroll-scene.tsx), and each part starts at its own --d along it. Lines draw on, their fills follow, labels
+/* The drawings in "More in the app", driven the same way: --p winds a 3.2 second timeline, and each part starts at its own --d along it. Lines draw on, their fills follow, labels
    fade in. The dash is set only here and every keyframe ends where the drawing rests, so without motion the finished
    drawing simply shows. */
 @media (prefers-reduced-motion: no-preference) {
@@ -72,10 +66,8 @@
   .scrub .a-dot { animation: art-dot 450ms ease-in-out 2 both paused; }
   .scrub .a-sharp { animation: art-sharp 900ms ease-out both paused; }
   .scrub .a-pin { animation: art-pin 800ms ease-in both paused; }
-  .scrub .a-open { animation: art-open 2600ms ease-in-out both paused; }
-  .scrub .a-shut { animation: art-shut 2600ms ease-in-out both paused; }
   .scrub .a-name { animation: art-name 600ms ease-in both paused; }
-  .scrub :is(.draw, .a-pop, .a-during, .a-dot, .a-sharp, .a-pin, .a-open, .a-shut, .a-name) { animation-delay: calc(var(--d, 0ms) - var(--p, 0) * 3200ms); }
+  .scrub :is(.draw, .a-pop, .a-during, .a-dot, .a-sharp, .a-pin, .a-name) { animation-delay: calc(var(--d, 0ms) - var(--p, 0) * 3200ms); }
   .scrub .draw:is(.ln--white, .ln--accent-fill, .ln--veil) { animation: art-draw 900ms var(--ease-in-out) both paused, art-wash 350ms ease-out both paused; animation-delay: calc(var(--d, 0ms) - var(--p, 0) * 3200ms), calc(var(--d, 0ms) + 700ms - var(--p, 0) * 3200ms); }
 }
 @keyframes art-draw { from { stroke-dashoffset: 1.01; } }
@@ -85,6 +77,4 @@
 @keyframes art-dot { 50% { transform: translateY(-5px); } }
 @keyframes art-sharp { from { opacity: 1; } }
 @keyframes art-pin { 0%, 55% { opacity: 1; } 100% { opacity: 0; } }
-@keyframes art-open { 0% { opacity: 0; } 1%, 69% { opacity: 1; } 70%, 100% { opacity: 0; } }
-@keyframes art-shut { 0%, 69% { opacity: 0; } 70%, 100% { opacity: 1; } }
 @keyframes art-name { 0% { opacity: 1; } 100% { opacity: 0; transform: translateX(40px); } }
