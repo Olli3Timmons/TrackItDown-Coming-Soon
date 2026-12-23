@@ -85,11 +85,19 @@ export function townKit(renderer, scene) {
 
   /* ---------- materials: every town surface knows the alert area, and darkens softly near the ground ---------- */
   const paint = {}
-  const u = { uArea: { value: new THREE.Vector3() }, uDim: { value: 1 }, uLift: { value: 1 }, uPop: { value: 1 }, uPopN: { value: 0 }, uAo: { value: null }, uFlat: { value: 0 }, uTint: { value: 1 }, uDry: { value: 0 } }
-  const town = (mat, { ground = false, north = false, wall = false, glass = false, pane = false, up = "" } = {}) => {
+  const u = { uArea: { value: new THREE.Vector3() }, uDim: { value: 1 }, uLift: { value: 1 }, uPop: { value: 1 }, uPopN: { value: 0 }, uAo: { value: null }, uFlat: { value: 0 }, uTint: { value: 1 }, uDry: { value: 0 }, uUp: { value: 1 } }
+  // The homes on each bank are one shape, which is far less work to draw than one per kind. Each home still stands up in its
+  // own time: `aFar` is how far it is from the car, and this gives its height. It must match stand() in town-scene.js
+  const rising = (s) => {
+    s.uniforms.uUp = u.uUp
+    s.vertexShader = s.vertexShader.replace("#include <common>", "#include <common>\nattribute float aFar; uniform float uUp; float rise() { return max(0.018, smoothstep(0.0, 1.0, uUp * 1.5 - aFar / 44.0)); }")
+      .replace("#include <beginnormal_vertex>", "#include <beginnormal_vertex>\nobjectNormal.y /= rise();")
+      .replace("#include <begin_vertex>", "#include <begin_vertex>\ntransformed.y = 0.13 + (transformed.y - 0.13) * rise();")
+  }
+  const town = (mat, { ground = false, north = false, wall = false, glass = false, pane = false, rise = false, up = "" } = {}) => {
     mat.userData.plan = { value: new THREE.Color() } // its colour on the flat map
     mat.onBeforeCompile = (s) => {
-      Object.assign(s.uniforms, u, { uPlan: mat.userData.plan })
+      Object.assign(s.uniforms, u, { uPlan: mat.userData.plan }); if (rise) rising(s)
       s.vertexShader = s.vertexShader.replace("#include <common>", "#include <common>\nvarying vec3 vT;").replace("#include <project_vertex>", `#include <project_vertex>
         vec4 tp = vec4(transformed, 1.0);
         #ifdef USE_INSTANCING
@@ -129,7 +137,7 @@ export function townKit(renderer, scene) {
           outgoingLight = mix(outgoingLight, uPlan * mix(1.0, uTint, inside), uFlat);
           #include <opaque_fragment>`)
     }
-    mat.customProgramCacheKey = () => `town${ground}${north}${wall}${glass}${pane}${up}`
+    mat.customProgramCacheKey = () => `town${ground}${north}${wall}${glass}${pane}${rise}${up}`
     return mat
   }
   const made = {} // parts that look the same share one material, which saves a phone a lot of work
@@ -287,5 +295,5 @@ export function townKit(renderer, scene) {
     return { car, under, uGone }
   }
 
-  return { PI, sin, cos, abs, min, max, hypot, clamp, mix, ease, ramp, track, rnd, merge, box, flat, rounded, outline, sweep, round, lay, sheet, blob, paint, u, town, std, add, kinds, crown, trunk, makeCar }
+  return { PI, sin, cos, abs, min, max, hypot, clamp, mix, ease, ramp, track, rnd, merge, box, flat, rounded, outline, sweep, round, lay, sheet, blob, paint, u, town, rising, std, add, kinds, crown, trunk, makeCar }
 }

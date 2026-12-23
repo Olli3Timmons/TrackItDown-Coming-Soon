@@ -27,7 +27,7 @@ export function FeaturesSection() {
           <ul className="walk__list" role="list">
             {features.map(({ title, text, Art }) => (
               <li key={title} className="walk__part">
-                <div className="walk__art"><ScrollScene className="ink"><Art /></ScrollScene></div>
+                <div className="walk__art"><ScrollScene className="ink" length={3200}><Art /></ScrollScene></div>
                 <div className="walk__words"><h3>{title}</h3><p>{text}</p></div>
               </li>
             ))}

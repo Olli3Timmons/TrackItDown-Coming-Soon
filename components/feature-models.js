@@ -68,10 +68,11 @@ export async function startFeatures(section, signal) {
     for (const [n, name, up] of [["walls", "wall", "brick"], ["roof", "roof", "slate"], ["trim", "trim", ""], ["doors", "door", ""]]) solid(merge(parts[n]), name, g, {}, { wall: true, up })
     const mesh = new THREE.InstancedMesh(new THREE.PlaneGeometry(1, 1), town(new THREE.MeshBasicMaterial({ toneMapped: false }), { pane: true }), panes.length); mesh.frustumCulled = false; g.add(mesh)
     panes.forEach((p, i) => mesh.setMatrixAt(i, p.m))
-    return (cx, cz, reach) => { panes.forEach((p, i) => mesh.setColorAt(i, tint.copy(unlit).multiplyScalar(0.7 + p.pick * 0.6).lerp(WHITE, p.lit ? clamp((reach - hypot(p.x - cx, p.z - cz) - p.pick * 0.8) / 0.3) : 0))); mesh.instanceColor.needsUpdate = true }
+    let was = ""
+    return (cx, cz, reach) => { const now = `${reach},${unlit.r}`; if (now === was) return; was = now; panes.forEach((p, i) => mesh.setColorAt(i, tint.copy(unlit).multiplyScalar(0.7 + p.pick * 0.6).lerp(WHITE, p.lit ? clamp((reach - hypot(p.x - cx, p.z - cz) - p.pick * 0.8) / 0.3) : 0))); mesh.instanceColor.needsUpdate = true }
   }
   const treesOn = (g, list) => { solid(merge(list.map(([x, z, s]) => crown.clone().scale(s, s, s).translate(x, P, z))), "leaf", g, {}, { wall: true }); solid(merge(list.map(([x, z, s]) => trunk.clone().scale(s, s, s).translate(x, P, z))), "trunk", g) }
-  const edge = (g) => { const m = new THREE.Mesh(new THREE.BufferGeometry(), new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false, toneMapped: false, side: THREE.DoubleSide })); m.renderOrder = 5; g.add(m); return (x, z, r, w = 0.07) => { m.visible = r > 0.05; if (!m.visible) return; m.geometry.dispose(); m.geometry = new THREE.RingGeometry(r, r + w, 120).rotateX(-PI / 2).translate(x, 0.2, z) } }
+  const edge = (g) => { const m = new THREE.Mesh(new THREE.BufferGeometry(), new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false, toneMapped: false, side: THREE.DoubleSide })); m.renderOrder = 5; g.add(m); let was = 0; return (x, z, r, w = 0.07) => { m.visible = r > 0.05; if (!m.visible || r === was) return; was = r; m.geometry.dispose(); m.geometry = new THREE.RingGeometry(r, r + w, 120).rotateX(-PI / 2).translate(x, 0.2, z) } }
   const tube = (pts, r, n = 24) => new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map((p) => new THREE.Vector3(...p))), n, r, 10)
   const models = []
 
@@ -112,7 +113,7 @@ export async function startFeatures(section, signal) {
     const c = car.clone(); c.scale.setScalar(0.42); c.position.set(1.4, G, 0.72); g.add(c)
     const pin = new THREE.Group(); g.add(pin); pin.add(new THREE.Mesh(merge([new THREE.SphereGeometry(0.62, 36, 24).translate(0, 1.75, 0), new THREE.ConeGeometry(0.54, 1.35, 36, 1, true).rotateX(PI).translate(0, 0.75, 0)]), std("pin", { roughness: 0.4 }))); pin.children[0].castShadow = true; pin.add(new THREE.Mesh(new THREE.TorusGeometry(0.625, 0.045, 12, 48).rotateX(PI / 2).translate(0, 1.75, 0), new THREE.MeshBasicMaterial({ color: '#fafafa', toneMapped: false })))
     const fog = new THREE.Mesh(new THREE.CylinderGeometry(1, 1, 1, 96, 1).translate(0, 0.5, 0), new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false, toneMapped: false })); fog.renderOrder = 4; g.add(fog); const ring = edge(g)
-    models.push({ g, see: 10, wide: 14.6, aim: [0, 0.2, 0], el: 0.72, az: (p) => mix(-0.55, -0.2, ease(p)), play(p) {
+    models.push({ g, casts: (p) => min(p, 0.56), see: 10, wide: 14.6, aim: [0, 0.2, 0], el: 0.72, az: (p) => mix(-0.55, -0.2, ease(p)), play(p) {
       const land = ramp(p, 0.08, 0.26), go = ramp(p, 0.44, 0.56), r = 3.6 * ramp(p, 0.46, 0.76)
       pin.visible = land > 0 && go < 1; pin.position.set(1.4, 0.75 + (1 - land) * 2.4, 0.72); pin.scale.setScalar(max(0.001, 1 - go)); c.visible = go < 1; c.scale.setScalar(max(0.001, 0.42 * (1 - go)))
       fog.visible = r > 0.05; fog.position.set(0.3, 0.1, 0.35); fog.scale.set(max(0.01, r), 0.8, max(0.01, r)); fog.material.opacity = 0.62; ring(0.3, 0.35, r); u.uArea.value.set(0, 0, 0); return 0
@@ -150,9 +151,9 @@ export async function startFeatures(section, signal) {
     dark: { road: "#343434", slab: "#7a7a7a", grass: "#4c4c4c", path: "#8a8a8a", mark: "#a8a8a8", trim: "#cfcfcf", wall: "#a3a3a3", roof: "#2a2a2a", door: "#151515", leaf: "#3e3e3e", trunk: "#1c1c1c", lamp: "#ffffff", car: "#dedede", body: "#d4d4d4", frame: "#121212", tyre: "#080808", rim: "#b0b0b0", metal: "#a0a0a0", glass: "#030303", pin: "#101010", off: "#161616", lift: 1.4, dim: 0.5, hemi: 0.85, sun: 2.8, env: 0.7, table: 0.6, ring: "#ffffff", fog: "#8f8f8f" },
   }
   for (const n of ["metal", "car", "rim", "body", "frame"]) for (const m of paint[n]) m.envMap = shine
-  let look = looks.light
+  let look = looks.light, ink = "#000", cast = ""
   const setLook = (dark) => {
-    look = looks[dark ? "dark" : "light"]; unlit.set(look.off)
+    look = looks[dark ? "dark" : "light"]; unlit.set(look.off); ink = getComputedStyle(stage).color
     for (const [name, list] of Object.entries(paint)) for (const m of list) { m.color.set(look[name] ?? "#888"); if (m.envMap) m.envMapIntensity = SHINE * look.env * (name === "car" || name === "body" ? 0.6 : 1) }
     hemi.intensity = look.hemi; sun.intensity = look.sun; for (const m of soft) m.opacity = look.table
     scene.traverse((o) => { if (o.renderOrder === 5) o.material.color.set(look.ring); if (o.renderOrder === 4) o.material.color.set(look.fog) })
@@ -169,7 +170,9 @@ export async function startFeatures(section, signal) {
     u.uArea.value.set(0, 0, 0); const on = m.play(p) || 0; u.uDim.value = mix(1, look.dim, on); u.uLift.value = mix(1, look.lift, on)
     const az = m.az(p) + turn + (1 - here) * 0.9, el = m.el, see = max(m.see, (m.wide / w) * h) / mix(0.7, 1, here), half = Math.tan((24 * PI) / 360), d = see / 2 / half
     aim.set(...m.aim); camera.fov = 24; camera.aspect = w / h; camera.position.set(cos(el) * sin(az), sin(el), cos(el) * cos(az)).multiplyScalar(d).add(aim); camera.lookAt(aim); camera.near = max(0.5, d - 20); camera.far = d + 30; camera.updateProjectionMatrix(); camera.updateMatrixWorld()
-    uSize.value.set(W, H); renderer.shadowMap.needsUpdate = true; renderer.clear(); renderer.render(scene, camera)
+    const casts = `${i},${m.casts?.(p) ?? 0}` // the sun never moves, so shadows change only with the model, or while something in it moves
+    if (casts !== cast) { cast = casts; renderer.shadowMap.needsUpdate = true }
+    uSize.value.set(W, H); renderer.clear(); renderer.render(scene, camera)
     c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, W, H); c.globalAlpha = min(1, here * 2); c.drawImage(gl, 0, 0); c.globalAlpha = 1; c.setTransform(dpr, 0, 0, dpr, 0, 0)
     const ch = min(h, w * 0.61), cy = (h - ch) / 2 // the part of a tall picture that the model fills
     const f = clamp(w * 0.044, 13, 20), tall = f * 2.3, pad = f * 1.05
@@ -177,7 +180,7 @@ export async function startFeatures(section, signal) {
       if (l.frame !== undefined) { // the photo's corners, closing in on the bike
         if (l.frame <= 0) continue
         const out = (1 - l.frame) * w * 0.05, bw = min(w * 0.74, ch * 1.25), bh = ch * 0.7, x0 = (w - bw) / 2 - out, x1 = (w + bw) / 2 + out, a = cy + ch * 0.05 - out, b = a + bh + 2 * out, n = f * 1.7
-        c.strokeStyle = getComputedStyle(canvas).color; c.lineWidth = max(3, f * 0.24); c.lineCap = "round"; c.lineJoin = "round"; c.globalAlpha = 1
+        c.strokeStyle = ink; c.lineWidth = max(3, f * 0.24); c.lineCap = "round"; c.lineJoin = "round"; c.globalAlpha = 1
         for (const [x, y, sx, sy] of [[x0, a, 1, 1], [x1, a, -1, 1], [x0, b, 1, -1], [x1, b, -1, -1]]) { c.beginPath(); c.moveTo(x + sx * n, y); c.lineTo(x, y); c.lineTo(x, y + sy * n); c.stroke() }
         continue
       }
@@ -207,15 +210,17 @@ export async function startFeatures(section, signal) {
   function wake() { if (running || !ready) return; running = true; last = performance.now(); requestAnimationFrame(frame) }
   function frame(now) {
     if (signal.aborted) return
+    const r = stage.getBoundingClientRect(), seen = r.bottom > -50 && r.top < innerHeight + 50
+    if (!seen) { running = false; return }
     const dt = clamp((now - last) / 1000, 0.001, 0.05), { n, t } = where(), goal = still.matches ? 1 : clamp((t - 0.06) * 1.5); last = now
     if (n !== at) { p = goal; at = n; canvas.setAttribute("aria-label", SAYS[n]) }
     p += (goal - p) * (still.matches ? 1 : 1 - Math.exp(-dt * 9)); if (Math.abs(goal - p) < 0.002) p = goal
     turn += (want - turn) * (still.matches ? 1 : 1 - Math.exp(-dt * 6)); if (Math.abs(want - turn) < 0.001) turn = want
     // Each model gives way to the next as the words change over. The first is there from the start, and the last stays
     const here = still.matches ? 1 : ease(min(n ? t / 0.07 : 1, n < parts.length - 1 ? (1 - t) / 0.07 : 1))
-    const r = stage.getBoundingClientRect(), seen = r.bottom > -50 && r.top < innerHeight + 50, key = [n, p.toFixed(4), turn.toFixed(4), here.toFixed(3), canvas.clientWidth, canvas.clientHeight, root.dataset.theme].join()
-    if (seen && key !== shown) { shown = key; draw(n, p, turn, here) }
-    if (seen && (p !== goal || turn !== want)) requestAnimationFrame(frame); else running = false
+    const key = [n, p.toFixed(4), turn.toFixed(4), here.toFixed(3), canvas.clientWidth, canvas.clientHeight, root.dataset.theme].join()
+    if (key !== shown) { shown = key; draw(n, p, turn, here) }
+    if (p !== goal || turn !== want) requestAnimationFrame(frame); else running = false
   }
   listen(window, "scroll", wake, { passive: true }); listen(window, "resize", wake); listen(still, "change", wake)
   // A mouse moving over the stage turns the model a little

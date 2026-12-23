@@ -23,7 +23,7 @@ export async function startTown(story, signal) {
   const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(26, 1, 1, 400)
 
   const kit = townKit(renderer, scene)
-  const { PI, sin, cos, abs, min, max, hypot, clamp, mix, ease, ramp, track, rnd, merge, box, flat, rounded, outline, sweep, round, lay, sheet, blob, paint, u, town, std, add } = kit
+  const { PI, sin, cos, abs, min, max, hypot, clamp, mix, ease, ramp, track, rnd, merge, box, flat, rounded, outline, sweep, round, lay, sheet, blob, paint, u, town, rising, std, add } = kit
 
   /* ---------- sizes: the glass is the ground, and the top of the screen is north (-z) ---------- */
   const SX = 7, SZ = 15, CORNER = 1.9 // half the screen's width and length
@@ -98,23 +98,38 @@ export async function startTown(story, signal) {
 
   const { kinds } = kit
   const sets = [], panes = []
-  const castOnly = [0, 1].map(() => new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking }))
-  const many = (geo, mat, n, { cast = true, parent = bank.south, toned = false } = {}) => {
-    const m = new THREE.InstancedMesh(geo, mat, n); m.customDepthMaterial = castOnly[+toned]; m.castShadow = cast; m.receiveShadow = true; m.frustumCulled = false; parent.add(m)
+  const castOnly = [0, 1].map(() => new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking })); castOnly[1].onBeforeCompile = rising
+  const many = (geo, mat, n, { cast = true, parent = bank.south } = {}) => {
+    const m = new THREE.InstancedMesh(geo, mat, n); m.customDepthMaterial = castOnly[0]; m.castShadow = cast; m.receiveShadow = true; m.frustumCulled = false; parent.add(m)
     return m
   }
   const tint = new THREE.Color(), T4 = THREE.Matrix4
+  // One shape made of `geo` at every home in `list`, for each [geo, list] pair. `tone` shades each home a little differently
+  const estate = (pairs, tone) => {
+    const total = pairs.reduce((n, [geo, list]) => n + geo.attributes.position.count * list.length, 0), [pos, nor, col] = [0, 1, 2].map(() => new Float32Array(total * 3)), far = new Float32Array(total); let o = 0
+    for (const [geo, list] of pairs) for (const h of list) {
+      const p = geo.attributes.position.array, n = geo.attributes.normal.array, c = cos(h.turn), s = sin(h.turn)
+      col.fill(tone?.(h) ?? 1, o, o + p.length); far.fill(h.far, o / 3, (o + p.length) / 3)
+      for (let k = 0; k < p.length; k += 3, o += 3) { pos[o] = p[k] * c + p[k + 2] * s + h.x; pos[o + 1] = p[k + 1] * h.tall + P; pos[o + 2] = p[k + 2] * c - p[k] * s + h.z; nor[o] = n[k] * c + n[k + 2] * s; nor[o + 1] = n[k + 1] / h.tall; nor[o + 2] = n[k + 2] * c - n[k] * s }
+    }
+    const g = new THREE.BufferGeometry(); for (const [name, list, size] of [["position", pos, 3], ["normal", nor, 3], ["aFar", far, 1], ...(tone ? [["color", col, 3]] : [])]) g.setAttribute(name, new THREE.BufferAttribute(list, size)); return g
+  }
+  const stock = { false: { walls: [], roof: [], trim: [], doors: [] }, true: { walls: [], roof: [], trim: [], doors: [] } }
   for (const north of [false, true]) for (const [kind, build] of Object.entries(kinds)) {
     const list = homes.filter((h) => h.kind === kind && h.north === north)
     if (!list.length) continue
-    const k = build(), opt = { north, wall: true }, parent = bank[north ? "north" : "south"]
+    const k = build(), into = stock[north]
     const frames = k.wins.flatMap(([x, y, z, w, h, t]) => [box(w + 0.07, h + 0.07, 0.03, 0, 0, 0.005), box(w + 0.13, 0.04, 0.08, 0, -h / 2 - 0.045, 0.02), box(0.018, h, 0.012, 0, 0, 0.028), box(w, 0.018, 0.012, 0, 0.02, 0.028)].map((g) => g.rotateY(t).translate(x, y, z)))
-    const meshes = [many(merge(k.walls), std("wall", {}, { ...opt, up: "brick" }), list.length, { parent, toned: true }), many(merge(k.roof), std("roof", {}, { ...opt, up: "slate" }), list.length, { parent, toned: true }), many(merge([...k.trim, ...frames]), std("trim", {}, opt), list.length, { parent, cast: !north }), many(merge(k.doors), std("door", { roughness: 0.5 }, opt), list.length, { parent, cast: false })]
-    list.forEach((h, i) => {
-      meshes[0].setColorAt(i, tint.setScalar(h.tone)); meshes[1].setColorAt(i, tint.setScalar(0.86 + h.when * 0.3))
+    into.walls.push([merge(k.walls), list]); into.roof.push([merge(k.roof), list]); into.trim.push([merge([...k.trim, ...frames]), list]); into.doors.push([merge(k.doors), list])
+    list.forEach((h) => {
       for (const [x, y, z, w, hh, t] of k.wins) panes.push({ home: h, at: new T4().makeRotationY(t).setPosition(x + sin(t) * 0.022, y, z + cos(t) * 0.022).multiply(new T4().makeScale(w, hh, 1)), pick: rnd(), front: abs(t) < 3, size: [w, y, x, z] })
     })
-    sets.push({ list, meshes })
+  }
+  for (const north of [false, true]) {
+    const { walls, roof, trim, doors } = stock[north], opt = { north, wall: true, rise: true }, parent = bank[north ? "north" : "south"]
+    for (const [geo, mat, cast] of [[estate(walls, (h) => h.tone), std("wall", { vertexColors: true }, { ...opt, up: "brick" }), true], [estate(roof, (h) => 0.86 + h.when * 0.3), std("roof", { vertexColors: true }, { ...opt, up: "slate" }), true], [estate(trim), std("trim", {}, opt), !north], [estate(doors), std("door", { roughness: 0.5 }, opt), false]]) {
+      const m = add(geo, mat, { cast, parent }); m.customDepthMaterial = castOnly[1]; sets.push(m)
+    }
   }
   // Lights in just over half the homes, so "a few windows" is what you see
   for (const h of homes) {
@@ -355,36 +370,46 @@ export async function startTown(story, signal) {
   const focus = { x: [[0, 0], [0.5, CAR.x], [1, CAR.x], [2, -1]], z: [[0, -3.5], [0.5, CAR.z], [2, 1], [4, -2]] }
   const spin = { a: 0, v: 0, rest: 0, tilt: 0, held: false }
   const M = new T4(), v3 = new THREE.Vector3(), up = new THREE.Vector3(), right = new THREE.Vector3(), base = new THREE.Vector3(), aim = new THREE.Vector3(), LONG = new THREE.Vector3(0, 0, 1)
-  let W = 1, H = 1, strip = 0, lowEdge = [[0, 1]], lastVis = 0, ratio = 1, lastPop = "", lastCast = ""
+  let W = 1, H = 1, strip = 0, lowEdge = [[0, 1]], lastVis = 0, ratio = 1, lastUp = -1, lastPop = "", lastGlow = "", lastCast = ""
 
-  function pose(q) {
+  // On phones the picture's lower edge and the row of buttons move together. They are set directly, because a CSS variable on
+  // the stage would restyle everything in it on every frame
+  function showTo(y) {
+    const wide = wideScreen.matches || !y
+    view.style.clipPath = wide ? "" : `inset(0 0 calc(100% - ${y - 1}px) 0)`
+    turnBox.style.transform = wide ? "" : `translateY(${y - (strip || 56)}px)`
+    if (document.activeElement === canvas) stage.style.setProperty("--vis", `${y}px`) // for its focus outline
+  }
+
+  const standing = [...sets, ...fences, ...glassSets.map((s) => s.mesh), ...woods.flatMap((w) => w.meshes)] // hidden once the map lies flat
+  function pose(q, moving = false) {
     /* the town: up out of the glass, flat for the map, up again, flat again. The far bank comes up standing, all in one piece */
     const upright = track(q, [[2.62, 1], [2.96, 0], [3.35, 0], [3.95, 1], [4.2, 1], [4.75, 0]]), reach = track(q, [[1.3, 0], [2, 11.4]]), north = ramp(q, 1.14, 1.5), plan = ramp(q, 2.66, 2.98) * (1 - ramp(q, 3.32, 3.66)) + ramp(q, 4.42, 4.78)
     const stand = (far) => max(0.018, ease(clamp(upright * 1.5 - (far / 22) * 0.5)))
     const early = 1 - ramp(q, 0.18, 0.34), clear = 0.02 + 0.98 * (1 - ramp(q, 0.2, 0.5) * (1 - ramp(q, 1.3, 1.7))) // trees in front of the parked car fold down while the camera is low
-    const pop = [upright, reach, early, clear, plan].join()
-    if (pop !== lastPop || stale) {
-      lastPop = pop
-      for (const h of homes) h.up = stand(h.far)
-      const lit = (p) => clamp((reach * 1.12 - p.home.far * 0.92 - p.pick * 1.6) / 0.3) // one after another, not street by street
-      for (const { list, meshes } of sets) {
-        list.forEach((h, i) => { h.m ??= new T4(); h.m.makeRotationY(h.turn).setPosition(h.x, P, h.z).multiply(M.makeScale(1, h.up * h.tall, 1)); for (const m of meshes) m.setMatrixAt(i, h.m) })
-        for (const m of meshes) { m.instanceMatrix.needsUpdate = true; m.visible = plan < 0.99 }
-      }
-      for (const { list, mesh } of glassSets) {
-        list.forEach((p, i) => {
-          mesh.setMatrixAt(i, M.multiplyMatrices(p.home.m, p.at))
-          const on = max(p.lit && p.home.far < 11.6 ? lit(p) : 0, p.early ? early : 0)
-          mesh.setColorAt(i, tint.copy(unlit).multiplyScalar(0.7 + p.pick * 0.6).lerp(WHITE, on))
-        })
-        mesh.instanceMatrix.needsUpdate = mesh.instanceColor.needsUpdate = true; mesh.visible = plan < 0.99
-      }
-      spills.forEach((p, i) => { spill.setMatrixAt(i, M.multiplyMatrices(p.home.m, p.pool)); spill.setColorAt(i, tint.setScalar(look.spill * lit(p) * ease(upright))) })
-      spill.instanceMatrix.needsUpdate = spill.instanceColor.needsUpdate = true; spill.visible = reach > 0 && plan < 0.99
-      for (const { list, meshes } of woods) { list.forEach((t, i) => { const k = t.s * (t.front ? clear : 1) * (1 - plan * 0.98); M.makeScale(k, stand(t.far) * k, k).setPosition(t.x, P, t.z); for (const m of meshes) m.setMatrixAt(i, M) }); for (const m of meshes) { m.instanceMatrix.needsUpdate = true; m.visible = plan < 0.99 } }
-      for (const f of fences) { f.scale.y = max(0.02, ease(upright)); f.visible = plan < 0.99 }
+    // Homes, trees and lights each change at their own moments, so each is only worked out again when it has to be
+    const pop = [upright, clear, plan].join(), glow = [upright, reach, early].join(), flatNow = plan >= 0.99
+    if (upright !== lastUp || stale) {
+      lastUp = upright
+      for (const h of homes) { h.m ??= new T4(); h.m.makeRotationY(h.turn).setPosition(h.x, P, h.z).multiply(M.makeScale(1, stand(h.far) * h.tall, 1)) }
+      u.uUp.value = upright
+      for (const { list, mesh } of glassSets) { list.forEach((p, i) => mesh.setMatrixAt(i, M.multiplyMatrices(p.home.m, p.at))); mesh.instanceMatrix.needsUpdate = true }
+      spills.forEach((p, i) => spill.setMatrixAt(i, M.multiplyMatrices(p.home.m, p.pool))); spill.instanceMatrix.needsUpdate = true
+      for (const f of fences) f.scale.y = max(0.02, ease(upright))
       u.uPop.value = ease(upright)
     }
+    if (glow !== lastGlow || stale) {
+      lastGlow = glow
+      const lit = (p) => clamp((reach * 1.12 - p.home.far * 0.92 - p.pick * 1.6) / 0.3) // one after another, not street by street
+      for (const { list, mesh } of glassSets) { list.forEach((p, i) => mesh.setColorAt(i, tint.copy(unlit).multiplyScalar(0.7 + p.pick * 0.6).lerp(WHITE, max(p.lit && p.home.far < 11.6 ? lit(p) : 0, p.early ? early : 0)))); mesh.instanceColor.needsUpdate = true }
+      spills.forEach((p, i) => spill.setColorAt(i, tint.setScalar(look.spill * lit(p) * ease(upright)))); spill.instanceColor.needsUpdate = true
+    }
+    if (pop !== lastPop || stale) {
+      lastPop = pop
+      for (const { list, meshes } of woods) { list.forEach((t, i) => { const k = t.s * (t.front ? clear : 1) * (1 - plan * 0.98); M.makeScale(k, stand(t.far) * k, k).setPosition(t.x, P, t.z); for (const m of meshes) m.setMatrixAt(i, M) }); for (const m of meshes) m.instanceMatrix.needsUpdate = true }
+    }
+    for (const m of standing) m.visible = !flatNow
+    spill.visible = reach > 0 && !flatNow
     u.uFlat.value = plan; for (const m of planMats) { m.opacity = plan; m.visible = plan > 0 } water.material.opacity = plan; water.visible = plan > 0
     bank.north.visible = north > 0; bank.north.position.y = mix(-3, 0, north); u.uPopN.value = u.uPop.value * north
     const thin = mix(1, 0.05, plan); bank.south.scale.y = bank.north.scale.y = thin; hole.position.y = 0.16 * thin // the map lies flat on the glass, from any side
@@ -417,7 +442,7 @@ export async function startTown(story, signal) {
     const at = (n) => n in whole ? mix(track(q, s[n]), whole[n], back) : track(q, s[n])
     const el = clamp(at("el") + spin.tilt * (1 - facingYou), 0.1, PI / 2), roll = at("roll") - spin.a * facingYou
     const vis = wide ? H + strip : track(q, lowEdge), Hv = vis - strip // on phones the picture's lower edge moves, so the camera frames only what shows
-    if (vis !== lastVis) { lastVis = vis; stage.style.setProperty("--vis", `${vis}px`) }
+    if (vis !== lastVis) { lastVis = vis; if (ready && canvas.style.display !== "none") showTo(vis) }
     camera.fov = at("fov"); camera.aspect = W / Hv; camera.updateProjectionMatrix()
     const half = Math.tan((camera.fov * PI) / 360), see = at("see") * max(1, (wide ? 1.6 : mix(mix(0.92, 0.74, ramp(q, 1.4, 2)), 0.56, facingYou)) / camera.aspect), dist = see / 2 / half
     aim.set(at("tx"), at("ty"), at("tz"))
@@ -441,8 +466,9 @@ export async function startTown(story, signal) {
     table.material.opacity = look.table * track(q, [[0.05, 1], [0.4, 0], [1.3, 0], [2, 1]]) * (1 - ramp(q, 4.3, 4.7)) * (wide ? 1 : 1 - facingYou) * max(0, cos(roll))
 
     /* the sun's shadow map covers only what's in the shot */
-    const cover = mix(track(q, [[0, 17], [1, 7.5], [2, 17]]), 17, back)
-    sun.target.position.set(track(q, [[0, 0], [1, CAR.x + 2], [2, 0]]), 0, track(q, [[0, 0], [1, CAR.z - 1], [2, 0]])).multiplyScalar(1 - back); sun.position.copy(sun.target.position).add(v3.set(-24, 20, 13)); sun.target.updateMatrixWorld()
+    const near = moving && !wide ? Math.round(q * 16) / 16 : q // in small steps on a moving phone, so they aren't all drawn again on every frame
+    const cover = mix(track(near, [[0, 17], [1, 7.5], [2, 17]]), 17, back)
+    sun.target.position.set(track(near, [[0, 0], [1, CAR.x + 2], [2, 0]]), 0, track(near, [[0, 0], [1, CAR.z - 1], [2, 0]])).multiplyScalar(1 - back); sun.position.copy(sun.target.position).add(v3.set(-24, 20, 13)); sun.target.updateMatrixWorld()
     Object.assign(sun.shadow.camera, { left: -cover, right: cover, top: cover, bottom: -cover, near: 1, far: 70 }); sun.shadow.camera.updateProjectionMatrix()
     const cast = [lastPop, north, gone, cover, back, look.off].join(); if (cast !== lastCast || stale) { lastCast = cast; reshade = true }
 
@@ -472,7 +498,7 @@ export async function startTown(story, signal) {
   const blocks = [...story.querySelectorAll(".story__block")], turnBox = at$(".story__turn")
   let stops = [], place = 0, inside = true, lastW = innerWidth // the story position and window width when last seen
   // On a slow device the picture is drawn a little coarser while it moves, and at full sharpness when it stops
-  let finest = 1, detail = 1, slow = 0
+  let finest = 1, detail = 1, slow = 0, rest = 0
   function sharpen(k) {
     if (ratio === finest * k) return
     ratio = finest * k
@@ -507,6 +533,7 @@ export async function startTown(story, signal) {
   let ready = false, q = 0, running = false, last = 0, told = -1
   function wake() {
     if (running || !ready) return // drawing before the shaders are ready would stop the page while they finish
+    clearTimeout(rest)
     if (performance.now() - last > 2000) detail = min(1, detail * 1.25) // after a rest, try a sharper picture again
     running = true; last = performance.now(); requestAnimationFrame(frame)
   }
@@ -528,10 +555,15 @@ export async function startTown(story, signal) {
     const n = Math.round(q)
     if (n !== told) { told = n; canvas.setAttribute("aria-label", `${says[n]} Use the left and right arrow keys to turn it.`) }
     const moving = q !== goal || (!spin.held && (spin.a !== spin.rest || spin.tilt !== 0))
-    sharpen(moving || spin.held ? detail : 1); pose(q); draw(moving)
+    if (moving || spin.held) sharpen(detail)
+    pose(q, moving); draw(moving)
     if (wideScreen.matches) { const t = turnBox.getBoundingClientRect(); turnBox.classList.toggle("is-away", blocks.some((b) => { const r = b.getBoundingClientRect(); return r.right > t.left && r.top < t.bottom + 12 && r.bottom > t.top - 12 })) }
     if (moving) requestAnimationFrame(frame)
-    else running = false
+    else {
+      running = false
+      // Changing sharpness costs a frame, so it waits until the scrolling has really stopped
+      if (ratio !== finest && !spin.held) rest = setTimeout(() => { if (!running && !signal.aborted) { sharpen(1); pose(q); draw() } }, 200)
+    }
   }
 
   /* ---------- turning it ---------- */
@@ -565,8 +597,9 @@ export async function startTown(story, signal) {
     if (i >= 0 && !wideScreen.matches && e.target.getBoundingClientRect().top < track(where(), lowEdge) + 8) scrollTo({ top: stops[i], behavior: "instant" })
   }))
   // If the device drops the 3D scene, show the drawing until it comes back
-  listen(canvas, "webglcontextlost", () => { story.classList.remove("is-3d"); canvas.style.display = "none" })
-  listen(canvas, "webglcontextrestored", () => { story.classList.add("is-3d"); canvas.style.display = ""; stale = true; wake() })
+  listen(canvas, "focus", () => stage.style.setProperty("--vis", `${lastVis}px`))
+  listen(canvas, "webglcontextlost", () => { story.classList.remove("is-3d"); canvas.style.display = "none"; showTo(0) })
+  listen(canvas, "webglcontextrestored", () => { story.classList.add("is-3d"); canvas.style.display = ""; lastVis = 0; stale = true; wake() })
 
   const theme = new MutationObserver(setLook); theme.observe(root, { attributes: true, attributeFilter: ["data-theme"] })
   listen(still, "change", wake)
@@ -579,7 +612,8 @@ export async function startTown(story, signal) {
   await renderer.compileAsync(scene, camera)
   for (const n of [0, 2, 4]) { await pause(); pose(n); draw() }
   await pause()
-  place = q = where(); ready = true; pose(q); draw() // fails here, not later, if this device can't draw it
+  place = q = where(); pose(q); draw() // fails here, not later, if this device can't draw it
+  ready = true; showTo(lastVis)
 
   return () => { theme.disconnect(); sizes.disconnect(); renderer.dispose(); renderer.forceContextLoss(); canvas.remove() }
 }

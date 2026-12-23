@@ -112,7 +112,7 @@ a.store:active { transform: translateY(1px); }
 @supports (height: 1svh) { .story { --screen: calc(100svh - var(--bar)); } }
 .story__stage { position: sticky; top: 0; z-index: 2; height: var(--stage); pointer-events: none; }
 .story__view { position: absolute; inset: 0; background: var(--color-paper); overflow: clip; pointer-events: auto; }
-.is-3d .story__view { bottom: auto; height: calc(var(--screen) * var(--most)); clip-path: inset(0 0 calc(100% - var(--vis, 100%) + 1px) 0); }
+.is-3d .story__view { bottom: auto; height: calc(var(--screen) * var(--most)); } /* town-scene.js clips it to its visible height and moves the row of buttons with it */
 .story canvas { position: absolute; inset: 0; width: 100%; height: calc(100% - var(--row)); display: block; touch-action: pan-y pinch-zoom; cursor: grab; outline: none; }
 .story:not(.is-3d) canvas { visibility: hidden; height: calc(var(--screen) * var(--most) - var(--row)); }
 .story canvas:active { cursor: grabbing; }
@@ -121,7 +121,7 @@ a.store:active { transform: translateY(1px); }
 .story__still { --h: calc(var(--stage) - var(--row)); --u: min(var(--h), 108.7vw); position: absolute; top: calc((var(--h) - var(--u)) / 2 + max(0px, 380px - var(--h)) * 0.16); left: calc(50% - var(--u) * 0.7151); width: calc(var(--u) * 1.4302); height: var(--u); background: url("/images/town/tall-light.webp") center / 100% 100% no-repeat; }
 [data-theme="dark"] .story__still { background-image: url("/images/town/tall-dark.webp"); }
 .is-3d .story__still { display: none; }
-.story__turn { display: flex; position: absolute; inset: 0 0 auto; height: 52px; padding: 0 var(--gutter); transform: translateY(calc(var(--vis, var(--stage)) - 52px)); justify-content: space-between; align-items: center; gap: var(--space-sm); background: var(--color-paper); color: var(--color-muted); font-size: var(--text-sm); white-space: nowrap; pointer-events: none; }
+.story__turn { display: flex; position: absolute; inset: 0 0 auto; height: 52px; padding: 0 var(--gutter); transform: translateY(calc(var(--stage) - 52px)); justify-content: space-between; align-items: center; gap: var(--space-sm); background: var(--color-paper); color: var(--color-muted); font-size: var(--text-sm); white-space: nowrap; pointer-events: none; }
 .story__turn button { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 1px solid var(--color-rule); border-radius: var(--radius-pill); background: var(--color-paper); color: var(--color-ink); cursor: pointer; pointer-events: auto; transition: border-color var(--dur-micro), transform var(--dur-micro) var(--ease-out); }
 .story__turn button:hover { border-color: var(--color-ink); }
 .story__turn button:active { transform: scale(0.96); }
@@ -154,7 +154,7 @@ html:not(.js) .story__turn, .is-flat .story__turn { display: none; }
   .story { --row: 0px; --most: 0.56; --share: 0.42; }
   .story__part { --stage: calc(var(--screen) * 0.56); }
   .story__part:nth-child(5) { --stage: calc(var(--screen) * 0.42); }
-  .story__turn { padding: 0 var(--space-xs); transform: translateY(calc(var(--vis, var(--stage)) - 56px)); background: none; }
+  .story__turn { padding: 0 var(--space-xs); transform: translateY(calc(var(--stage) - 56px)); background: none; }
   .story__turn span { display: none; }
   .story__hold { padding: var(--space-sm) 0; }
 }
