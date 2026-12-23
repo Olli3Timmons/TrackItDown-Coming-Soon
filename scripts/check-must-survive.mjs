@@ -41,7 +41,7 @@ await Promise.all([...SAFETY, "/privacy", "/terms"].map(async (path) => {
   check(path, !/apps\.apple\.com/.test(html), "links to the App Store, but the app isn't on it")
   if (path === "/" || path === "/download") {
     check(path, part(html, "main").includes(PLAY), "no link to the Google Play listing")
-    check(path, /coming (soon )?to (the App Store|iPhone)|isn't on iPhone yet/i.test(main), "doesn't say iPhone is still to come")
+    check(path, /coming (soon )?(to|on) (the App Store|iPhone)|isn't on iPhone yet/i.test(main), "doesn't say iPhone is still to come")
   }
   if (path === "/stolen-car") check(path, main.indexOf("999") < main.indexOf("101"), "mentions 101 before 999")
   if (path === "/support") check(path, html.includes('id="delete-account"'), "no #delete-account section (Google Play links to it)")

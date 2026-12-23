@@ -12,31 +12,31 @@ function GooglePlayBadge({ href }: { href: string }) {
   )
 }
 
-// The live stores as buttons, then a plain line for a phone the app hasn't reached: a button nobody can tap only gets in
-// the way. Before launch both are buttons to /download, and their words say "coming soon" aloud too.
+// The live stores as buttons, then a matching one for a phone the app hasn't reached (owner, 2026-12-23). That one isn't a
+// link, because there is nowhere to go yet, and it is our own design: Apple licenses its logo and badge only for listed
+// apps. Before launch both are buttons to /download.
 export function StoreButtons() {
   const stores = storeButtons()
   return (
     <div className="stores">
       <ul className="stores__list">
-        {stores.map(({ lead, name, href }) => {
-          if (!href) return null
+        {stores.map(({ lead, name, phone, href }) => {
           const words = (
             <>
               <Smartphone className="store__icon" aria-hidden="true" />
-              <span className="store__lead">{lead}</span> <span className="store__name">{name}</span>
+              <span className="store__lead">{href ? lead : "Coming soon on"}</span> <span className="store__name">{href ? name : phone}</span>
             </>
           )
           return (
             <li key={name}>
-              {name === "Google Play" && href.startsWith("http") ? <GooglePlayBadge href={href} />
+              {!href ? <span className="store">{words}</span>
+                : name === "Google Play" && href.startsWith("http") ? <GooglePlayBadge href={href} />
                 : href.startsWith("/") ? <Link className="store" href={href}>{words}</Link>
                 : <a className="store" href={href}>{words}</a>}
             </li>
           )
         })}
       </ul>
-      {stores.map(({ phone, href }) => !href && <p key={phone} className="stores__soon">Coming to {phone}.</p>)}
     </div>
   )
 }

@@ -20,37 +20,13 @@
 @media (max-width: 40rem) { .ink .scene__text:not(.scene__text--big) { font-size: 15px; } }
 .ln--fat { stroke-width: 5; }
 
-/* The night street (components/street-art.tsx): a fixed scale, centred, so it runs off both edges of any screen */
-.ink--wide { position: relative; aspect-ratio: auto; height: 560px; }
-.street { position: absolute; bottom: 0; left: 50%; width: 1292px; height: 560px; margin-left: -646px; }
-.street .ln { stroke-width: 2.6; }
-/* The plain class too: copies made with <use> don't see that they are inside .street */
-.street .ln--fine, .ln--fine { stroke-width: 1.5; }
-.street .ln--thin { stroke-width: 1.8; }
-.street .ln--fat { stroke-width: 5; }
-.street .ln--slate { stroke-dasharray: 22 10; opacity: 0.5; }
-.street .ln--road { stroke-dasharray: 44 36; }
-.street .ln--gone { stroke-width: 3; stroke: var(--color-deep); }
-.scene__lit { fill: var(--color-deep); }
-.ln--bars { stroke: var(--scene-white); }
-.ink .street .scene__text:not(.scene__text--big) { font-size: 16px; }
-@media (max-width: 40rem) {
-  .ink--wide { height: 440px; }
-  .street { width: 1015px; height: 440px; margin-left: -507px; }
-}
-
 .scene__road { fill: none; stroke: var(--scene-white); stroke-width: 18; }
 .scene__chip { fill: var(--color-deep); }
 .scene__reply { fill: var(--scene-white); stroke: var(--color-deep); stroke-width: 2.8; }
 .scene__text { fill: var(--scene-white); font: 600 14px var(--font-body); }
 .scene__text--dark { fill: var(--color-deep); }
 .scene__text--soft { fill: var(--color-on-deep-2); font-weight: 400; }
-.scene__text--quiet { fill: color-mix(in oklab, var(--color-deep) 70%, var(--scene-white)); font-weight: 400; font-size: 13px; }
 .scene__dot { fill: var(--color-deep); }
-.scene__on { fill: var(--color-accent); stroke: var(--color-deep); stroke-width: 2.8; }
-.scene__off { fill: var(--scene-white); stroke: var(--color-deep); stroke-width: 2.8; }
-.scene__arrow { fill: var(--color-deep); }
-.scene__arrow--off { fill: color-mix(in oklab, var(--color-deep) 35%, var(--scene-white)); }
 .scene__name { fill: var(--color-muted); }
 
 /* "Whichever side you're on": the two drawings that play with scrolling */
@@ -58,10 +34,10 @@
 .scene__text--big { font: 600 30px var(--font-display); }
 .scene__photo { fill: color-mix(in oklab, var(--color-deep) 10%, var(--scene-white)); }
 .scene__ping { fill: var(--color-accent); stroke: var(--color-deep); stroke-width: 2.8; }
-/* --p is set on the wrapper as the page scrolls. Every part is a paused animation, wound to the right moment by its
-   negative delay, so it runs forwards and backwards with the scroll. Pops overshoot slightly, like a spring. */
+/* Every part is a paused animation on one timeline, a second long. components/scroll-scene.tsx winds them as the page
+   scrolls, so they run forwards and backwards with it. Pops overshoot slightly, like a spring. */
 @media (prefers-reduced-motion: no-preference) {
-  .scrub :is(.s-draw, .s-pop, .s-in, .s-leave) { animation-duration: calc(var(--len, 0.2) * 1s); animation-delay: calc((var(--s, 0) - var(--p, 0)) * 1s); animation-timing-function: linear; animation-fill-mode: both; animation-play-state: paused; }
+  .scrub :is(.s-draw, .s-pop, .s-in, .s-leave) { animation-duration: calc(var(--len, 0.2) * 1s); animation-delay: calc(var(--s, 0) * 1s); animation-timing-function: linear; animation-fill-mode: both; animation-play-state: paused; }
   .scrub .s-draw { stroke-dasharray: 1 2; animation-name: art-draw; }
   .scrub .s-draw:is(.ln--white, .ln--accent-fill) { animation-name: art-draw, art-wash; }
   .scrub .s-pop { animation-name: art-pop; animation-timing-function: linear(0, 0.36 12%, 0.83 27%, 1.05 42%, 1.07 52%, 1.01 68%, 0.99 82%, 1); }
@@ -77,11 +53,10 @@
 @keyframes art-leave { from { opacity: 1; } }
 
 /* How each drawing rests when its redraw shows a passing part */
-.a-pin, .a-during, .a-open, .a-name, .s-leave { opacity: 0; }
+.a-pin, .a-during, .a-name, .s-leave { opacity: 0; }
 .a-sharp { opacity: 0.55; }
 
-/* The redraw in "More in the app", driven the same way: --p winds a 3.2 second timeline (REPLAY_MS in
-   components/scroll-scene.tsx), and each part starts at its own --d along it. Lines draw on, their fills follow, labels
+/* The drawings in "More in the app", driven the same way on a 3.2 second timeline: each part starts at its own --d along it. Lines draw on, their fills follow, labels
    fade in. The dash is set only here and every keyframe ends where the drawing rests, so without motion the finished
    drawing simply shows. */
 @media (prefers-reduced-motion: no-preference) {
@@ -91,11 +66,9 @@
   .scrub .a-dot { animation: art-dot 450ms ease-in-out 2 both paused; }
   .scrub .a-sharp { animation: art-sharp 900ms ease-out both paused; }
   .scrub .a-pin { animation: art-pin 800ms ease-in both paused; }
-  .scrub .a-open { animation: art-open 2600ms ease-in-out both paused; }
-  .scrub .a-shut { animation: art-shut 2600ms ease-in-out both paused; }
   .scrub .a-name { animation: art-name 600ms ease-in both paused; }
-  .scrub :is(.draw, .a-pop, .a-during, .a-dot, .a-sharp, .a-pin, .a-open, .a-shut, .a-name) { animation-delay: calc(var(--d, 0ms) - var(--p, 0) * 3200ms); }
-  .scrub .draw:is(.ln--white, .ln--accent-fill, .ln--veil) { animation: art-draw 900ms var(--ease-in-out) both paused, art-wash 350ms ease-out both paused; animation-delay: calc(var(--d, 0ms) - var(--p, 0) * 3200ms), calc(var(--d, 0ms) + 700ms - var(--p, 0) * 3200ms); }
+  .scrub :is(.draw, .a-pop, .a-during, .a-dot, .a-sharp, .a-pin, .a-name) { animation-delay: var(--d, 0ms); }
+  .scrub .draw:is(.ln--white, .ln--accent-fill, .ln--veil) { animation: art-draw 900ms var(--ease-in-out) both paused, art-wash 350ms ease-out both paused; animation-delay: var(--d, 0ms), calc(var(--d, 0ms) + 700ms); }
 }
 @keyframes art-draw { from { stroke-dashoffset: 1.01; } }
 @keyframes art-wash { from { fill-opacity: 0; } }
@@ -104,6 +77,4 @@
 @keyframes art-dot { 50% { transform: translateY(-5px); } }
 @keyframes art-sharp { from { opacity: 1; } }
 @keyframes art-pin { 0%, 55% { opacity: 1; } 100% { opacity: 0; } }
-@keyframes art-open { 0% { opacity: 0; } 1%, 69% { opacity: 1; } 70%, 100% { opacity: 0; } }
-@keyframes art-shut { 0%, 69% { opacity: 0; } 70%, 100% { opacity: 1; } }
 @keyframes art-name { 0% { opacity: 1; } 100% { opacity: 0; transform: translateX(40px); } }

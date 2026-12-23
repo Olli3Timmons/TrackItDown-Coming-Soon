@@ -23,7 +23,7 @@ export const MAIN_ACTION = LAUNCHED
   : { label: "See how it works", href: "/#how-it-works" }
 
 // The two stores. Before launch both open /download, which says the app isn't out. If one store lists first, the other
-// has no link: the page says in words that its phone is still to come.
+// has no link: its button says "Coming soon on" that phone, and can't be pressed.
 export function storeButtons(urls: typeof STORE_URLS = STORE_URLS) {
   const soon = urls.ios || urls.android ? null : "/download"
   return [

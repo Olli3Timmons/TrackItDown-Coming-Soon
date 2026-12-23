@@ -1,32 +1,19 @@
-"use client"
-
-import { useEffect, useRef } from "react"
-import { AnonArt, AreaArt, ChatArt, LocationArt, RoughArt } from "@/components/feature-art"
+import { AnonArt, AreaArt, ChatArt, RoughArt } from "@/components/feature-art"
+import { FeaturesStage } from "@/components/features-stage"
 import { ScrollScene } from "@/components/scroll-scene"
 
-// What else the app does. Each fact comes from the app's terms and privacy pages (public/app/*.html) or the FAQ: change
-// them together. Each drawing plays with scrolling (or swiping), and again when its card is hovered.
+// What else the app does (owner's pick of three layouts, 2026-12-23): the words pass while a 3D model of each holds still
+// beside them. Each fact comes from the app's terms and privacy pages (public/app/*.html) or the FAQ: change them together.
+// The models are in feature-models.js, in this order. The app does use the phone's location, with permission, so never say
+// or suggest here that it doesn't.
 const features = [
   { title: "Message each other", text: "Owners and spotters can send messages in the app, and you can block anyone who messages you.", Art: ChatArt },
   { title: "Choose your alert area", text: "Pick where you want to hear about stolen vehicles. Its centre is rounded to about a kilometre before it’s stored.", Art: AreaArt },
   { title: "Others see a rough location", text: "Where a vehicle was last seen is shown to about a kilometre, unless you say it was taken from a street or car park.", Art: RoughArt },
-  { title: "No background tracking", text: "The app asks for your location only while you’re using it.", Art: LocationArt },
   { title: "Stay anonymous", text: "Turn on anonymous mode and the owner sees your sighting, not who sent it.", Art: AnonArt },
 ]
 
 export function FeaturesSection() {
-  const row = useRef<HTMLDivElement>(null)
-
-  // The row can be reached by keyboard only while it actually scrolls (phone widths)
-  useEffect(() => {
-    const el = row.current
-    if (!el) return
-    const set = () => (el.scrollWidth > el.clientWidth ? el.setAttribute("tabindex", "0") : el.removeAttribute("tabindex"))
-    set()
-    window.addEventListener("resize", set)
-    return () => window.removeEventListener("resize", set)
-  }, [])
-
   return (
     <section className="section section--well" id="features" aria-labelledby="features-h">
       <div className="container">
@@ -34,19 +21,18 @@ export function FeaturesSection() {
           <h2 id="features-h">More in the app</h2>
           <p className="lead">Built so people can help without giving much away.</p>
         </div>
-        <div className="features" ref={row} role="group" aria-labelledby="features-h">
+        <div className="walk">
+          <FeaturesStage />
           {/* role="list": Safari drops list semantics when the bullets are removed */}
-          <ul className="features__list" role="list">
+          <ul className="walk__list" role="list">
             {features.map(({ title, text, Art }) => (
-              <li key={title} className="feature">
-                <ScrollScene className="ink" replayOn=".feature"><Art /></ScrollScene>
-                <h3>{title}</h3>
-                <p>{text}</p>
+              <li key={title} className="walk__part">
+                <div className="walk__art"><ScrollScene className="ink" length={3200}><Art /></ScrollScene></div>
+                <div className="walk__words"><h3>{title}</h3><p>{text}</p></div>
               </li>
             ))}
           </ul>
         </div>
-        <p className="features__hint" aria-hidden="true">Swipe to see all {features.length}.</p>
       </div>
     </section>
   )

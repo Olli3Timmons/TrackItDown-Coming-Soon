@@ -27,12 +27,14 @@ test.describe("an iPhone", () => {
   })
 })
 
-test("store buttons show what is live: Google Play links, iPhone is words, no App Store link", async ({ page }) => {
+test("store buttons show what is live: Google Play links, iPhone is coming soon and not a link, no App Store link", async ({ page }) => {
   for (const path of ["/", "/stolen-car", "/prevent-car-theft"]) {
     await page.goto(path)
     const main = page.locator("main")
     await expect(main.getByRole("link", { name: "Get it on Google Play" }).first()).toHaveAttribute("href", PLAY)
-    await expect(main.getByText("Coming to iPhone.", { exact: true }).first()).toBeVisible()
+    const iphone = main.locator(".stores").first().getByText("Coming soon on iPhone")
+    await expect(iphone).toBeVisible()
+    await expect(main.getByRole("link", { name: /iPhone/ })).toHaveCount(0)
     await expect(page.locator('a[href*="apps.apple.com"]')).toHaveCount(0)
   }
 })
@@ -75,3 +77,64 @@ for (const javaScriptEnabled of [true, false]) {
     })
   })
 }
+
+test.describe("the 3D town on the home page", () => {
+  test.slow() // drawn without a graphics card here
+  const STEPS = ["You report it", "People nearby get an alert", "Sightings reach your map"]
+  const MORE = ["Message each other", "Choose your alert area", "Others see a rough location", "Stay anonymous"]
+
+  test("arrives at the first scroll, and still works after leaving and coming back", async ({ page }) => {
+    const errors: string[] = []
+    page.on("pageerror", (e) => errors.push(e.message))
+    await page.goto("/")
+    await expect(page.locator(".story canvas")).toHaveCount(0)
+    await page.mouse.wheel(0, 400)
+    await expect(page.locator(".story.is-3d")).toBeVisible({ timeout: 45_000 })
+    await page.getByRole("link", { name: "Why I started TrackItDown" }).click()
+    await expect(page).toHaveURL("/about")
+    await page.goBack()
+    await expect(page.locator(".story.is-3d canvas")).toHaveCount(1, { timeout: 45_000 })
+    expect(errors).toEqual([])
+  })
+
+  test("keeps the picture and the words when 3D can't run", async ({ page }) => {
+    await page.addInitScript(() => { HTMLCanvasElement.prototype.getContext = () => null })
+    await page.goto("/")
+    await page.mouse.wheel(0, 400)
+    await expect(page.locator(".story.is-flat .story__still")).toBeVisible({ timeout: 45_000 })
+    await expect(page.locator(".story canvas")).toHaveCount(0)
+    for (const name of STEPS) await expect(page.getByRole("heading", { name })).toBeVisible()
+    await page.locator("#features").scrollIntoViewIfNeeded()
+    await expect(page.locator(".walk.is-flat")).toBeVisible({ timeout: 45_000 })
+    await expect(page.locator(".walk__art").first()).toBeVisible()
+    for (const name of MORE) await expect(page.getByRole("heading", { name })).toBeVisible()
+  })
+
+  test("More in the app has a model for each step, that changes as you scroll", async ({ page }) => {
+    await page.goto("/")
+    await page.locator("#features").scrollIntoViewIfNeeded()
+    const model = page.locator(".walk.is-3d canvas")
+    for (const [i, says] of [/back window/, /alert area/i, /About 1 km/, /anonymous/].entries()) {
+      await page.locator(".walk__part").nth(i).evaluate((part) => { const r = part.getBoundingClientRect(); scrollTo({ top: scrollY + r.top + r.height * 0.6 - innerHeight / 2, behavior: "instant" }) })
+      await expect(model).toHaveAttribute("aria-label", says, { timeout: 45_000 })
+      await expect(page.getByRole("heading", { name: MORE[i] })).toBeInViewport({ ratio: 1 })
+    }
+  })
+
+  test("a link to How it works lands on the first step", async ({ page }) => {
+    await page.goto("/#how-it-works")
+    await expect(page.locator(".story.is-3d")).toBeVisible({ timeout: 45_000 })
+    await expect(page.getByRole("heading", { name: STEPS[0] })).toBeInViewport({ ratio: 1 })
+  })
+
+  test.describe("without JavaScript", () => {
+    test.use({ javaScriptEnabled: false })
+
+    test("the whole story can be read", async ({ page }) => {
+      await page.goto("/")
+      await expect(page.locator(".story__still")).toBeVisible()
+      await expect(page.locator(".story__turn")).toBeHidden()
+      for (const name of [...STEPS, ...MORE]) await expect(page.getByRole("heading", { name })).toBeVisible()
+    })
+  })
+})
