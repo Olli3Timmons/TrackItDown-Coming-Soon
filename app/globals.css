@@ -151,16 +151,43 @@ a.store:active { transform: translateY(1px); }
 .night__head h2 { max-width: none; font-size: var(--text-display-s); }
 .night__head p, .night__uk { color: var(--color-muted); }
 .night__uk { margin-top: var(--space-lg); }
-.night__list { margin: 0; padding: 0; list-style: none; }
-.night__list li + li { padding-top: var(--section-gap-s); }
+.night__list { margin: 0; padding: 0; list-style: none; --time: var(--text-display); }
+/* A margin, not padding: every moment's time then sits at the top of its li, which the thread below measures from */
+.night__list li { position: relative; }
+.night__list li + li { margin-top: var(--section-gap-s); }
 .night .ink--wide, .night__town { margin-top: var(--space-xl); }
 .night__town { position: relative; height: 560px; overflow: hidden; }
 .night__town .town { width: 2392px; height: 1472px; left: calc(50% - 1178px); top: calc(50% - 581px); }
 .moment { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-xs) var(--space-2xl); }
-.moment__time { font: 600 var(--text-display)/1 var(--font-display); letter-spacing: var(--tracking-display); font-variant-numeric: tabular-nums; }
+.moment__time { font: 600 var(--time)/1 var(--font-display); letter-spacing: var(--tracking-display); font-variant-numeric: tabular-nums; }
 .moment__words { display: grid; gap: var(--space-sm); }
 .moment__words h3 { font-size: var(--text-2xl); }
 .moment__words p { max-width: 34ch; font-size: var(--text-lead); line-height: 1.45; color: var(--color-ink-2); }
+
+/* The thread: an ink line down the middle of the left margin from each time to the next, with a ring beside every time.
+   The street drawings hide it, so it shows only beside the words. Scrolling draws it, and fills each ring as the line
+   reaches it, at 60% of the way down the window. With reduced motion, or a browser without view timelines, it is all
+   drawn already. */
+.night__list { --thread-x: calc(max(0px, (100% - var(--container)) / 2) + var(--gutter) / 2); --ring: 15px; }
+.night .ink--wide { background: var(--color-paper); }
+.night__thread { position: absolute; left: var(--thread-x); top: calc(var(--time) / 2); width: 16px; height: calc(100% + var(--section-gap-s)); margin-left: -8px; overflow: visible; }
+.night__thread path { fill: none; stroke: var(--color-ink); stroke-width: 2.6; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.night__ring { position: absolute; left: var(--thread-x); top: calc(var(--time) / 2); width: var(--ring); height: var(--ring); margin: calc(var(--ring) / -2) 0 0 calc(var(--ring) / -2); border: 2.6px solid var(--color-ink); border-radius: 50%; background: var(--color-ink); }
+@media (max-width: 40rem) {
+  .night__list { --ring: 12px; }
+  .night__thread { width: 10px; margin-left: -5px; }
+  .night__ring { border-width: 2px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    /* The window narrowed to a line 60% of the way down it (which also leaves out the page's scroll padding) */
+    .night__thread, .night__ring { animation: thread-draw linear both; animation-timeline: view(60% 40%); animation-range: cover; }
+    .night__ring { animation-name: ring-fill; }
+  }
+}
+/* Both ends spelt out: from an inset to none would jump halfway rather than draw */
+@keyframes thread-draw { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
+@keyframes ring-fill { from { background: var(--color-paper); } }
 .section__cta { margin-top: var(--space-2xl); }
 
 /* More in the app: five drawings on the page itself, two then three. A swipe row on phones (below) */
@@ -321,7 +348,7 @@ main:has(.hero) + footer .close { padding-block: var(--section-gap-s); }
   .hero__grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }
   .page__top--art { grid-template-columns: minmax(0, 1fr); }
   .page__art { max-width: 480px; }
-  .moment__time { font-size: var(--text-display-s); }
+  .night__list { --time: var(--text-display-s); }
   .letter__links { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 40rem) {

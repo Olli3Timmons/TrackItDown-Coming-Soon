@@ -13,6 +13,10 @@ const moments = [
   { time: "22:16", title: "It’s on your map", text: "Every sighting appears there, and you can share the map with the police. Don’t go to the vehicle yourself." },
 ]
 
+// The thread from one time to the next: an ink line that wanders a few pixels either side of the margin and back. It is
+// stretched to fit, so its line width is held in app/globals.css (owner's pick of the line options, 2026-12-23).
+const THREAD = "M8 0C14 6.7 14 13.3 8 20S2 33.3 8 40S14 53.3 8 60S2 73.3 8 80S14 93.3 8 100"
+
 export function HowItWorksSection() {
   return (
     <section className="section section--band night" id="how-it-works" aria-labelledby="steps-h">
@@ -22,8 +26,14 @@ export function HowItWorksSection() {
       </div>
       {/* role="list": Safari drops list semantics when the numbers are removed */}
       <ol className="night__list" role="list">
-        {moments.map(({ time, title, text, Art }) => (
+        {moments.map(({ time, title, text, Art }, i) => (
           <li key={time}>
+            {i < moments.length - 1 && (
+              <svg className="night__thread" viewBox="0 0 16 100" preserveAspectRatio="none" aria-hidden="true">
+                <path d={THREAD} />
+              </svg>
+            )}
+            <span className="night__ring" aria-hidden="true" />
             <div className="container moment">
               <p className="moment__time">{time}</p>
               <div className="moment__words"><h3>{title}</h3><p>{text}</p></div>
