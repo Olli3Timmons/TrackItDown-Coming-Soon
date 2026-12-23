@@ -29,9 +29,10 @@ const sides = [
   },
 ]
 
+// data-nosnippet: Google was quoting the payment step as the search text for the whole site (2026-12-23)
 export function RewardsSection() {
   return (
-    <section className="section section--band" id="rewards" aria-labelledby="rewards-h">
+    <section className="section section--band" id="rewards" aria-labelledby="rewards-h" data-nosnippet>
       <div className="container">
         <div className="head">
           <h2 id="rewards-h">Whichever side you’re on</h2>
