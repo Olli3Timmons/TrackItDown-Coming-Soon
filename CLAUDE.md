@@ -232,7 +232,7 @@ Short, everyday words. Say who does what. Be exact about safety. Never promise a
 
 ### Name
 
-Write "TrackItDown". The company is "Trackitdown Ltd". The home page title stays "Trackitdown".
+Write "TrackItDown". The company is "Trackitdown Ltd". The home page title is "TrackItDown: stolen vehicle alerts near you (UK)". (23 December 2026)
 
 ### Words and habits to bin
 
