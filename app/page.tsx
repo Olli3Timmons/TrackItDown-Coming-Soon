@@ -1,10 +1,8 @@
-import { HeroSection } from "@/components/hero-section"
-import { HowItWorksSection } from "@/components/how-it-works-section"
+import { TownStory } from "@/components/town-story"
 import { FeaturesSection } from "@/components/features-section"
 import { RewardsSection } from "@/components/rewards-section"
 import { TrustSection } from "@/components/trust-section"
 import { FaqSection, faqs } from "@/components/faq-section"
-import { FounderNote } from "@/components/founder-note"
 
 import type { Metadata } from "next"
 
@@ -52,13 +50,11 @@ export default function HomePage() {
         // Escape "<" so the JSON can't close the script tag
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
       />
-      <HeroSection />
-      <HowItWorksSection />
+      <TownStory />
       <FeaturesSection />
       <RewardsSection />
       <TrustSection />
       <FaqSection />
-      <FounderNote />
     </main>
   )
 }
