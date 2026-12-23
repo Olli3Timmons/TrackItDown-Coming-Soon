@@ -22,7 +22,7 @@ Last compiled: 16 December 2026, from an interview with Oliver. Updated 22 Decem
 The one action:
 
 - "Get the app". Android has been live on Google Play since 21 December 2026.
-- iPhone is still to come, with no date. The store buttons say "Coming to iPhone." and nothing more. (22 December 2026)
+- iPhone is still to come, with no date. A plain "Coming soon on iPhone" button sits beside Google's badge and isn't a link. (23 December 2026)
 
 Other things visitors can do: read the advice pages, contact me through the form on `/support`, and read About, Privacy and Terms.
 
@@ -170,7 +170,7 @@ Run Lighthouse on affected pages when layout, images, fonts or scripts change.
 
 - Test anything in `lib/` and the server action. Tests sit beside the code.
 - The key journeys are tested in `tests/journeys.spec.ts`: the store buttons, `/download` on each device, the support form and the "not found" page. Keep them up to date.
-- Playwright is the one approved exception to the package ban, as a dev-only package. No other packages.
+- Two approved exceptions to the package ban: Playwright (dev-only) and `three` (the 3D on the home page). No other packages. (23 December 2026)
 - Layout and styling are covered by screenshots, not tests.
 
 ## 5. Claims
@@ -193,6 +193,7 @@ Run Lighthouse on affected pages when layout, images, fonts or scripts change.
 - That a vehicle will be recovered. Never promise or suggest it.
 - That TrackItDown replaces 999, the police or an insurer.
 - Total anonymity. Anonymous mode hides the sender from the owner, and being paid a reward needs an identity check.
+- That the app doesn't use or track location. It does, with permission. (23 December 2026)
 
 Also:
 
@@ -206,7 +207,7 @@ Also:
 - Anonymous reporting is optional, not the default.
 - UK-wide, including Scotland and Northern Ireland. On Android now, coming to iPhone.
 - Owners and spotters can message and block each other. People choose an alert area.
-- No background location tracking. Others see only a rough last-seen location unless it was a street or car park.
+- Others see only a rough last-seen location unless it was a street or car park.
 
 ### Examples and mock-ups
 
@@ -302,7 +303,7 @@ Our own style:
 
 - Black and white, with light and dark modes. No colour outside the app screens and Google's badge.
 - Never black and yellow. Never police blue and yellow, badges, chevrons or checks.
-- Show the app's own screens and our ink line drawings, not stock photos. Drawings only, until I have new Android screenshots with no money or real places. (22 December 2026)
+- Show the 3D town and models, and our ink line drawings, not stock photos. No app screens until I have new Android screenshots with no money or real places. (23 December 2026)
 - The home page follows one made-up theft through one evening, starting with the alert a neighbour gets. Inner pages use the same look: a large heading, then ruled rows. (22 December 2026)
 - Drawings animate as you scroll. Nothing flashy, no siren or strobe motion, and reduced motion is respected.
 
@@ -333,15 +334,15 @@ What may animate:
 
 - Line drawings: they draw and pop into place. This is the main effect.
 - Page blocks: a short upward rise as they arrive.
-- The hero: the alert area opens and the alert lands, once.
+- The 3D town and models: they move with the scroll, and the town can be turned by hand.
 - Controls and header: small hover, press and hide-on-scroll changes.
 
 How it is triggered:
 
 - Scroll position drives drawings and blocks. Scrolling back reverses them.
 - On computers, hovering replays a drawing once (3.2 seconds).
-- On phones, drawings in a swipe row follow the swipe. Nothing may depend on hover.
-- Nothing loops. Only the hero's entrance moves by itself. Inner pages stay still, including their drawings.
+- Nothing may depend on hover.
+- Nothing loops or moves by itself. Inner pages stay still, including their drawings.
 
 Timing:
 
@@ -361,6 +362,7 @@ Fallbacks:
 Too much:
 
 - New pinned or hijacked scrolling, parallax, autoplaying video, flashing or siren effects, typing effects, counting numbers, bouncing to get attention.
+- The home page story and "More in the app" are the only pinned sections. (23 December 2026)
 - Don't change the hero or walkthrough animation unless I ask.
 
 ## 9. Code
@@ -371,7 +373,7 @@ Too much:
 - Styling: hand-written CSS classes. Tailwind CSS 4.2 is set up but used only on the Privacy and Terms pages.
 - Fonts and icons: Figtree everywhere, one file kept in `app/fonts/` with its licence and loaded through `next/font/local`. Don't load fonts from Google. `lucide-react`. (22 December 2026)
 - Theme: light and dark mode through `next-themes`.
-- Animation: CSS scroll-driven animations and `IntersectionObserver`. No animation library.
+- Animation: CSS scroll-driven animations and `IntersectionObserver`. `three` draws the 3D on the home page. No other animation library.
 - Component libraries: none.
 - Hosting: Vercel. Analytics: Vercel Web Analytics.
 - Repo: `Olli3Timmons/TrackItDown-Coming-Soon` on GitHub.
@@ -419,20 +421,19 @@ Pages:
 
 Home page sections, in order (files in `components/`):
 
-1. "Stolen vehicle? Let your area look out." (top). `hero-section.tsx`
-2. From report to sighting (`#how-it-works`). `how-it-works-section.tsx`
-3. More in the app (`#features`). `features-section.tsx`
-4. Whichever side you're on (`#rewards`). `rewards-section.tsx`
-5. Safety comes before any vehicle (`#safety`). `trust-section.tsx`
-6. FAQ (`#faq`). `faq-section.tsx`
-7. The founder's note, linking to `/about`. `founder-note.tsx`
+1. The story: the opening, "You report it" (`#how-it-works`), "People nearby get an alert", "Sightings reach your map", then the founder's note. `town-story.tsx`
+2. More in the app (`#features`). `features-section.tsx`
+3. Whichever side you're on (`#rewards`). `rewards-section.tsx`
+4. Safety comes before any vehicle (`#safety`). `trust-section.tsx`
+5. FAQ (`#faq`). `faq-section.tsx`
 
 The closing download block and the footer links follow on every page, in `footer.tsx` (`#contact`). `/download` and `/support` hide the closing block.
 
 Shared pieces in `components/`:
 
 - `header.tsx`, `footer.tsx`, `theme-provider.tsx`: used by `app/layout.tsx`.
-- `town-map.tsx`: the made-up town, in the hero and the last step.
+- `town-stage.tsx` and `town-scene.js` (the 3D town), `features-stage.tsx` and `feature-models.js` (the four models), `town-kit.js` (parts they share).
+- `public/images/town/`: stills shown before the 3D loads. Remake them if the opening scene changes.
 - `feature-art.tsx` (drawings) and `scroll-scene.tsx` (plays them on scroll).
 - `store-buttons.tsx`, `safety-line.tsx`, `support-form.tsx`, `section-link.tsx`.
 - `ui/`: unused. Don't add to it.
@@ -483,7 +484,7 @@ Search and addresses:
 Accounts and plumbing:
 
 - Environment variables, `.env.local`, the support inbox address, and Vercel, DNS or search console settings.
-- Dependencies: no adding, removing or upgrading packages, apart from the Playwright exception in section 4.
+- Dependencies: no adding, removing or upgrading packages, apart from the two exceptions in section 4.
 - This `CLAUDE.md` file. Propose edits and wait.
 
 ### Problems outside the task
