@@ -22,7 +22,7 @@ export async function startTown(story, signal) {
   const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(26, 1, 1, 400)
 
   /* ---------- helpers ---------- */
-  const { PI, sin, cos, abs, min, max, hypot, sign, pow } = Math
+  const { PI, sin, cos, abs, min, max, hypot } = Math
   const clamp = (x, a = 0, b = 1) => min(b, max(a, x))
   const mix = (a, b, t) => a + (b - a) * t
   const ease = (x) => { x = clamp(x); return x * x * (3 - 2 * x) }
@@ -751,9 +751,9 @@ export async function startTown(story, signal) {
     strip = px(story, "--row")
     // On phones each section has its own stage height, lower still if its words need the room
     const heights = parts.map((p, i) => {
-      const el = i ? p : story; el.style.removeProperty("--s"); if (wide) return 0
-      const screen = px(el, "--screen") || innerHeight, s = Math.round(min(px(el, "--s"), max(screen * 0.3, screen - p.querySelector(".story__block").offsetHeight - (i ? 44 : 32))))
-      el.style.setProperty("--s", `${s}px`); return s
+      const el = i ? p : story; el.style.removeProperty("--stage"); if (wide) return 0
+      const screen = px(el, "--screen") || innerHeight, s = Math.round(min(px(el, "--stage"), max(screen * 0.3, screen - p.querySelector(".story__block").offsetHeight - (i ? 44 : 32))))
+      el.style.setProperty("--stage", `${s}px`); return s
     })
     lowEdge = [[0, heights[0]], [0.55, heights[1]], ...heights.slice(1).map((h, i) => [i + 1, h])]
     if (rect.width && rect.height && (rect.width !== W || rect.height !== H)) {

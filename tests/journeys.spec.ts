@@ -75,3 +75,48 @@ for (const javaScriptEnabled of [true, false]) {
     })
   })
 }
+
+test.describe("the 3D town on the home page", () => {
+  test.slow() // drawn without a graphics card here
+  const STEPS = ["You report it", "People nearby get an alert", "Sightings reach your map"]
+
+  test("arrives at the first scroll, and still works after leaving and coming back", async ({ page }) => {
+    const errors: string[] = []
+    page.on("pageerror", (e) => errors.push(e.message))
+    await page.goto("/")
+    await expect(page.locator(".story canvas")).toHaveCount(0)
+    await page.mouse.wheel(0, 400)
+    await expect(page.locator(".story.is-3d")).toBeVisible({ timeout: 45_000 })
+    await page.getByRole("link", { name: "Why I started TrackItDown" }).click()
+    await expect(page).toHaveURL("/about")
+    await page.goBack()
+    await expect(page.locator(".story.is-3d canvas")).toHaveCount(1, { timeout: 45_000 })
+    expect(errors).toEqual([])
+  })
+
+  test("keeps the picture and the words when 3D can't run", async ({ page }) => {
+    await page.addInitScript(() => { HTMLCanvasElement.prototype.getContext = () => null })
+    await page.goto("/")
+    await page.mouse.wheel(0, 400)
+    await expect(page.locator(".story.is-flat .story__still")).toBeVisible({ timeout: 45_000 })
+    await expect(page.locator(".story canvas")).toHaveCount(0)
+    for (const name of STEPS) await expect(page.getByRole("heading", { name })).toBeVisible()
+  })
+
+  test("a link to How it works lands on the first step", async ({ page }) => {
+    await page.goto("/#how-it-works")
+    await expect(page.locator(".story.is-3d")).toBeVisible({ timeout: 45_000 })
+    await expect(page.getByRole("heading", { name: STEPS[0] })).toBeInViewport({ ratio: 1 })
+  })
+
+  test.describe("without JavaScript", () => {
+    test.use({ javaScriptEnabled: false })
+
+    test("the whole story can be read", async ({ page }) => {
+      await page.goto("/")
+      await expect(page.locator(".story__still")).toBeVisible()
+      await expect(page.locator(".story__turn")).toBeHidden()
+      for (const name of STEPS) await expect(page.getByRole("heading", { name })).toBeVisible()
+    })
+  })
+})
