@@ -22,7 +22,7 @@ export async function startTown(story, signal) {
   const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(26, 1, 1, 400)
 
   /* ---------- helpers ---------- */
-  const { PI, sin, cos, abs, min, max, hypot } = Math
+  const { PI, sin, cos, abs, min, max, hypot, sign, pow } = Math
   const clamp = (x, a = 0, b = 1) => min(b, max(a, x))
   const mix = (a, b, t) => a + (b - a) * t
   const ease = (x) => { x = clamp(x); return x * x * (3 - 2 * x) }
@@ -503,14 +503,11 @@ export async function startTown(story, signal) {
   const hemi = new THREE.HemisphereLight(0xffffff, 0x777777, 1), sun = new THREE.DirectionalLight(0xffffff, 2)
   renderer.shadowMap.autoUpdate = false; sun.castShadow = true; sun.shadow.mapSize.setScalar(2048); sun.shadow.bias = -0.0006; sun.shadow.normalBias = 0.02; sun.shadow.radius = 2.2
   scene.add(hemi, sun, sun.target)
-  const studio = new THREE.Scene()
-  studio.add(new THREE.Mesh(new THREE.BoxGeometry(40, 40, 40), new THREE.MeshBasicMaterial({ color: 0x3a3a3a, side: THREE.BackSide })))
-  for (const [w, h, d, x, y, z, b] of [[16, 0.4, 9, -4, 18, -8, 5], [0.4, 18, 22, -19, 5, 4, 4], [0.4, 7, 26, 19, 1, -2, 2.6], [14, 5, 0.4, 6, 1, 19, 2.4], [26, 7, 0.4, 0, 9, -19, 2.2], [40, 0.4, 40, 0, -19, 0, 0.12]]) { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), new THREE.MeshBasicMaterial({ color: new THREE.Color(b, b, b) })); m.position.set(x, y, z); studio.add(m) }
-  const polish = () => { // again if the graphics chip ever drops the scene
-    const pmrem = new THREE.PMREMGenerator(renderer), shine = pmrem.fromScene(studio, 0.015, 0.1, 100).texture; pmrem.dispose()
-    for (const n of ["metal", "back", "car", "rim", "lens"]) for (const m of paint[n]) m.envMap = shine
-  }
-  polish()
+  // The studio's reflections, worked out beforehand: doing it here held the page up for two seconds. The picture stores a
+  // fifth of the brightness, so SHINE puts it back.
+  const SHINE = 5, shine = await new THREE.TextureLoader().loadAsync("/images/town/studio.webp")
+  shine.mapping = THREE.CubeUVReflectionMapping; shine.colorSpace = THREE.SRGBColorSpace; shine.generateMipmaps = false; shine.minFilter = THREE.LinearFilter
+  for (const n of ["metal", "back", "car", "rim", "lens"]) for (const m of paint[n]) m.envMap = shine
 
   await pause()
   /* ---------- lens: a shallow focus, like a photograph of a small model ---------- */
@@ -591,7 +588,7 @@ export async function startTown(story, signal) {
   const isDark = () => root.dataset.theme === "dark"
   function setLook() {
     look = looks[isDark() ? "dark" : "light"]; unlit.set(look.off); ringMap.set(look.ring); water.material.color.set(look.map.water); water.material.userData.plan.value.set(look.map.water)
-    for (const [name, list] of Object.entries(paint)) for (const mat of list) { mat.color.set(look[name]); mat.userData.plan?.value.set(name === "glass" ? look.glass : look.map[name] ?? look.map[planOf[name] ?? "building"]); if (mat.envMap) mat.envMapIntensity = look.env * (name === "car" ? 0.6 : 1) }
+    for (const [name, list] of Object.entries(paint)) for (const mat of list) { mat.color.set(look[name]); mat.userData.plan?.value.set(name === "glass" ? look.glass : look.map[name] ?? look.map[planOf[name] ?? "building"]); if (mat.envMap) mat.envMapIntensity = SHINE * look.env * (name === "car" ? 0.6 : 1) }
     stale = true; wake()
   }
 
@@ -677,7 +674,7 @@ export async function startTown(story, signal) {
     /* light: the evening draws in for the alert */
     const dusk = track(q, [[1.2, 1], [2, look.dusk], [3, 0.95], [4, look.dusk], [5, 1]])
     hemi.intensity = look.hemi * mix(1, dusk, 0.7); sun.intensity = look.sun * dusk
-    paint.metal[0].envMapIntensity = look.env * mix(1, 0.45, ramp(q, 0.2, 0.5) * (1 - ramp(q, 1.05, 1.5))) // close up, the frame stays quieter than the street
+    paint.metal[0].envMapIntensity = SHINE * look.env * mix(1, 0.45, ramp(q, 0.2, 0.5) * (1 - ramp(q, 1.05, 1.5))) // close up, the frame stays quieter than the street
 
     /* camera */
     const wide = wideScreen.matches, s = shots[wide ? "wide" : "tall"]
@@ -754,9 +751,9 @@ export async function startTown(story, signal) {
     strip = px(story, "--row")
     // On phones each section has its own stage height, lower still if its words need the room
     const heights = parts.map((p, i) => {
-      const el = i ? p : story; el.style.removeProperty("--stage"); if (wide) return 0
-      const screen = px(el, "--screen") || innerHeight, s = Math.round(min(px(el, "--stage"), max(screen * 0.3, screen - p.querySelector(".story__block").offsetHeight - (i ? 44 : 32))))
-      el.style.setProperty("--stage", `${s}px`); return s
+      const el = i ? p : story; el.style.removeProperty("--s"); if (wide) return 0
+      const screen = px(el, "--screen") || innerHeight, s = Math.round(min(px(el, "--s"), max(screen * 0.3, screen - p.querySelector(".story__block").offsetHeight - (i ? 44 : 32))))
+      el.style.setProperty("--s", `${s}px`); return s
     })
     lowEdge = [[0, heights[0]], [0.55, heights[1]], ...heights.slice(1).map((h, i) => [i + 1, h])]
     if (rect.width && rect.height && (rect.width !== W || rect.height !== H)) {
@@ -775,9 +772,9 @@ export async function startTown(story, signal) {
   const scrollFor = story.scrollFor = (q) => { const i = min(Math.floor(q), stops.length - 2); return stops[i] + (q - i) * (stops[i + 1] - stops[i]) }
 
   /* ---------- draws only while something is moving ---------- */
-  let q = 0, running = false, last = 0, told = -1
+  let ready = false, q = 0, running = false, last = 0, told = -1
   function wake() {
-    if (running) return
+    if (running || !ready) return // drawing before the shaders are ready would stop the page while they finish
     if (performance.now() - last > 2000) detail = min(1, detail * 1.25) // after a rest, try a sharper picture again
     running = true; last = performance.now(); requestAnimationFrame(frame)
   }
@@ -837,7 +834,7 @@ export async function startTown(story, signal) {
   }))
   // If the device drops the 3D scene, show the drawing until it comes back
   listen(canvas, "webglcontextlost", () => { story.classList.remove("is-3d"); canvas.style.display = "none" })
-  listen(canvas, "webglcontextrestored", () => { story.classList.add("is-3d"); canvas.style.display = ""; polish(); stale = true; wake() })
+  listen(canvas, "webglcontextrestored", () => { story.classList.add("is-3d"); canvas.style.display = ""; stale = true; wake() })
 
   const theme = new MutationObserver(setLook); theme.observe(root, { attributes: true, attributeFilter: ["data-theme"] })
   listen(still, "change", wake)
@@ -850,7 +847,7 @@ export async function startTown(story, signal) {
   await renderer.compileAsync(scene, camera)
   for (const n of [0, 2, 4]) { await pause(); pose(n); draw() }
   await pause()
-  place = q = where(); pose(q); draw() // fails here, not later, if this device can't draw it
+  place = q = where(); ready = true; pose(q); draw() // fails here, not later, if this device can't draw it
 
   return () => { theme.disconnect(); sizes.disconnect(); renderer.dispose(); renderer.forceContextLoss(); canvas.remove() }
 }
