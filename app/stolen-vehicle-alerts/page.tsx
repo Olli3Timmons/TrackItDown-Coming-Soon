@@ -72,11 +72,13 @@ export default function StolenVehicleAlertsPage() {
           <div className="page__body">
             <ul>
               <li>Stay where you&rsquo;re safe. Never approach or follow the vehicle, or confront anyone.</li>
-              <li>Send the owner where and when you saw it.</li>
-              <li>Add a photo only if you can take one safely.</li>
+              <li>Send the owner a photo with where and when you saw it, but only if you can take one safely.</li>
               <li>Say if you&rsquo;re not sure it&rsquo;s the one.</li>
             </ul>
-            <p>Turn on anonymous mode and the owner sees your sighting, not who sent it.</p>
+            <p>
+              Choose &ldquo;Hide my name&rdquo; and the owner sees your sighting, not who sent it. See{" "}
+              <Link href="/report-a-sighting">how to report a sighting</Link>.
+            </p>
           </div>
         </section>
         <section className="page__row">

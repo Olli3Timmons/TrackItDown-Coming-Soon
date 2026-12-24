@@ -10,7 +10,7 @@ const features = [
   { title: "Message each other", text: "Owners and spotters can send messages in the app, and you can block anyone who messages you.", Art: ChatArt },
   { title: "Choose your alert area", text: "Pick where you want to hear about stolen vehicles. Its centre is rounded to about a kilometre before it’s stored.", Art: AreaArt },
   { title: "Others see a rough location", text: "Where a vehicle was last seen is shown to about a kilometre, unless you say it was taken from a street or car park.", Art: RoughArt },
-  { title: "Stay anonymous", text: "Turn on anonymous mode and the owner sees your sighting, not who sent it.", Art: AnonArt },
+  { title: "Hide your name", text: "Choose “Hide my name” and the owner sees your sighting, not who sent it.", Art: AnonArt },
 ]
 
 export function FeaturesSection() {

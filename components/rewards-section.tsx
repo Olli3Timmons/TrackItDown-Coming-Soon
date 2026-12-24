@@ -22,7 +22,7 @@ const sides = [
     Art: SpotterArt,
     steps: [
       "Stay where you’re safe. Never approach or follow the vehicle, or confront anyone.",
-      "Send where and when you saw it. Add a photo only if you can take one safely.",
+      "Send a photo with where and when you saw it, but only if you can take one safely.",
       "If the owner offered a reward and credits your sighting, you can be paid from it.",
       "To be paid, you pass identity checks with Stripe, our payment provider.",
     ],

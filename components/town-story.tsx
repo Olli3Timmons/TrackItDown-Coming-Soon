@@ -42,7 +42,7 @@ export function TownStory() {
         </Part>
         <Part>
           <h2>Sightings reach your map</h2>
-          <p className="lead">People send sightings from where they’re safe, and can stay anonymous. You can share the map with the police. Don’t go to the vehicle yourself.</p>
+          <p className="lead">People send sightings from where they’re safe, and can hide their name. You can share the map with the police. Don’t go to the vehicle yourself.</p>
         </Part>
         <Part>
           <figure className="story__note">

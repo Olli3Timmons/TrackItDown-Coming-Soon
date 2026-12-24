@@ -9,7 +9,7 @@ const SAYS = [
   "A parked car. Someone asks: Was the back window broken? The answer: No, it looked fine.",
   "A few small streets. An alert area opens over them, windows light up inside it, and a car in it is marked: Vehicle in your area.",
   "A pin marks a car on a street. The pin and the car go, and a wide area marked About 1 km takes their place.",
-  "A motorbike in a photo. The name of the person who sent it changes to: From: anonymous.",
+  "A motorbike in a photo. The name of the person who sent it changes to: From: a spotter.",
 ]
 
 export async function startFeatures(section, signal) {
@@ -121,7 +121,7 @@ export async function startFeatures(section, signal) {
     }, labels: (p) => [{ text: "About 1 km", dark: true, at: [0.3, 1.2, 0.35], plain: true, show: ramp(p, 0.72, 0.84) }] })
   }
   await pause()
-  /* 4. Stay anonymous: a photo of the motorbike, and a name that turns into "anonymous" */
+  /* 4. Hide your name: a photo of the motorbike, and a name that turns into "a spotter" */
   {
     const g = tile(3.2, 2.3, 0.9), m = new THREE.Group(); g.add(m)
     slabs(g, [[-3.2, 3.2, -2.3, -1.15, [0, 0, 0.9, 0.9]]]); dashes(g, [-2.4, -1.2, 0, 1.2, 2.4].map((x) => [x, 1.7]))
@@ -142,7 +142,7 @@ export async function startFeatures(section, signal) {
     m.scale.setScalar(2.5); m.position.set(0, G, 0.25)
     models.push({ g, see: 5.8, wide: 8.9, aim: [0, 1.05, 0.2], el: 0.26, az: (p) => mix(0.75, 0.28, ease(p * 1.2)), play() {}, labels: (p) => [
       { frame: ramp(p, 0.2, 0.44) },
-      { from: "up", name: ramp(p, 0.56, 0.74), text: "From:", then: "anonymous", dark: true, x: 0.5, y: 0.9, mid: true, show: ramp(p, 0.4, 0.5) },
+      { from: "up", name: ramp(p, 0.56, 0.74), text: "From:", then: "a spotter", dark: true, x: 0.5, y: 0.9, mid: true, show: ramp(p, 0.4, 0.5) },
     ] })
   }
 

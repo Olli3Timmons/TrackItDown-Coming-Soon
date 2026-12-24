@@ -10,7 +10,7 @@ const lists = [
       "Report sightings from where you’re already safely standing or passing.",
       "Photograph the vehicle, not people.",
       "Say if you’re not sure it’s the one.",
-      "Turn on anonymous mode to keep your name off a sighting.",
+      "Choose “Hide my name” to keep your name off a sighting.",
     ],
   },
   {
