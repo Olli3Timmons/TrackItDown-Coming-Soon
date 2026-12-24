@@ -55,8 +55,9 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: js }} />
       </head>
       <body>
-        {/* Light until the visitor chooses; the choice is kept in their browser */}
-        <ThemeProvider attribute="data-theme" defaultTheme="light" enableSystem={false} disableTransitionOnChange>
+        {/* Light until the visitor chooses; the choice is kept in their browser. Not `disableTransitionOnChange`: it restyles
+            the whole page twice on every visit, so the switch in the header does that job when it is pressed */}
+        <ThemeProvider attribute="data-theme" defaultTheme="light" enableSystem={false}>
           <Header />
           {children}
           <Footer />

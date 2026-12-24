@@ -22,10 +22,17 @@ const menu = LAUNCHED ? [MAIN_ACTION, ...links] : links
 export function Header() {
   const bar = useRef<HTMLElement>(null)
   const { resolvedTheme, setTheme } = useTheme()
+  // Every colour changes at once, rather than some fading behind the others
+  const switchTheme = () => {
+    const root = document.documentElement
+    root.classList.add("is-switching")
+    setTheme(resolvedTheme === "dark" ? "light" : "dark")
+    requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove("is-switching")))
+  }
   // In the bar, or on phones in the menu, where there is room for its words. Both faces are rendered and CSS picks one,
   // so the server and the browser always agree.
   const themeSwitch = (
-    <button type="button" className="bar__theme" onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}>
+    <button type="button" className="bar__theme" onClick={switchTheme}>
       <span className="to-dark"><Moon size={20} aria-hidden="true" /><span className="bar__theme-words">Switch to dark mode</span></span>
       <span className="to-light"><Sun size={20} aria-hidden="true" /><span className="bar__theme-words">Switch to light mode</span></span>
     </button>
