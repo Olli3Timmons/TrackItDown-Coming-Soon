@@ -1,6 +1,7 @@
 "use client"
 
 import { useEffect, useRef } from "react"
+import { preload } from "react-dom"
 import { ArrowLeft, ArrowRight } from "lucide-react"
 
 // What a visitor does before the 3D is worth loading
@@ -21,6 +22,9 @@ export function TownStage() {
     const start = async () => {
       if (waiting.signal.aborted) return
       waiting.abort()
+      // Fetched alongside the code that uses them, not after it
+      preload("/town/shapes.bin", { as: "fetch", crossOrigin: "anonymous" })
+      preload("/images/town/studio.webp", { as: "image", crossOrigin: "anonymous" })
       try {
         const { startTown } = await import("@/components/town-scene")
         page.signal.throwIfAborted()

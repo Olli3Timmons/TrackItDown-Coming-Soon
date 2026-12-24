@@ -1,5 +1,6 @@
 import * as THREE from "three"
 import { townKit } from "@/components/town-kit"
+import { loadShapes } from "@/components/town-load"
 
 // The four models in "More in the app" (components/features-section.tsx), drawn one at a time on the section's stage as its
 // words pass. They are made of the same parts as the town at the top of the page. Nothing here may show a feature the app
@@ -25,9 +26,9 @@ export async function startFeatures(section, signal) {
   // The 3D is drawn off screen and copied to the visible canvas, where the labels are written on top
   const gl = document.createElement("canvas"), canvas = document.createElement("canvas"); canvas.setAttribute("role", "img")
   const renderer = new THREE.WebGLRenderer({ canvas: gl, antialias: true, alpha: true })
-  renderer.setPixelRatio(1); renderer.setClearColor(0, 0); renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap; renderer.shadowMap.autoUpdate = false
+  renderer.setPixelRatio(1); renderer.setClearColor(0, 0); renderer.shadowMap.enabled = true; renderer.debug.checkShaderErrors = process.env.NODE_ENV !== "production"; renderer.shadowMap.type = THREE.PCFShadowMap; renderer.shadowMap.autoUpdate = false
   const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(24, 1, 1, 200)
-  const { PI, sin, cos, max, min, hypot, clamp, mix, ease, ramp, rnd, merge, box, flat, rounded, outline, sweep, round, lay, blob, paint, u, town, std, add, kinds, crown, trunk, makeCar } = townKit(renderer, scene)
+  const { PI, sin, cos, max, min, hypot, clamp, mix, ease, ramp, rnd, merge, box, flat, rounded, outline, sweep, round, lay, blob, paint, u, town, std, add, kinds, crown, trunk, makeCar } = townKit(renderer, scene, await loadShapes())
   const G = 0.072, P = 0.13 // heights of the road and of the pavement, as in the town
   await pause()
 
