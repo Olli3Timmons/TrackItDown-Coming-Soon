@@ -41,7 +41,7 @@ export async function startFeatures(section, signal) {
 
   /* ---------- the five models ---------- */
   const WHITE = new THREE.Color("#fff"), T4 = THREE.Matrix4, tint = new THREE.Color(), unlit = new THREE.Color()
-  const { car } = makeCar()
+  const { car } = await makeCar(pause)
   const solid = (geo, name, parent, opts = {}, kind = {}, cast = true) => add(geo, std(name, opts, kind), { cast, parent })
   const soft = [], uSize = { value: new THREE.Vector2(1, 1) }
   // Every model stands on its own small screen, framed like the phone

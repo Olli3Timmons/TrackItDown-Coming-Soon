@@ -119,7 +119,7 @@ a.store:active { transform: translateY(1px); }
 .story canvas:active { cursor: grabbing; }
 .story__stage:has(canvas:focus-visible)::after { content: ""; position: absolute; inset: 4px 4px auto; height: calc(var(--vis) - var(--row) - 8px); outline: 2px solid var(--color-focus); }
 /* The opening as a picture, framed exactly as the 3D frames it, so the change can't be seen */
-.story__still { --h: calc(var(--stage) - var(--row)); --u: min(var(--h), 108.7vw); position: absolute; top: calc((var(--h) - var(--u)) / 2 + max(0px, 380px - var(--h)) * 0.16); left: calc(50% - var(--u) * 0.7151); width: calc(var(--u) * 1.4302); height: var(--u); background: url("/images/town/tall-light.webp") center / 100% 100% no-repeat; }
+.story__still { --h: calc(var(--stage) - var(--row)); --u: min(var(--h), 108.7vw); position: absolute; top: calc((var(--h) - var(--u)) / 2 + max(0px, 380px - var(--h)) * 0.16); left: calc(50% - var(--u) * 0.7151); width: calc(var(--u) * 1.4302); height: var(--u); background: url("/images/town/tall-light.webp") center / 100% 100% no-repeat; transform: translateY(0.4px); }
 [data-theme="dark"] .story__still { background-image: url("/images/town/tall-dark.webp"); }
 .is-3d .story__still { display: none; }
 .story__turn { display: flex; position: absolute; inset: 0 0 auto; height: 52px; padding: 0 var(--gutter); transform: translateY(calc(var(--stage) - 52px)); justify-content: space-between; align-items: center; gap: var(--space-sm); background: var(--color-paper); color: var(--color-muted); font-size: var(--text-sm); white-space: nowrap; pointer-events: none; }
@@ -169,7 +169,7 @@ html:not(.js) .story__turn, .is-flat .story__turn { display: none; }
   .story { display: grid; margin-top: calc(-1 * var(--bar)); padding: 0; --screen: 100vh; --stage: 100vh; --most: 1; --row: 0px; --hold: 62vh; --dwell: 74vh; --top: 19vh; --sx: 0.165; --left: max(var(--gutter), (100vw - var(--container)) / 2 + var(--gutter)); }
   .story__stage, .story__words { grid-area: 1 / 1; }
   .story__stage { z-index: 0; }
-  .story__still { --u: min(var(--screen), 62.5vw); top: calc((var(--screen) - var(--u)) * 0.49); left: calc(50% + 100% * var(--sx) - var(--u) * 1.064); width: calc(var(--u) * 1.6); background-image: url("/images/town/wide-light.webp"); mask-image: linear-gradient(90deg, black 98%, transparent); } /* the mask softens the picture's own right-hand edge */
+  .story__still { --u: min(var(--screen), 62.5vw); top: calc((var(--screen) - var(--u)) * 0.49); left: calc(50% + 100% * var(--sx) - var(--u) * 1.064); width: calc(var(--u) * 1.6); background-image: url("/images/town/wide-light.webp"); mask-image: linear-gradient(90deg, black 98%, transparent); transform: none; } /* the mask softens the picture's own right-hand edge */
   [data-theme="dark"] .story__still { background-image: url("/images/town/wide-dark.webp"); }
   .story__words { z-index: 1; padding-left: var(--left); pointer-events: none; }
   .story__part { scroll-margin-top: calc(var(--top) - var(--space-3xl)); }
