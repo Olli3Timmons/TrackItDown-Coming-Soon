@@ -29,7 +29,7 @@ export function TownStory() {
       <div className="story__words">
         <Part>
           <h1>Stolen vehicle?<br /> Let your area <span className="nowrap">look out.</span></h1>
-          <p className="lead">Report a stolen vehicle in under a minute. People nearby get an alert and send sightings to your map.</p>
+          <p className="lead">Report a stolen car, van or motorbike in under a minute. People nearby get an alert and send sightings to your map.</p>
           <div className="story__get"><StoreButtons first /></div>
         </Part>
         <Part id="how-it-works">

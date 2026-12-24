@@ -342,7 +342,8 @@ main:has(.story) + footer .close { padding-block: var(--section-gap-s); }
 /* Tailwind's reset takes the underline off links and the bullets off lists */
 :is(.page__body, .page__side) a:not([class]) { color: var(--color-ink); text-decoration: underline; text-decoration-thickness: 1px; }
 .page__body strong { color: var(--color-ink); }
-.page__body ul:not([class]) { display: grid; gap: var(--space-xs); max-width: 65ch; margin: 0; padding-left: var(--space-lg); list-style: disc; }
+.page__body :is(ul, ol):not([class]) { display: grid; gap: var(--space-xs); max-width: 65ch; margin: 0; padding-left: var(--space-lg); list-style: disc; }
+.page__body ol:not([class]) { list-style: decimal; }
 .page__links { margin: var(--space-sm) 0 0; padding: 0; list-style: none; }
 .page__links a { display: inline-flex; align-items: center; min-height: 44px; }
 

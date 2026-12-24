@@ -22,7 +22,7 @@ export const metadata: Metadata = {
     default: 'TrackItDown: stolen vehicle alerts near you (UK)',
     template: '%s | Trackitdown',
   },
-  description: 'Report a stolen car, van or bike in under a minute. People nearby get an alert, and their sightings appear on a map you can share with the police.',
+  description: 'Report a stolen car, van or motorbike in under a minute. People nearby get an alert, and their sightings appear on a map you can share with the police.',
   openGraph: {
     title: 'TrackItDown: stolen vehicle? Let your area look out.',
     description: 'Report a stolen vehicle in under a minute. People nearby get an alert and send sightings to your map.',
