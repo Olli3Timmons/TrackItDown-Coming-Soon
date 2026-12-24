@@ -1,5 +1,7 @@
 import * as THREE from "three"
 import { townKit } from "@/components/town-kit"
+import { loadShapes } from "@/components/town-load"
+import { CAR, CARD, CORNER, G, P, SPOT, SX, SZ, THICK, townPlan } from "@/components/town-plan"
 
 // Builds and runs the scene in `story` (components/town-story.tsx), drawing only while something moves. It is made in short
 // steps, so scrolling stays smooth on a phone while it gets ready. `signal` ends it when the visitor leaves the page.
@@ -18,129 +20,58 @@ export async function startTown(story, signal) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, alpha: true })
   view.append(canvas)
   renderer.shadowMap.enabled = true
+  renderer.debug.checkShaderErrors = process.env.NODE_ENV !== "production" // asking holds the page up, and nobody reads the answer
   renderer.shadowMap.type = THREE.PCFShadowMap
   renderer.autoClear = false
   const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(26, 1, 1, 400)
 
-  const kit = townKit(renderer, scene)
-  const { PI, sin, cos, abs, min, max, hypot, clamp, mix, ease, ramp, track, rnd, merge, box, flat, rounded, outline, sweep, round, lay, sheet, blob, paint, u, town, rising, std, add } = kit
-
-  /* ---------- sizes: the glass is the ground, and the top of the screen is north (-z) ---------- */
-  const SX = 7, SZ = 15, CORNER = 1.9 // half the screen's width and length
-  const CAR = { x: -5.0, z: 3.56, turn: 0 }, SPOT = { x: 2.6, z: -8.4 }
-  const bankS = (x) => -2.25 + 0.5 * sin(x * 0.42 + 0.5), bankN = (x) => -5.75 + 0.5 * sin(x * 0.4 + 1.1)
+  const shapes = await loadShapes(); signal.throwIfAborted()
+  const kit = townKit(renderer, scene, shapes)
+  const { PI, sin, cos, abs, min, max, hypot, clamp, mix, ease, ramp, track, sheet, blob, paint, u, town, rising, std, add } = kit
 
   u.uArea.value.set(CAR.x, CAR.z, 0)
   const bank = { south: new THREE.Group(), north: new THREE.Group() }; scene.add(bank.south, bank.north) // the far bank rises out of the glass as one piece
 
-  await pause()
-  /* ---------- the ground, south and north of the river ---------- */
-  const land = (north) => {
-    const s = new THREE.Shape(), d = north ? 1 : -1, bank = north ? bankN : bankS, cy = d * (SZ - CORNER) // the shape's y is -z
-    s.moveTo(-SX, -bank(-SX)); for (let i = 1; i <= 40; i++) { const x = -SX + (i / 40) * 2 * SX; s.lineTo(x, -bank(x)) }
-    s.absarc(SX - CORNER, cy, CORNER, 0, (d * PI) / 2, d < 0); s.absarc(-SX + CORNER, cy, CORNER, (d * PI) / 2, d * PI, d < 0)
-    s.closePath()
-    return lay(s, 0.002, 0.07)
-  }
-  const G = 0.072, P = 0.13 // heights of the road and of the pavement
-  const slab = (x0, x1, z0, z1, r = 0.3) => lay(rounded(x0, -z1, x1, -z0, r), G, P - G)
-  const lawn = (x0, x1, z0, z1, r = 0.12) => lay(rounded(x0, -z1, x1, -z0, r), P + 0.004)
-  const shore = (x0, x1, edge, z) => { const s = new THREE.Shape(); s.moveTo(x0, -z); for (let i = 0; i <= 24; i++) { const x = mix(x0, x1, i / 24); s.lineTo(x, -edge(x)) } s.lineTo(x1, -z); return lay(s, G + 0.004) } // grass down to the water
-  const C = CORNER
-  const ground = {
-    south: {
-      road: [land(false)],
-      slab: [slab(-SX, 1.9, -1.35, 3.0, [0, 0.35, 0.2, 0]), slab(3.3, SX, -1.35, 3.0, [0.35, 0, 0, 0.2]), slab(-SX, 1.9, 5.1, 10.4, [0, 0.35, 0.35, 0]), slab(3.3, SX, 5.1, 10.4, [0.35, 0, 0, 0.35]), slab(-SX, 1.9, 11.7, SZ, [C, 0, 0.35, 0]), slab(3.3, SX, 11.7, SZ, [0, C, 0, 0.35])],
-      grass: [lawn(-SX, 1.55, 5.45, 10.05, [0, 0.8, 0.8, 0]), lawn(-6.75, 1.5, -1.1, 0.55), lawn(3.7, 6.75, -1.1, 0.55), lawn(5.6, 6.8, 5.4, 10.1), lawn(-5.1, 1.5, 13.95, 14.8), shore(-SX, 1.85, bankS, -1.1), shore(3.35, SX, bankS, -1.1)],
-      path: [lay(new THREE.Shape([[-2.7, -5.45], [-2.22, -5.45], [0.3, -10.05], [-0.18, -10.05]].map((p) => new THREE.Vector2(...p))), P + 0.008), flat(8.55, 0.36, -2.72, P + 0.008, 7.75), new THREE.CircleGeometry(1.15, 48).rotateX(-PI / 2).translate(-1.2, P + 0.012, 7.75)],
-      mark: [],
-    },
-    north: {
-      road: [land(true)],
-      slab: [slab(-SX, 1.9, -9.8, -6.75, [0, 0.2, 0.35, 0]), slab(3.3, SX, -9.8, -6.75, [0.2, 0, 0, 0.35]), slab(-SX, 1.9, -SZ, -11.4, [0, 0.35, 0, C]), slab(3.3, SX, -SZ, -11.4, [0.35, 0, C, 0])],
-      grass: [lawn(-6.75, 1.5, -7.55, -6.85), lawn(3.75, 6.8, -9.35, -6.95, 0.3), lawn(-5.1, 1.5, -14.8, -13.75), shore(-SX, 1.85, bankN, -7), shore(3.35, SX, bankN, -7)],
-      path: [], mark: [],
-    },
-  }
-  const dash = (list, x0, x1, z0, z1, step = 0.72) => { const l = hypot(x1 - x0, z1 - z0), n = Math.floor(l / step), along = abs(x1 - x0) > 0.01; for (let i = 0; i < n; i++) { const t = (i + 0.5) / n; list.push(flat(along ? 0.34 : 0.05, along ? 0.05 : 0.34, mix(x0, x1, t), G + 0.006, mix(z0, z1, t))) } }
-  for (const l of [[-7, 1.6, 4.4, 4.4], [3.6, 7, 4.05, 4.05], [-7, 1.6, 11.05, 11.05], [3.6, 7, 11.05, 11.05], [2.6, 2.6, -1.3, 2.6], [2.6, 2.6, 5.4, 10.1], [2.6, 2.6, 12, 14.9]]) dash(ground.south.mark, ...l)
-  for (const l of [[-7, 1.6, -10.6, -10.6], [3.6, 7, -10.6, -10.6], [2.6, 2.6, -9.5, -6.6], [2.6, 2.6, -14.8, -11.7]]) dash(ground.north.mark, ...l)
-  for (let i = 0; i < 5; i++) ground.south.mark.push(flat(0.13, 0.62, 2.06 + i * 0.27, G + 0.006, 5.55)) // a crossing by the park
-  // The parking bay the car leaves empty
-  const bay = [], bx = cos(CAR.turn), bz = -sin(CAR.turn), BL = 2.1, BW = 0.94
-  for (const s of [-1, 1]) {
-    bay.push(flat(BL, 0.045, CAR.x - bz * s * (BW / 2), G + 0.008, CAR.z + bx * s * (BW / 2), CAR.turn))
-    bay.push(flat(0.045, BW + 0.045, CAR.x + bx * s * (BL / 2), G + 0.008, CAR.z + bz * s * (BL / 2), CAR.turn))
-  }
-  add(merge(bay), std("bay", {}, {}), { parent: bank.south })
-  for (const [side, parts] of Object.entries(ground)) for (const [name, list] of Object.entries(parts)) if (list.length) add(merge(list), std(name, {}, { ground: true, north: side === "north", up: { road: "road", slab: "paving" }[name] }), { parent: bank[side] })
-  // The bridge
-  add(box(1.5, 0.1, 4.9, 2.6, 0.12, -4.0), std("road", {}, {}), { parent: bank.north })
-  add(merge([box(0.1, 0.26, 4.6, 1.9, 0.2, -4.0), box(0.1, 0.26, 4.6, 3.3, 0.2, -4.0)]), std("rail", {}, {}), { cast: true, parent: bank.north })
+  /* ---------- the ground and the bridge. Each shape is made in town-shapes.js, and dressed here ---------- */
+  add(shapes.bay, std("bay", {}, {}), { parent: bank.south })
+  for (const side of ["south", "north"]) for (const name of ["road", "slab", "grass", "path", "mark"]) if (shapes[`${side}-${name}`]) add(shapes[`${side}-${name}`], std(name, {}, { ground: true, north: side === "north", up: { road: "road", slab: "paving" }[name] }), { parent: bank[side] })
+  add(shapes.bridge, std("road", {}, {}), { parent: bank.north })
+  add(shapes.rail, std("rail", {}, {}), { cast: true, parent: bank.north })
 
   await pause()
   /* ---------- homes ---------- */
-  const PITCH = 1.04, WHITE = new THREE.Color("#fff"), homes = [] // { x, z, turn, kind }
-  const plans = { south: [], north: [] }, plot = { terrace: [-0.52, 0.52, -0.79, 0.95], semi: [-1.37, 1.37, -0.84, 0.94], chapel: [-0.72, 1.18, -1.06, 1.06] }
-  const row = (kind, n, x, z, dx, dz, turn) => {
-    const [x0, x1, z0, z1] = plot[kind], gap = n > 1 ? 0.04 : 0
-    for (let i = 0; i < n; i++) {
-      homes.push({ kind, x: x + dx * i, z: z + dz * i, turn })
-      plans[z < -5 ? "north" : "south"].push(lay(rounded(x0 + gap, -z1, x1 - gap, -z0, 0.07), P + 0.12).rotateY(turn).translate(x + dx * i, 0, z + dz * i)) // its plot on the map
-    }
-  }
-  row("terrace", 5, -6.2, 1.72, PITCH, 0, 0); row("terrace", 3, -0.8, 1.72, PITCH, 0, 0); row("semi", 1, 5.4, 1.72, 0, 0, 0)
-  row("terrace", 5, 4.72, 5.72, 0, PITCH, -PI / 2)
-  row("terrace", 6, -4.55, 13.15, PITCH, 0, PI); row("semi", 1, 5.05, 13.2, 0, 0, PI)
-  row("terrace", 8, -6.2, -8.55, PITCH, 0, PI); row("chapel", 1, 5.2, -8.2, 0, 0, PI)
-  row("terrace", 6, -4.6, -12.75, PITCH, 0, 0); row("semi", 1, 5.05, -12.9, 0, 0, 0)
-  for (const h of homes) { h.far = hypot(h.x - CAR.x, h.z - CAR.z); h.north = h.z < -5; h.tone = 0.84 + rnd() * 0.26; h.tall = 1.3 + rnd() * 0.08; h.when = rnd() }
-
-  const { kinds } = kit
-  const sets = [], panes = []
+  const WHITE = new THREE.Color("#fff"), { homes, panes, trees } = townPlan()
+  const sets = []
   const castOnly = [0, 1].map(() => new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking })); castOnly[1].onBeforeCompile = rising
-  const many = (geo, mat, n, { cast = true, parent = bank.south } = {}) => {
+  const many = (geo, mat, n, { cast = true, parent = bank.south, tinted = false } = {}) => {
     const m = new THREE.InstancedMesh(geo, mat, n); m.customDepthMaterial = castOnly[0]; m.castShadow = cast; m.receiveShadow = true; m.frustumCulled = false; parent.add(m)
+    if (tinted) m.setColorAt(0, WHITE) // before its program is prepared, or a second one is needed
     return m
   }
   const tint = new THREE.Color(), T4 = THREE.Matrix4
-  // One shape made of `geo` at every home in `list`, for each [geo, list] pair. `tone` shades each home a little differently
-  const estate = (pairs, tone) => {
-    const total = pairs.reduce((n, [geo, list]) => n + geo.attributes.position.count * list.length, 0), [pos, nor, col] = [0, 1, 2].map(() => new Float32Array(total * 3)), far = new Float32Array(total); let o = 0
-    for (const [geo, list] of pairs) for (const h of list) {
-      const p = geo.attributes.position.array, n = geo.attributes.normal.array, c = cos(h.turn), s = sin(h.turn)
-      col.fill(tone?.(h) ?? 1, o, o + p.length); far.fill(h.far, o / 3, (o + p.length) / 3)
+  // One shape made of every home's `part` on one bank. `tone` shades each home a little differently
+  const estate = (north, part, tone) => {
+    const list = homes.filter((h) => h.north === north).sort((a, b) => a.kind.localeCompare(b.kind)), shape = (h) => shapes[`${h.kind}-${part}`], total = (n) => list.reduce((sum, h) => sum + n(shape(h)), 0), points = total((g) => g.attributes.position.count)
+    const [pos, nor, col] = [0, 1, 2].map(() => new Float32Array(points * 3)), far = new Float32Array(points), tri = new Uint32Array(total((g) => (g.index ?? g.attributes.position).count)); let o = 0, t = 0
+    for (const h of list) {
+      const geo = shape(h), p = geo.attributes.position.array, n = geo.attributes.normal.array, c = cos(h.turn), s = sin(h.turn), first = o / 3, corners = (geo.index ?? geo.attributes.position).count
+      for (let i = 0; i < corners; i++) tri[t++] = first + (geo.index ? geo.index.array[i] : i)
+      col.fill(tone?.(h) ?? 1, o, o + p.length); far.fill(h.far, first, first + p.length / 3)
       for (let k = 0; k < p.length; k += 3, o += 3) { pos[o] = p[k] * c + p[k + 2] * s + h.x; pos[o + 1] = p[k + 1] * h.tall + P; pos[o + 2] = p[k + 2] * c - p[k] * s + h.z; nor[o] = n[k] * c + n[k + 2] * s; nor[o + 1] = n[k + 1] / h.tall; nor[o + 2] = n[k + 2] * c - n[k] * s }
     }
-    const g = new THREE.BufferGeometry(); for (const [name, list, size] of [["position", pos, 3], ["normal", nor, 3], ["aFar", far, 1], ...(tone ? [["color", col, 3]] : [])]) g.setAttribute(name, new THREE.BufferAttribute(list, size)); return g
+    const g = new THREE.BufferGeometry(); for (const [name, values, size] of [["position", pos, 3], ["normal", nor, 3], ["aFar", far, 1], ...(tone ? [["color", col, 3]] : [])]) g.setAttribute(name, new THREE.BufferAttribute(values, size)); g.setIndex(new THREE.BufferAttribute(tri, 1)); return g
   }
-  const stock = { false: { walls: [], roof: [], trim: [], doors: [] }, true: { walls: [], roof: [], trim: [], doors: [] } }
-  for (const north of [false, true]) for (const [kind, build] of Object.entries(kinds)) {
-    const list = homes.filter((h) => h.kind === kind && h.north === north)
-    if (!list.length) continue
-    const k = build(), into = stock[north]
-    const frames = k.wins.flatMap(([x, y, z, w, h, t]) => [box(w + 0.07, h + 0.07, 0.03, 0, 0, 0.005), box(w + 0.13, 0.04, 0.08, 0, -h / 2 - 0.045, 0.02), box(0.018, h, 0.012, 0, 0, 0.028), box(w, 0.018, 0.012, 0, 0.02, 0.028)].map((g) => g.rotateY(t).translate(x, y, z)))
-    into.walls.push([merge(k.walls), list]); into.roof.push([merge(k.roof), list]); into.trim.push([merge([...k.trim, ...frames]), list]); into.doors.push([merge(k.doors), list])
-    list.forEach((h) => {
-      for (const [x, y, z, w, hh, t] of k.wins) panes.push({ home: h, at: new T4().makeRotationY(t).setPosition(x + sin(t) * 0.022, y, z + cos(t) * 0.022).multiply(new T4().makeScale(w, hh, 1)), pick: rnd(), front: abs(t) < 3, size: [w, y, x, z] })
-    })
-  }
+  for (const p of panes) { const [x, y, z, w, h, t] = p.window; p.at = new T4().makeRotationY(t).setPosition(x + sin(t) * 0.022, y, z + cos(t) * 0.022).multiply(new T4().makeScale(w, h, 1)) }
   for (const north of [false, true]) {
-    const { walls, roof, trim, doors } = stock[north], opt = { north, wall: true, rise: true }, parent = bank[north ? "north" : "south"]
-    for (const [geo, mat, cast] of [[estate(walls, (h) => h.tone), std("wall", { vertexColors: true }, { ...opt, up: "brick" }), true], [estate(roof, (h) => 0.86 + h.when * 0.3), std("roof", { vertexColors: true }, { ...opt, up: "slate" }), true], [estate(trim), std("trim", {}, opt), !north], [estate(doors), std("door", { roughness: 0.5 }, opt), false]]) {
+    const opt = { north, wall: true, rise: true }, parent = bank[north ? "north" : "south"]
+    for (const [geo, mat, cast] of [[estate(north, "walls", (h) => h.tone), std("wall", { vertexColors: true }, { ...opt, up: "brick" }), true], [estate(north, "roof", (h) => 0.86 + h.when * 0.3), std("roof", { vertexColors: true }, { ...opt, up: "slate" }), true], [estate(north, "trim"), std("trim", {}, opt), !north], [estate(north, "doors"), std("door", { roughness: 0.5 }, opt), false]]) {
       const m = add(geo, mat, { cast, parent }); m.customDepthMaterial = castOnly[1]; sets.push(m)
     }
   }
-  // Lights in just over half the homes, so "a few windows" is what you see
-  for (const h of homes) {
-    const mine = panes.filter((p) => p.home === h), n = h.when < 0.85 ? 1 + (h.when < 0.45) : 0
-    for (const side of [true, false]) mine.filter((p) => p.front === side).sort((a, b) => a.pick - b.pick).slice(0, n && n + (side && h.z === 1.72)).forEach((p) => { p.lit = true })
-    for (const p of mine) p.early = p.lit && p.pick < 0.2
-  }
-  const glassSets = [false, true].map((north) => { const list = panes.filter((p) => p.home.north === north); return { list, mesh: many(new THREE.PlaneGeometry(1, 1), town(new THREE.MeshBasicMaterial({ toneMapped: false }), { north, pane: true }), list.length, { cast: false, parent: bank[north ? "north" : "south"] }) } })
-  const planMats = Object.entries(plans).map(([side, list]) => add(merge(list), std("plan", { transparent: true, depthWrite: false }, {}), { parent: bank[side] }).material)
+  const glassSets = [false, true].map((north) => { const list = panes.filter((p) => p.home.north === north); return { list, mesh: many(new THREE.PlaneGeometry(1, 1), town(new THREE.MeshBasicMaterial({ toneMapped: false }), { north, pane: true }), list.length, { cast: false, tinted: true, parent: bank[north ? "north" : "south"] }) } })
+  const planMats = ["south", "north"].map((side) => add(shapes[`${side}-plan`], std("plan", { transparent: true, depthWrite: false }, {}), { parent: bank[side] }).material)
   // The river's own shade on the map
-  const water = add(lay(rounded(-SX, -SZ, SX, SZ, CORNER), 0.012), town(new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false, toneMapped: false })), { receive: false, parent: bank.south })
+  const water = add(shapes.water, town(new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false, toneMapped: false })), { receive: false, parent: bank.south })
 
   // Light from each lit front window falls softly on the pavement, and stops at the kerb
   const spills = homes.filter((h) => h.far < 11.6 && hypot(h.x + sin(h.turn) * 1.1 - CAR.x, h.z + cos(h.turn) * 1.1 - CAR.z) > 1.5).map((h) => panes.filter((p) => p.home === h && p.lit && p.front).sort((a, b) => a.size[1] - b.size[1])[0]).filter(Boolean)
@@ -149,25 +80,21 @@ export async function startTown(story, signal) {
     g.beginPath(); g.moveTo(w * 0.34 - 999, -30); g.lineTo(w * 0.2 - 999, h); g.lineTo(w * 0.8 - 999, h); g.lineTo(w * 0.66 - 999, -30); g.fill(); g.shadowColor = "transparent"
     const f = g.createLinearGradient(0, 0, 0, h); f.addColorStop(0, "rgba(0,0,0,0)"); f.addColorStop(0.9, "#000"); g.fillStyle = f; g.fillRect(0, 0, w, h)
   })
-  const spill = many(new THREE.PlaneGeometry(1, 1).rotateX(-PI / 2).translate(0, 0, 0.5), new THREE.MeshBasicMaterial({ map: pool, transparent: true, depthWrite: false, toneMapped: false, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor, blendSrcAlpha: THREE.ZeroFactor, blendDstAlpha: THREE.OneFactor }), spills.length, { cast: false }); spill.receiveShadow = false; spill.renderOrder = 2
+  const spill = many(new THREE.PlaneGeometry(1, 1).rotateX(-PI / 2).translate(0, 0, 0.5), new THREE.MeshBasicMaterial({ map: pool, transparent: true, depthWrite: false, toneMapped: false, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor, blendSrcAlpha: THREE.ZeroFactor, blendDstAlpha: THREE.OneFactor }), spills.length, { cast: false, tinted: true }); spill.receiveShadow = false; spill.renderOrder = 2
   for (const p of spills) { const z0 = p.size[3] + (p.size[1] < 0.8 ? 0.02 : 0.2); p.pool = new T4().makeScale(p.size[0] * 2.6, 1, (1.9 - z0) * (0.85 + p.pick * 0.3)).setPosition(p.size[2], 0.014, z0) }
 
   await pause()
   /* ---------- trees, garden walls, lamps ---------- */
-  const trees = [[-0.2, 5.95, 0.95], [0.75, 6.6, 0.75], [1.1, 9.2, 1.05], [-0.9, 9.6, 0.7], [-2.7, 9.55, 1.0], [-3.9, 9.8, 0.72], [-5.6, 9.2, 1.15], [-6.45, 9.75, 0.8], [-6.5, 8.35, 0.75], [-3.3, 6.35, 0.7],
-    [-6.2, -0.1, 0.8], [-4.6, 0.25, 0.6], [-3.2, -0.15, 0.85], [-1.4, 0.1, 0.7], [0.3, -0.1, 0.9], [1.2, 0.5, 0.6], [4.1, -0.1, 0.8], [6.3, 0.1, 0.9], [6.45, 5.9, 0.85], [6.55, 7.5, 1.05], [6.5, 9.4, 0.8], [-1.5, 14.45, 0.6], [0.9, 14.4, 0.7],
-    [-6, -7.15, 0.75], [-3.7, -7.2, 0.6], [-1.6, -7.15, 0.8], [0.7, -7.2, 0.65], [6.4, -9.1, 0.7], [6.4, -7.3, 0.85], [4, -9.2, 0.6], [-3.6, -14.3, 0.7], [-1, -14.25, 0.8], [1, -14.3, 0.6]].map(([x, z, s]) => ({ x, z, s, far: hypot(x - CAR.x, z - CAR.z), north: z < -5, front: z > 5.5 && x < -1 }))
-  for (const side of ["south", "north"]) planMats.push(add(merge(trees.filter((t) => t.north === (side === "north")).map((t) => new THREE.CircleGeometry(0.42 * t.s, 28).rotateX(-PI / 2).translate(t.x, P + 0.1, t.z))), std("planTree", { transparent: true, depthWrite: false }, {}), { parent: bank[side] }).material) // round trees on the map
+  for (const side of ["south", "north"]) planMats.push(add(shapes[`${side}-planTree`], std("planTree", { transparent: true, depthWrite: false }, {}), { parent: bank[side] }).material) // round trees on the map
   const { crown, trunk } = kit
   const woods = [false, true].map((north) => { const list = trees.filter((t) => t.north === north), at = { parent: bank[north ? "north" : "south"] }; return { list, meshes: [many(crown, std("leaf", {}, { north, wall: true }), list.length, at), many(trunk, std("trunk", {}, { north }), list.length, at)] } })
   // Low walls in front of the homes with a gap at each door, and street lamps
   const fences = [false, true].map((north) => {
     const f = new THREE.Group(); f.position.y = P; bank[north ? "north" : "south"].add(f)
-    add(merge(homes.filter((h) => h.north === north && h.kind === "terrace").flatMap((h) => [box(0.72, 0.13, 0.05, -0.16, 0.065, 1.04), box(0.05, 0.13, 0.3, -0.5, 0.065, 0.9), box(0.07, 0.17, 0.07, 0.17, 0.085, 1.04), box(0.07, 0.17, 0.07, 0.4, 0.085, 1.04), box(0.13, 0.13, 0.05, 0.45, 0.065, 1.04)].map((b) => b.rotateY(h.turn).translate(h.x, 0, h.z)))), std("fence", {}, { north }), { cast: true, parent: f })
-    // [x, z, which way its arm reaches]
-    const posts = north ? [[-2.4, -9.95, -1], [1.0, -11.25, 1], [3.55, -9.95, -1]] : [[-2.55, 2.85, 1], [1.65, 2.85, 1], [0.2, 5.25, -1], [-3.8, 11.85, -1], [0.6, 11.85, -1]]
-    add(merge(posts.flatMap(([x, z, s]) => [new THREE.CylinderGeometry(0.018, 0.026, 1.5, 8).translate(x, 0.75, z), box(0.04, 0.03, 0.34, x, 1.5, z + s * 0.15)])), std("post", {}, { north }), { cast: true, parent: f })
-    add(merge(posts.map(([x, z, s]) => box(0.07, 0.03, 0.18, x, 1.475, z + s * 0.24))), std("lamp", {}, { north }), { parent: f })
+    const side = north ? "north" : "south"
+    add(shapes[`${side}-fence`], std("fence", {}, { north }), { cast: true, parent: f })
+    add(shapes[`${side}-post`], std("post", {}, { north }), { cast: true, parent: f })
+    add(shapes[`${side}-lamp`], std("lamp", {}, { north }), { parent: f })
     return f
   })
 
@@ -187,21 +114,17 @@ export async function startTown(story, signal) {
 
   await pause()
   /* ---------- the phone ---------- */
-  const THICK = 1.5, EDGE = SX + 0.44
-  // The frame: a flat lip round the glass, a bright cut edge, then a softly rounded side
-  const rim = [[0.25, 0.045, 0, 1], [0.17, 0.045, 0, 1, true], [0.17, 0.045, 0.7, 0.7], [0.13, 0.005, 0.7, 0.7, true], ...round(0.005, -THICK, 0.3, 10).map(([i, ...p], k) => [k < 11 ? i * 0.43 : i, ...p])]
-  add(sweep(outline(EDGE, SZ + 0.44, 2.34, 28), rim).rotateX(-PI / 2), std("metal", { roughness: 0.24, metalness: 1 }))
-  add(lay(rounded(-SX - 0.14, -SZ - 0.14, SX + 0.14, SZ + 0.14, 2.04), -THICK, 0.02), std("back", { roughness: 0.35 }))
-  const key = (len, z) => sweep(outline(len / 2, 0.21, 0.2, 8), round(0.09, -0.1, 0.06, 4), true).rotateY(PI / 2).translate(EDGE, -0.72, z)
-  add(merge([key(2.5, -5), key(1.5, -1.8)]), std("metal", { roughness: 0.24, metalness: 1 }))
-  add(merge([[EDGE, 11], [-EDGE, 11], [EDGE, -11], [-EDGE, -11]].map(([x, z]) => box(0.02, THICK - 0.84, 0.16, x, -0.72, z))), std("band", { roughness: 0.6 })) // antenna breaks
-  add(lay(rounded(-SX - 0.26, -SZ - 0.26, SX + 0.26, SZ + 0.26, 2.12), 0), std("glass", { roughness: 0.5 }, { glass: true }), { receive: false })
+  add(shapes.frame, std("metal", { roughness: 0.24, metalness: 1 }))
+  add(shapes.back, std("back", { roughness: 0.35 }))
+  add(shapes.keys, std("metal", { roughness: 0.24, metalness: 1 }))
+  add(shapes.bands, std("band", { roughness: 0.6 }))
+  add(shapes.glass, std("glass", { roughness: 0.5 }, { glass: true }), { receive: false })
   const hole = add(new THREE.CircleGeometry(0.27, 32).rotateX(-PI / 2).translate(0, 0, -SZ + 0.85), new THREE.MeshBasicMaterial({ color: 0 }), { receive: false })
   // Its back: the mark and two lenses
   const logo = (g, x, y, s) => { g.save(); g.translate(x, y); g.scale(s / 640, s / 640); g.translate(-205, -173); g.fillStyle = "#fff"; for (const r of [[237, 218, 550, 166], [429, 218, 166, 550]]) { g.beginPath(); g.roundRect(...r, 83); g.fill() } g.beginPath(); g.arc(736, 691, 77, 0, 7); g.fill(); g.restore() }
   const show = (w, h, tex) => new THREE.Mesh(new THREE.PlaneGeometry(w, h).rotateX(-PI / 2), new THREE.MeshBasicMaterial({ map: tex, transparent: true, toneMapped: false }))
   const mark = show(3.2, 3.2, sheet(256, 256, (g) => logo(g, 0, 0, 256))); mark.rotation.z = PI; mark.position.set(0, -THICK - 0.02, -4); scene.add(mark)
-  const eyes = add(merge([0, 3].map((z) => new THREE.CylinderGeometry(1.05, 1.05, 0.35, 44).translate(4.6, -THICK - 0.15, -12.4 + z))), std("lens", { roughness: 0.15 }))
+  const eyes = add(shapes.eyes, std("lens", { roughness: 0.15 }))
   // Its soft shadow on the table. It dies away before the picture's lower edge, so that edge never shows
   const table = add(new THREE.PlaneGeometry(23, 39).rotateX(-PI / 2).translate(1.1, -THICK - 0.5, 0.7), new THREE.MeshBasicMaterial({ map: blob(416, 672, 40, 70), transparent: true, depthWrite: false }), { receive: false })
   const uBase = { value: new THREE.Vector2() } // where that edge is, and how far above it the shadow is full
@@ -212,7 +135,7 @@ export async function startTown(story, signal) {
   const TILT = 0.4
   const clock = show(8, 2.88, sheet(1000, 360, (g, w) => { g.textAlign = "center"; g.fillStyle = "#fff"; g.font = `600 370px ${F}`; g.letterSpacing = "-10px"; g.fillText("22:06", w / 2, 310) }))
   clock.renderOrder = 3; clock.rotation.x = TILT; clock.position.set(0, 0.03 + sin(TILT) * 1.1, -11.5); scene.add(clock)
-  const NW = 11.9, NH = 4.9
+  const { w: NW, h: NH } = CARD
   const cardFace = sheet(1190, 490, (g, w, h) => {
     g.beginPath(); g.roundRect(0, 0, w, h, 62); g.fillStyle = "#f7f7f7"; g.fill()
     g.beginPath(); g.roundRect(58, 46, 78, 78, 18); g.fillStyle = "#151515"; g.fill(); logo(g, 76, 64, 42)
@@ -224,7 +147,7 @@ export async function startTown(story, signal) {
   })
   const card = new THREE.Group(); card.rotation.x = TILT - PI / 2; scene.add(card)
   card.add(
-    new THREE.Mesh(new THREE.ExtrudeGeometry(rounded(-NW / 2, 0, NW / 2, NH, 0.62), { depth: 0.12, bevelEnabled: true, bevelSize: 0.05, bevelThickness: 0.05, bevelSegments: 3, curveSegments: 16 }).translate(0, 0, -0.18), new THREE.MeshStandardMaterial({ color: "#cfcfcf", roughness: 0.6 })),
+    new THREE.Mesh(shapes.card, new THREE.MeshStandardMaterial({ color: "#cfcfcf", roughness: 0.6 })),
     Object.assign(new THREE.Mesh(new THREE.PlaneGeometry(NW, NH).translate(0, NH / 2, 0.005), new THREE.MeshBasicMaterial({ map: cardFace, transparent: true, toneMapped: false })), { renderOrder: 4 }),
   )
 
@@ -608,8 +531,16 @@ export async function startTown(story, signal) {
   setLook(); measure()
   // Gets every scene ready before any is shown, so nothing stutters on the first scroll
   await pause()
+  // Shadows, the lens and the pins too: a program first met while drawing stops the page until it is ready
+  const casters = new THREE.Scene(), plain = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking })
+  scene.traverse((o) => {
+    if (!o.castShadow || !o.isMesh) return
+    const m = o.clone(false); m.material = o.customDepthMaterial ??= plain; m.material.side = o.material.side === THREE.DoubleSide ? THREE.DoubleSide : THREE.BackSide; casters.add(m)
+  })
   renderer.setRenderTarget(film)
-  await renderer.compileAsync(scene, camera)
+  const programs = [renderer.compileAsync(scene, camera), renderer.compileAsync(casters, camera, scene)]
+  renderer.setRenderTarget(null)
+  await Promise.all([...programs, renderer.compileAsync(lensScene, lensCam), renderer.compileAsync(pins, camera)])
   for (const n of [0, 2, 4]) { await pause(); pose(n); draw() }
   await pause()
   place = q = where(); pose(q); draw() // fails here, not later, if this device can't draw it

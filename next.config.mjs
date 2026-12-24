@@ -19,6 +19,8 @@ const nextConfig = {
         source: "/.well-known/apple-app-site-association",
         headers: [{ key: "Content-Type", value: "application/json" }],
       },
+      // Pictures stay in the visitor's browser for a day, then are checked again. The default checks each one on every visit
+      { source: "/images/:path*", headers: [{ key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" }] },
       // Security headers on every page and file except /.well-known (the app's files keep their own headers).
       // The site loads nothing from other companies, so the policy only allows its own address. 'unsafe-inline' is
       // needed for the scripts and styles Next.js writes into each page. Production only: dev mode needs eval.

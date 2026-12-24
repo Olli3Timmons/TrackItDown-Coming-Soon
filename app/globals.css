@@ -77,6 +77,7 @@ html { scroll-behavior: smooth; }
 .bar__theme-words { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .bar__menu .bar__theme { display: none; }
 .bar__menu { display: none; position: relative; }
+.bar__menu:not(:has(summary)) { visibility: hidden; } /* on a slow connection its button arrives a moment later, and browsers show the word "Details" until then */
 .bar__menu summary { display: grid; place-items: center; width: 44px; height: 44px; border-radius: var(--radius-pill); cursor: pointer; list-style: none; }
 .bar__menu summary::-webkit-details-marker { display: none; }
 .bar__menu nav { position: absolute; right: 0; top: calc(100% + var(--space-xs)); display: grid; min-width: 200px; padding: var(--space-xs); border-radius: var(--radius-card); background: var(--color-paper-2); box-shadow: var(--shadow-lift); }
