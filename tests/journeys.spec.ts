@@ -151,7 +151,6 @@ test.describe("the 3D town on the home page", () => {
     test("the whole story can be read", async ({ page }) => {
       await page.goto("/")
       await expect(page.locator(".story__still")).toBeVisible()
-      await expect(page.locator(".story__turn")).toBeHidden()
       for (const name of [...STEPS, ...MORE]) await expect(page.getByRole("heading", { name })).toBeVisible()
     })
   })

@@ -8,14 +8,13 @@ import { CAR, CARD, CORNER, G, P, SPOT, SX, SZ, THICK, townPlan } from "@/compon
 // steps, so scrolling stays smooth on a phone while it gets ready. `signal` ends it when the visitor leaves the page.
 export async function startTown(story, signal, waited) {
   const at$ = (name) => story.querySelector(name)
-  const view = at$(".story__view"), stage = at$(".story__stage"), root = document.documentElement
+  const view = at$(".story__view"), root = document.documentElement
   const listen = (target, type, run, options) => target.addEventListener(type, run, { ...options, signal })
   const pace = pacer(signal, waited)
   const F = getComputedStyle(document.body).fontFamily
   await Promise.all([600, 500, 400].map((w) => document.fonts.load(`${w} 20px ${F}`))).catch(() => {})
   signal.throwIfAborted(); await pace()
   const canvas = document.createElement("canvas")
-  canvas.tabIndex = 0
   canvas.setAttribute("role", "img")
   const wideScreen = matchMedia("(min-width: 60rem) and (min-aspect-ratio: 6/5), (min-width: 35rem) and (max-height: 34rem) and (min-aspect-ratio: 3/2)") // the same as in the styles
   view.append(canvas)
@@ -132,11 +131,8 @@ export async function startTown(story, signal, waited) {
   add(shapes.bands, std("band", { roughness: 0.6 }))
   add(shapes.glass, std("glass", { roughness: 0.5 }, { glass: true }), { receive: false })
   const hole = add(new THREE.CircleGeometry(0.27, 32).rotateX(-PI / 2).translate(0, 0, -SZ + 0.85), new THREE.MeshBasicMaterial({ color: 0 }), { receive: false })
-  // Its back: the mark and two lenses
   const logo = (g, x, y, s) => { g.save(); g.translate(x, y); g.scale(s / 640, s / 640); g.translate(-205, -173); g.fillStyle = "#fff"; for (const r of [[237, 218, 550, 166], [429, 218, 166, 550]]) { g.beginPath(); g.roundRect(...r, 83); g.fill() } g.beginPath(); g.arc(736, 691, 77, 0, 7); g.fill(); g.restore() }
   const show = (w, h, tex) => new THREE.Mesh(new THREE.PlaneGeometry(w, h).rotateX(-PI / 2), new THREE.MeshBasicMaterial({ map: tex, transparent: true, toneMapped: false }))
-  const mark = show(3.2, 3.2, sheet(256, 256, (g) => logo(g, 0, 0, 256))); mark.rotation.z = PI; mark.position.set(0, -THICK - 0.02, -4); scene.add(mark)
-  const eyes = add(shapes.eyes, std("lens", { roughness: 0.15 }))
   // Its soft shadow on the table. It dies away before the picture's lower edge, so that edge never shows
   const table = add(new THREE.PlaneGeometry(23, 39).rotateX(-PI / 2).translate(1.1, -THICK - 0.5, 0.7), new THREE.MeshBasicMaterial({ map: blob(416, 672, 40, 70), transparent: true, depthWrite: false }), { receive: false })
   const uBase = { value: new THREE.Vector2() } // where that edge is, and how far above it the shadow is full
@@ -189,7 +185,7 @@ export async function startTown(story, signal, waited) {
   // fifth of the brightness, so SHINE puts it back.
   const SHINE = 5, shine = await new THREE.TextureLoader().loadAsync("/images/town/studio.webp")
   shine.mapping = THREE.CubeUVReflectionMapping; shine.colorSpace = THREE.SRGBColorSpace; shine.generateMipmaps = false; shine.minFilter = THREE.LinearFilter
-  for (const n of ["metal", "back", "car", "rim", "lens"]) for (const m of paint[n]) m.envMap = shine
+  for (const n of ["metal", "back", "car", "rim"]) for (const m of paint[n]) m.envMap = shine
 
   await pace()
   /* ---------- lens: a shallow focus, like a photograph of a small model ---------- */
@@ -261,8 +257,8 @@ export async function startTown(story, signal, waited) {
 
   /* ---------- light and dark. It is evening on the phone in both, so the lit windows and the white car stand out ---------- */
   const looks = {
-    light: { road: "#7c7c7c", slab: "#d4d4d4", grass: "#959595", path: "#dadada", mark: "#e0e0e0", bay: "#ffffff", trim: "#f2f2f2", wall: "#e2e2e2", roof: "#4a4a4a", door: "#2b2b2b", leaf: "#565656", trunk: "#3a3a3a", post: "#2a2a2a", lamp: "#ffffff", car: "#c8c8c8", tyre: "#101010", rim: "#c8c8c8", metal: "#b4b4b4", back: "#1c1c1c", glass: "#060606", lens: "#050505", off: "#2e2e2e", spill: 0.8, lift: 0.38, dim: 1.2, dusk: 0.86, dry: 0.55, hemi: 1.35, sun: 2.7, env: 0.75, table: 0.3, rail: "#ececec", fence: "#d8d8d8", plan: "#a4a4a4", planTree: "#b4b4b4", band: "#3c3c3c", ring: "#151515", map: { road: "#ffffff", slab: "#ececec", grass: "#d8d8d8", path: "#f6f6f6", building: "#bcbcbc", tree: "#c0c0c0", bay: "#5f5f5f", water: "#9a9a9a", tint: 0.84 } },
-    dark: { road: "#343434", slab: "#7a7a7a", grass: "#4c4c4c", path: "#8a8a8a", mark: "#a8a8a8", bay: "#f4f4f4", trim: "#cfcfcf", wall: "#a3a3a3", roof: "#2a2a2a", door: "#151515", leaf: "#3e3e3e", trunk: "#1c1c1c", post: "#101010", lamp: "#ffffff", car: "#dedede", tyre: "#080808", rim: "#b0b0b0", metal: "#a0a0a0", back: "#1a1a1a", glass: "#030303", lens: "#050505", off: "#161616", spill: 0.4, lift: 1.5, dim: 0.4, dusk: 0.62, dry: 0.7, hemi: 0.95, sun: 3.1, env: 0.7, table: 0.6, rail: "#b4b4b4", fence: "#8e8e8e", plan: "#6a6a6a", planTree: "#454545", band: "#3a3a3a", ring: "#ffffff", map: { road: "#666666", slab: "#1e1e1e", grass: "#2a2a2a", path: "#565656", building: "#434343", tree: "#393939", bay: "#c8c8c8", water: "#0a0a0a", tint: 1.3 } },
+    light: { road: "#7c7c7c", slab: "#d4d4d4", grass: "#959595", path: "#dadada", mark: "#e0e0e0", bay: "#ffffff", trim: "#f2f2f2", wall: "#e2e2e2", roof: "#4a4a4a", door: "#2b2b2b", leaf: "#565656", trunk: "#3a3a3a", post: "#2a2a2a", lamp: "#ffffff", car: "#c8c8c8", tyre: "#101010", rim: "#c8c8c8", metal: "#b4b4b4", back: "#1c1c1c", glass: "#060606", off: "#2e2e2e", spill: 0.8, lift: 0.38, dim: 1.2, dusk: 0.86, dry: 0.55, hemi: 1.35, sun: 2.7, env: 0.75, table: 0.3, rail: "#ececec", fence: "#d8d8d8", plan: "#a4a4a4", planTree: "#b4b4b4", band: "#3c3c3c", ring: "#151515", map: { road: "#ffffff", slab: "#ececec", grass: "#d8d8d8", path: "#f6f6f6", building: "#bcbcbc", tree: "#c0c0c0", bay: "#5f5f5f", water: "#9a9a9a", tint: 0.84 } },
+    dark: { road: "#343434", slab: "#7a7a7a", grass: "#4c4c4c", path: "#8a8a8a", mark: "#a8a8a8", bay: "#f4f4f4", trim: "#cfcfcf", wall: "#a3a3a3", roof: "#2a2a2a", door: "#151515", leaf: "#3e3e3e", trunk: "#1c1c1c", post: "#101010", lamp: "#ffffff", car: "#dedede", tyre: "#080808", rim: "#b0b0b0", metal: "#a0a0a0", back: "#1a1a1a", glass: "#030303", off: "#161616", spill: 0.4, lift: 1.5, dim: 0.4, dusk: 0.62, dry: 0.7, hemi: 0.95, sun: 3.1, env: 0.7, table: 0.6, rail: "#b4b4b4", fence: "#8e8e8e", plan: "#6a6a6a", planTree: "#454545", band: "#3a3a3a", ring: "#ffffff", map: { road: "#666666", slab: "#1e1e1e", grass: "#2a2a2a", path: "#565656", building: "#434343", tree: "#393939", bay: "#c8c8c8", water: "#0a0a0a", tint: 1.3 } },
   }
   const planOf = { planTree: "tree", mark: "road", rail: "road", fence: "slab", post: "slab", lamp: "slab", leaf: "grass", trunk: "grass", glass: "water" } // anything else that isn't ground is part of a building
   const unlit = new THREE.Color(), ringMap = new THREE.Color()
@@ -303,17 +299,13 @@ export async function startTown(story, signal, waited) {
   }
   // What the lens is focused on: the alert, the car, the town, the street it went from
   const focus = { x: [[0, 0], [0.5, CAR.x], [1, CAR.x], [2, -1]], z: [[0, -3.5], [0.5, CAR.z], [2, 1], [4, -2]] }
-  const spin = { a: 0, v: 0, rest: 0, tilt: 0, held: false }
   const M = new T4(), v3 = new THREE.Vector3(), up = new THREE.Vector3(), right = new THREE.Vector3(), base = new THREE.Vector3(), aim = new THREE.Vector3(), LONG = new THREE.Vector3(0, 0, 1)
-  let W = 1, H = 1, strip = 0, lowEdge = [[0, 1]], lastVis = 0, ratio = 1, lastUp = -1, lastPop = "", lastGlow = "", lastCast = ""
+  let W = 1, H = 1, lowEdge = [[0, 1]], lastVis = 0, ratio = 1, lastUp = -1, lastPop = "", lastGlow = "", lastCast = ""
 
-  // On phones the picture's lower edge and the row of buttons move together. They are set directly, because a CSS variable on
-  // the stage would restyle everything in it on every frame
+  // On phones the picture's lower edge moves. It is set directly, because a CSS variable on the stage would restyle everything
+  // in it on every frame
   function showTo(y) {
-    const wide = wideScreen.matches || !y
-    view.style.clipPath = wide ? "" : `inset(0 0 calc(100% - ${y - 1}px) 0)`
-    turnBox.style.transform = wide ? "" : `translateY(${y - (strip || 56)}px)`
-    if (document.activeElement === canvas) stage.style.setProperty("--vis", `${y}px`) // for its focus outline
+    view.style.clipPath = wideScreen.matches || !y ? "" : `inset(0 0 calc(100% - ${y - 1}px) 0)`
   }
 
   const standing = [...sets, ...fences, ...glassSets.map((s) => s.mesh), ...woods.flatMap((w) => w.meshes)] // hidden once the map lies flat
@@ -370,14 +362,10 @@ export async function startTown(story, signal, waited) {
 
     /* camera */
     const wide = wideScreen.matches, s = shots[wide ? "wide" : "tall"]
-    const facingYou = ramp(q, 2.45, 2.75) * (1 - ramp(q, 3.2, 3.5)) + ramp(q, 4.45, 4.75) // then your turning goes round the phone's long side
-    // Turning it anywhere else also steps back to show the whole phone, clear of the words
-    const az = track(q, s.az) + spin.a * (1 - facingYou), long = abs(sin(az)) // how far it lies along the window
-    const back = ease((1 - cos(spin.a)) / 0.134) * (1 - facingYou), whole = { tx: 0, ty: 0, tz: 0, see: wide ? 35 + 10 * long : 29, sx: wide ? 0.44 - 0.08 * long : 0, sy: 0, open: 8 }
-    const at = (n) => n in whole ? mix(track(q, s[n]), whole[n], back) : track(q, s[n])
-    const el = clamp(at("el") + spin.tilt * (1 - facingYou), 0.1, PI / 2), roll = at("roll") - spin.a * facingYou
-    const vis = wide ? H + strip : track(q, lowEdge), Hv = vis - strip // on phones the picture's lower edge moves, so the camera frames only what shows
-    if (vis !== lastVis) { lastVis = vis; if (ready && canvas.style.display !== "none") showTo(vis) }
+    const facingYou = ramp(q, 2.45, 2.75) * (1 - ramp(q, 3.2, 3.5)) + ramp(q, 4.45, 4.75)
+    const at = (n) => track(q, s[n]), az = at("az"), el = min(at("el"), PI / 2), roll = at("roll")
+    const Hv = wide ? H : track(q, lowEdge) // on phones the picture's lower edge moves, so the camera frames only what shows
+    if (Hv !== lastVis) { lastVis = Hv; if (ready && canvas.style.display !== "none") showTo(Hv) }
     camera.fov = at("fov"); camera.aspect = W / Hv; camera.updateProjectionMatrix()
     const half = Math.tan((camera.fov * PI) / 360), see = at("see") * max(1, (wide ? 1.6 : mix(mix(0.92, 0.74, ramp(q, 1.4, 2)), 0.56, facingYou)) / camera.aspect), dist = see / 2 / half
     aim.set(at("tx"), at("ty"), at("tz"))
@@ -386,32 +374,32 @@ export async function startTown(story, signal, waited) {
     for (const v of [camera.position, aim]) { v.y += THICK / 2; v.applyAxisAngle(LONG, -roll); v.y -= THICK / 2 }
     camera.up.applyAxisAngle(LONG, -roll)
     camera.lookAt(aim); camera.near = max(0.5, dist - 45); camera.far = dist + 60; camera.updateProjectionMatrix()
-    camera.projectionMatrix.elements[8] = -at("sx") - (wide ? max(0, 1.6 - camera.aspect) * 0.3 * ramp(q, 0.2, 0.44) * (1 - ramp(q, 1, 1.6)) * (1 - back) + (H < 545 ? 0.1 * (1 - facingYou) : 0) : 0); // a squarer window needs the street a little further from the words, and so do a sideways phone's wider words
+    camera.projectionMatrix.elements[8] = -at("sx") - (wide ? max(0, 1.6 - camera.aspect) * 0.3 * ramp(q, 0.2, 0.44) * (1 - ramp(q, 1, 1.6)) + (H < 545 ? 0.1 * (1 - facingYou) : 0) : 0); // a squarer window needs the street a little further from the words, and so do a sideways phone's wider words
     camera.projectionMatrix.elements[9] = -at("sy") + (wide ? 0 : (max(0, 380 - Hv) / Hv) * 0.32 * (1 - ramp(q, 0, 0.5)))
     const e = camera.projectionMatrix.elements, part = Hv / H; e[5] *= part; e[9] = e[9] * part - (1 - part); camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert()
-    camera.updateMatrixWorld(); mark.visible = eyes.visible = camera.position.y < 0
-    hidden.visible = ring.visible && camera.position.y > 0
+    camera.updateMatrixWorld()
+    hidden.visible = ring.visible
     if (ring.visible) {
       setRing(reach, ((wide ? 3.6 : 2.8) * see) / Hv)
       for (const m of [ring, hidden]) { m.position.set(CAR.x, mix(0.2, 0.02, plan), CAR.z); m.material.color.copy(WHITE).lerp(ringMap, plan); m.material.opacity = (m === ring ? 1 : mix(0.35, 1, plan)) * (1 - ramp(q, 2.7, 3) * 0.3) * (1 - ramp(q, 3.2, 3.6) * (1 - ramp(q, 4.5, 4.9))) }
     }
-    lens.near.value = camera.near; lens.far.value = camera.far; lens.focus.value = mix(-v3.set(track(q, focus.x), 0.3, track(q, focus.z)).applyMatrix4(camera.matrixWorldInverse).z, dist, back)
+    lens.near.value = camera.near; lens.far.value = camera.far; lens.focus.value = -v3.set(track(q, focus.x), 0.3, track(q, focus.z)).applyMatrix4(camera.matrixWorldInverse).z
     lens.open.value = still.matches ? 0 : at("open") * ratio * (wide ? H / 800 : 1); lens.most.value = (wide ? 9 : 6) * ratio
     uBase.value.set(((H - Hv) * ratio) | 0, wide ? 0.001 : 90 * ratio)
-    table.material.opacity = look.table * track(q, [[0.05, 1], [0.4, 0], [1.3, 0], [2, 1]]) * (1 - ramp(q, 4.3, 4.7)) * (wide ? 1 : 1 - facingYou) * max(0, cos(roll))
+    table.material.opacity = look.table * track(q, [[0.05, 1], [0.4, 0], [1.3, 0], [2, 1]]) * (1 - ramp(q, 4.3, 4.7)) * (wide ? 1 : 1 - facingYou) * cos(roll)
 
     /* the sun's shadow map covers only what's in the shot */
     const near = moving && !wide ? Math.round(q * 16) / 16 : q // in small steps on a moving phone, so they aren't all drawn again on every frame
-    const cover = mix(track(near, [[0, 17], [1, 7.5], [2, 17]]), 17, back)
-    sun.target.position.set(track(near, [[0, 0], [1, CAR.x + 2], [2, 0]]), 0, track(near, [[0, 0], [1, CAR.z - 1], [2, 0]])).multiplyScalar(1 - back); sun.position.copy(sun.target.position).add(v3.set(-24, 20, 13)); sun.target.updateMatrixWorld()
+    const cover = track(near, [[0, 17], [1, 7.5], [2, 17]])
+    sun.target.position.set(track(near, [[0, 0], [1, CAR.x + 2], [2, 0]]), 0, track(near, [[0, 0], [1, CAR.z - 1], [2, 0]])); sun.position.copy(sun.target.position).add(v3.set(-24, 20, 13)); sun.target.updateMatrixWorld()
     Object.assign(sun.shadow.camera, { left: -cover, right: cover, top: cover, bottom: -cover, near: 1, far: 70 }); sun.shadow.camera.updateProjectionMatrix()
-    const cast = [lastPop, north, gone, cover, back, look.off].join(); if (cast !== lastCast || stale) { lastCast = cast; reshade = true }
+    const cast = [lastPop, north, gone, cover, look.off].join(); if (cast !== lastCast || stale) { lastCast = cast; reshade = true }
 
     /* pins land last */
     up.setFromMatrixColumn(camera.matrixWorld, 1); right.setFromMatrixColumn(camera.matrixWorld, 0)
     const across = (x, z) => (v3.set(x, 0.15, z).applyMatrix4(camera.matrixWorldInverse).applyMatrix4(camera.projectionMatrix).x * W) / 2
     for (const [p, at, a, b] of [[seen, CAR, 0.93, 1], [spot, SPOT, 2.72, 2.95]]) {
-      const t = ramp(q, a, b), show = t > 0.01 && cos(roll) > 0.12
+      const t = ramp(q, a, b), show = t > 0.01
       for (const s of [p.stem, p.dot, p.label]) s.visible = show
       if (!show) continue
       const k = (Hv < 240 || (wide && H < 545) ? 0.72 : W < 520 ? 0.84 : 1) * min(1, t * 2.5), tall = 28 * k // it grows as it drops, and is solid all the way
@@ -430,7 +418,7 @@ export async function startTown(story, signal, waited) {
   /* ---------- scroll position to story position ---------- */
   const still = matchMedia("(prefers-reduced-motion: reduce)")
   const parts = [...story.querySelectorAll(".story__part")]
-  const blocks = [...story.querySelectorAll(".story__block")], turnBox = at$(".story__turn")
+  const blocks = [...story.querySelectorAll(".story__block")]
   let stops = [], place = 0, inside = true, lastW = innerWidth // the story position and window width when last seen
   // On a slow device the picture is drawn a little coarser while it moves, and at full sharpness when it stops
   let finest = 1, detail = 1, slow = 0, rest = 0
@@ -442,7 +430,6 @@ export async function startTown(story, signal, waited) {
   }
   function measure() {
     const rect = canvas.getBoundingClientRect(), wide = wideScreen.matches, px = (el, name) => parseFloat(getComputedStyle(el).getPropertyValue(name)) || 0
-    strip = px(story, "--row")
     // On phones each section has its own stage height, lower still if its words need the room. All are cleared, then all read,
     // then all set, because going back and forth makes the browser lay the page out again each time
     const owners = parts.map((p, i) => (i ? p : story)); for (const el of owners) el.style.removeProperty("--stage")
@@ -481,58 +468,30 @@ export async function startTown(story, signal, waited) {
     const goal = still.matches ? [0.5, wideScreen.matches ? 1.8 : 1.5, wideScreen.matches ? 2.25 : 2.5, 3.5, 4.5].filter((x) => where() >= x).length : where()
     q = still.matches ? goal : q + (goal - q) * (1 - Math.exp(-dt * 9))
     if (abs(goal - q) < 0.0004) q = goal
-    if (!spin.held) {
-      const k = still.matches ? 1 : 1 - Math.exp(-dt * 7)
-      spin.a += (spin.rest - spin.a) * k; spin.tilt -= spin.tilt * k
-      if (abs(spin.rest - spin.a) < 0.0006) spin.a = spin.rest
-      if (abs(spin.tilt) < 0.0006) spin.tilt = 0
-    }
     const n = Math.round(q)
-    if (n !== told) { told = n; canvas.setAttribute("aria-label", `${says[n]} Use the left and right arrow keys to turn it.`) }
-    const moving = q !== goal || (!spin.held && (spin.a !== spin.rest || spin.tilt !== 0))
-    if (moving || spin.held) sharpen(detail)
+    if (n !== told) { told = n; canvas.setAttribute("aria-label", says[n]) }
+    const moving = q !== goal
+    if (moving) sharpen(detail)
     pose(q, moving); draw(moving)
-    if (wideScreen.matches) { const t = turnBox.getBoundingClientRect(); turnBox.classList.toggle("is-away", blocks.some((b) => { const r = b.getBoundingClientRect(); return r.right > t.left && r.top < t.bottom + 12 && r.bottom > t.top - 12 })) }
     if (moving) requestAnimationFrame(frame)
     else {
       running = false
       // Changing sharpness costs a frame, so it waits until the scrolling has really stopped
-      if (ratio !== finest && !spin.held) rest = setTimeout(() => { if (!running && !signal.aborted) { sharpen(1); pose(q); draw() } }, 200)
+      if (ratio !== finest) rest = setTimeout(() => { if (!running && !signal.aborted) { sharpen(1); pose(q); draw() } }, 200)
     }
   }
 
-  /* ---------- turning it ---------- */
-  const settle = () => { spin.a -= Math.round(spin.rest / (2 * PI)) * 2 * PI; spin.rest = 0 }
   listen(window, "scroll", () => {
     place = where(); inside = scrollY < stops.at(-1) + innerHeight * 0.3
-    if (spin.rest !== 0 && !spin.held) settle()
-    else if (place === q) return // past the story, further down the page
+    if (place === q) return // past the story, further down the page
     wake()
   }, { passive: true })
-  let lastX = 0, lastY = 0, lastT = 0
-  listen(canvas, "pointerdown", (e) => { if (e.button) return; if (!e.isPrimary) { spin.held = false; spin.rest = spin.a; return } spin.held = true; // a second finger means a pinch, which zooms the page
-      spin.v = 0; lastX = e.clientX; lastY = e.clientY; lastT = e.timeStamp; canvas.setPointerCapture(e.pointerId) })
-  listen(canvas, "pointermove", (e) => {
-    if (!spin.held || !e.isPrimary) return
-    const d = (e.clientX - lastX) * -0.009
-    spin.a += d; spin.v = d / max(0.008, (e.timeStamp - lastT) / 1000)
-    if (e.pointerType === "mouse") spin.tilt = clamp(spin.tilt + (e.clientY - lastY) * 0.004, -0.35, 0.35)
-    lastX = e.clientX; lastY = e.clientY; lastT = e.timeStamp
-    wake()
-  })
-  const drop = (e) => { if (!spin.held) return; spin.held = false; spin.rest = spin.a + (e.timeStamp - lastT < 90 && !still.matches ? clamp(spin.v, -14, 14) * 0.2 : 0); wake() }
-  for (const n of ["pointerup", "pointercancel", "lostpointercapture"]) listen(canvas, n, drop)
-  const turn = (d) => { spin.rest -= (d * PI) / 6; wake() }
-  listen(at$(".story__left"), "click", () => turn(-1))
-  listen(at$(".story__right"), "click", () => turn(1))
-  listen(stage, "keydown", (e) => { const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (d) { e.preventDefault(); turn(d) } })
   // On phones the stage covers the top of the page, so bring anything you tab to out from under it
   listen(at$(".story__words"), "focusin", (e) => requestAnimationFrame(() => {
     const i = parts.findIndex((p) => p.contains(e.target))
     if (i >= 0 && !wideScreen.matches && e.target.getBoundingClientRect().top < track(where(), lowEdge) + 8) scrollTo({ top: stops[i], behavior: "instant" })
   }))
   // If the device drops the 3D scene, show the drawing until it comes back
-  listen(canvas, "focus", () => stage.style.setProperty("--vis", `${lastVis}px`))
   listen(canvas, "webglcontextlost", () => { story.classList.remove("is-3d"); canvas.style.display = "none"; showTo(0) })
   listen(canvas, "webglcontextrestored", () => { story.classList.add("is-3d"); canvas.style.display = ""; lastVis = 0; stale = true; wake() })
 

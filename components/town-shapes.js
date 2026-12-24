@@ -85,7 +85,6 @@ export function townShapes() {
   out.keys = merge([key(2.5, -5), key(1.5, -1.8)])
   out.bands = merge([[EDGE, 11], [-EDGE, 11], [EDGE, -11], [-EDGE, -11]].map(([x, z]) => box(0.02, THICK - 0.84, 0.16, x, -0.72, z))) // antenna breaks
   out.glass = lay(rounded(-SX - 0.26, -SZ - 0.26, SX + 0.26, SZ + 0.26, 2.12), 0)
-  out.eyes = merge([0, 3].map((z) => new THREE.CylinderGeometry(1.05, 1.05, 0.35, 44).translate(4.6, -THICK - 0.15, -12.4 + z)))
   out.card = new THREE.ExtrudeGeometry(rounded(-CARD.w / 2, 0, CARD.w / 2, CARD.h, 0.62), { depth: 0.12, bevelEnabled: true, bevelSize: 0.05, bevelThickness: 0.05, bevelSegments: 3, curveSegments: 16 }).translate(0, 0, -0.18)
   return out
 }
