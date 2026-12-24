@@ -44,6 +44,7 @@ export function Header() {
       ticking = true
       requestAnimationFrame(() => {
         const y = window.scrollY
+        bar.current?.classList.toggle("is-small", y > 8)
         const open = bar.current?.querySelector<HTMLDetailsElement>(".bar__menu[open]")
         if (open && y !== last) {
           if (open.contains(document.activeElement)) open.querySelector("summary")?.focus({ preventScroll: true }) // so the keyboard keeps its place
@@ -56,6 +57,11 @@ export function Header() {
         ticking = false
       })
     }
+    // Options only, not for merging: ?nav=a, b or c, kept while clicking round the site
+    const pick = new URLSearchParams(location.search).get("nav") ?? sessionStorage.getItem("nav") ?? "a"
+    sessionStorage.setItem("nav", pick)
+    if (bar.current) bar.current.dataset.nav = pick
+    onScroll()
     window.addEventListener("scroll", onScroll, { passive: true })
     return () => window.removeEventListener("scroll", onScroll)
   }, [])
@@ -63,7 +69,7 @@ export function Header() {
   return (
     <>
       <a className="skip" href="#top">Skip to content</a>
-      <header className="bar" ref={bar}>
+      <header className="bar" data-nav="a" ref={bar} suppressHydrationWarning>
         <div className="container bar__row">
           <SectionLink className="wordmark" href="/#top" aria-label="TrackItDown home">
             {/* The client's mark is white, so it sits on a dark app-icon tile */}
@@ -72,6 +78,7 @@ export function Header() {
             </span>
             <span>TrackItDown</span>
           </SectionLink>
+          <div className="bar__side">
           <nav className="bar__links" aria-label="Main">
             {links.map(({ href, label }) => (
               <SectionLink key={href} className="bar__link" href={href}>{label}</SectionLink>
@@ -91,6 +98,7 @@ export function Header() {
               {themeSwitch}
             </nav>
           </details>
+          </div>
         </div>
       </header>
     </>

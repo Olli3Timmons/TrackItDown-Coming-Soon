@@ -86,6 +86,46 @@ html { scroll-behavior: smooth; }
 
 .nowrap { white-space: nowrap; }
 
+.bar__side { display: contents; }
+/* ---------- Options: a floating bar on computers that shrinks once the page is scrolled ---------- */
+@media (min-width: 60.01rem) {
+  .bar { height: 73px; border: 0; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; pointer-events: none; contain: layout; }
+  .bar.is-tucked { transform: none; }
+  .bar .bar__row { position: relative; min-height: 0; height: 60px; top: 12px; gap: var(--space-md); }
+  .bar[data-nav="a"] .bar__row, .bar[data-nav="c"] .bar__row, .bar[data-nav="b"] :is(.wordmark, .bar__side) { pointer-events: auto; border-radius: var(--radius-entry); background: color-mix(in oklab, var(--color-paper-2) 84%, transparent); -webkit-backdrop-filter: saturate(1.6) blur(16px); backdrop-filter: saturate(1.6) blur(16px); box-shadow: var(--shadow-lift); }
+  .bar .bar__side { display: flex; align-items: center; gap: var(--space-xs); margin-left: auto; }
+  .bar .bar__links { margin: 0; gap: 0; }
+  .bar .wordmark { min-height: 44px; }
+  .bar .wordmark > span:last-child { overflow: clip; max-width: 8rem; transition: max-width var(--dur-long) var(--ease-out); }
+  .bar .wordmark__tile { flex: none; }
+  .bar__row, .bar .bar__side, .bar .wordmark { transition: max-width var(--dur-long) var(--ease-out), height var(--dur-long) var(--ease-out), padding var(--dur-long) var(--ease-out); }
+
+  /* A: the whole bar draws in to the middle, with everything still in it */
+  .bar:is([data-nav="a"], [data-nav="c"]) .bar__row { width: calc(100% - 2 * var(--gutter) + 2 * var(--space-md)); max-width: calc(var(--container) - 2 * var(--gutter) + 2 * var(--space-md)); padding-inline: var(--space-md) var(--space-xs); }
+  .bar.is-small[data-nav="a"] .bar__row { max-width: 33rem; height: 52px; padding-inline: var(--space-sm) var(--space-2xs); }
+
+  /* B: two boxes in the corners, so the middle of the page stays clear */
+  .bar[data-nav="b"] .bar__row { gap: 0; padding-inline: calc(var(--gutter) - var(--space-md)); max-width: calc(var(--container) + 2 * var(--space-md)); }
+  .bar[data-nav="b"] .wordmark { height: 60px; padding-inline: var(--space-md); border-radius: var(--radius-entry); }
+  .bar[data-nav="b"] .bar__side { height: 60px; padding-inline: var(--space-xs); }
+  .bar.is-small[data-nav="b"] .bar__row { height: 52px; }
+  .bar.is-small[data-nav="b"] .wordmark { height: 52px; padding-inline: 10px; gap: 0; }
+  .bar.is-small[data-nav="b"] .wordmark > span:last-child { max-width: 0; }
+  .bar.is-small[data-nav="b"] .bar__side { height: 52px; padding-inline: var(--space-2xs); gap: 0; }
+
+  /* C: a small island with the logo, Get the app and a menu that holds the rest */
+  .bar[data-nav="c"] .bar__side > :is(.bar__links, .bar__theme) { overflow: clip; max-width: 10rem; transition: max-width var(--dur-long) var(--ease-out), visibility 0s; }
+  .bar.is-small[data-nav="c"] .bar__side > :is(.bar__links, .bar__theme) { max-width: 0; visibility: hidden; transition: max-width var(--dur-long) var(--ease-out), visibility 0s var(--dur-long); }
+  .bar.is-small[data-nav="c"] .bar__row { max-width: 21.5rem; height: 52px; padding-inline: var(--space-sm) var(--space-2xs); }
+  .bar.is-small[data-nav="c"] .bar__side { gap: 0; }
+  .bar.is-small[data-nav="c"] .bar__menu { display: block; margin: 0; }
+  .js .bar[data-nav="c"] .bar__menu .bar__theme { display: flex; justify-content: flex-start; width: 100%; height: 48px; padding: 0 var(--space-md); }
+  .bar[data-nav="c"] .bar__menu .bar__theme > span { align-items: center; gap: var(--space-xs); }
+  .bar[data-nav="c"] .bar__menu .bar__theme-words { position: static; width: auto; height: auto; clip-path: none; font-size: var(--text-md); font-weight: 500; }
+  :root[data-theme="dark"] .bar[data-nav="c"] .bar__menu .to-light, :root:not([data-theme="dark"]) .bar[data-nav="c"] .bar__menu .to-dark { display: flex; }
+}
+@media (min-width: 60.01rem) and (prefers-reduced-transparency: reduce) { .bar .bar__row, .bar .wordmark, .bar .bar__side { background: var(--color-paper-2); -webkit-backdrop-filter: none; backdrop-filter: none; } }
+
 /* Store buttons: our own black two-line buttons with a plain phone icon, the same in light and dark. No store logos. */
 .stores { display: grid; justify-items: start; gap: var(--space-2xs); }
 .stores__list { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-sm); margin: 0; padding: 0; list-style: none; }
@@ -377,8 +417,8 @@ main:has(.story) + footer .close { padding-block: var(--section-gap-s); }
   .bar__row { gap: var(--space-xs); }
   .bar .wordmark { font-size: clamp(var(--text-md), 5.3vw, var(--text-lg)); }
   .bar__action { padding: 0 var(--space-sm); }
-  .bar__row > .bar__theme { display: none; }
-  .bar__row > .bar__menu { margin: 0 calc(-1 * var(--space-sm)) 0 0; }
+  .bar__side > .bar__theme { display: none; }
+  .bar__side > .bar__menu { margin: 0 calc(-1 * var(--space-sm)) 0 0; }
   .bar__menu nav { right: var(--space-sm); }
   .js .bar__menu .bar__theme { display: flex; justify-content: flex-start; width: 100%; height: 48px; padding: 0 var(--space-md); }
   .bar__menu .bar__theme > span { align-items: center; gap: var(--space-xs); }
