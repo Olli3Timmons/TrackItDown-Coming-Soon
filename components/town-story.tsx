@@ -29,7 +29,7 @@ export function TownStory() {
       <div className="story__words">
         <Part>
           <h1>Stolen vehicle?<br /> Let your area <span className="nowrap">look out.</span></h1>
-          <p className="lead">Report a stolen vehicle in under a minute. People nearby get an alert and send sightings to your map.</p>
+          <p className="lead">Report a stolen car, van or motorbike in under a minute. People nearby get an alert and send sightings to your map.</p>
           <div className="story__get"><StoreButtons first /></div>
         </Part>
         <Part id="how-it-works">
@@ -42,7 +42,7 @@ export function TownStory() {
         </Part>
         <Part>
           <h2>Sightings reach your map</h2>
-          <p className="lead">People send sightings from where they’re safe, and can stay anonymous. You can share the map with the police. Don’t go to the vehicle yourself.</p>
+          <p className="lead">People send sightings from where they’re safe, and can hide their name. You can share the map with the police. Don’t go to the vehicle yourself.</p>
         </Part>
         <Part>
           <figure className="story__note">

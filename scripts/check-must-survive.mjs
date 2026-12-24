@@ -20,7 +20,7 @@ async function get(path) {
   return res.text()
 }
 
-const SAFETY = ["/", "/download", "/stolen-car", "/prevent-car-theft", "/about", "/support"]
+const SAFETY = ["/", "/download", "/stolen-car", "/prevent-car-theft", "/stolen-vehicle-alerts", "/report-a-sighting", "/about", "/support"]
 const INDEPENDENT = ["/", "/about", "/support"]
 
 await Promise.all([...SAFETY, "/privacy", "/terms"].map(async (path) => {
