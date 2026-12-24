@@ -52,6 +52,21 @@ test.describe("on a small phone", () => {
     await header.getByRole("link", { name: "Get the app" }).first().click()
     await expect(page).toHaveURL("/download")
   })
+
+  test("the open menu closes as soon as the page is scrolled", async ({ page }) => {
+    await page.goto("/about")
+    const header = page.getByRole("banner")
+    const faq = header.getByRole("link", { name: "FAQ" })
+    await header.getByLabel("Menu").click()
+    await expect(faq).toBeVisible()
+    await faq.focus()
+    await page.mouse.wheel(0, 60)
+    await expect(faq).toBeHidden()
+    await expect(header.getByLabel("Menu")).toBeFocused()
+    // And it opens again part-way down the page
+    await header.getByLabel("Menu").click()
+    await expect(faq).toBeVisible()
+  })
 })
 
 test("a wrong address says so, follows the dark switch and leads on", async ({ page }) => {
@@ -151,7 +166,6 @@ test.describe("the 3D town on the home page", () => {
     test("the whole story can be read", async ({ page }) => {
       await page.goto("/")
       await expect(page.locator(".story__still")).toBeVisible()
-      await expect(page.locator(".story__turn")).toBeHidden()
       for (const name of [...STEPS, ...MORE]) await expect(page.getByRole("heading", { name })).toBeVisible()
     })
   })

@@ -2,7 +2,6 @@
 
 import { useEffect, useRef } from "react"
 import { preload } from "react-dom"
-import { ArrowLeft, ArrowRight } from "lucide-react"
 
 // The first sign that a visitor is on the move
 const SIGNS = ["scroll", "pointerdown", "pointermove", "touchstart", "wheel", "keydown"] as const
@@ -60,11 +59,6 @@ export function TownStage() {
     <div className="story__stage" ref={stage} role="group" aria-label="3D model of a town on a phone">
       <div className="story__view">
         <div className="story__still" role="img" aria-label="A phone with a small town rising out of its screen. The example alert on its lock screen reads: Car stolen in your area. It’s white. Don’t approach it." />
-      </div>
-      <div className="story__turn">
-        <button type="button" className="story__left" aria-label="Turn the phone left"><ArrowLeft size={20} aria-hidden="true" /></button>
-        <span>Drag to turn</span>
-        <button type="button" className="story__right" aria-label="Turn the phone right"><ArrowRight size={20} aria-hidden="true" /></button>
       </div>
     </div>
   )

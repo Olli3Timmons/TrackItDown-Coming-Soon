@@ -105,29 +105,20 @@ a.store:active { transform: translateY(1px); }
    lower edge as you scroll. Registered, so the script can read them in pixels. */
 @property --screen { syntax: "<length>"; inherits: true; initial-value: 0px; }
 @property --stage { syntax: "<length>"; inherits: true; initial-value: 0px; }
-@property --row { syntax: "<length>"; inherits: true; initial-value: 0px; }
-.story { position: relative; isolation: isolate; --bar: 73px; --screen: calc(100vh - var(--bar)); --most: 0.74; --row: 52px; --share: 0.52; --words: 24rem; --stage: max(var(--screen) * 0.3, min(var(--screen) * var(--share), var(--screen) - var(--words) - 2rem)); --hold: calc(var(--screen) * 0.3); --dwell: calc(var(--screen) * 0.5); padding-bottom: calc(var(--screen) * 0.06); }
+.story { position: relative; isolation: isolate; --bar: 73px; --screen: calc(100vh - var(--bar)); --most: 0.74; --share: 0.52; --words: 24rem; --stage: max(var(--screen) * 0.3, min(var(--screen) * var(--share), var(--screen) - var(--words) - 2rem)); --hold: calc(var(--screen) * 0.3); --dwell: calc(var(--screen) * 0.5); padding-bottom: calc(var(--screen) * 0.06); }
 /* --words is the height of the opening's words. town-scene.js leaves them the same room, so they stay put when the 3D arrives */
 @media (min-width: 22.5rem) { .story { --words: 22rem; } }
 @media (min-width: 30rem) { .story { --words: 19.25rem; } }
 @supports (height: 1svh) { .story { --screen: calc(100svh - var(--bar)); } }
 .story__stage { position: sticky; top: 0; z-index: 2; height: var(--stage); pointer-events: none; }
 .story__view { position: absolute; inset: 0; background: var(--color-paper); overflow: clip; pointer-events: auto; }
-.is-3d .story__view { bottom: auto; height: calc(var(--screen) * var(--most)); } /* town-scene.js clips it to its visible height and moves the row of buttons with it */
-.story canvas { position: absolute; inset: 0; width: 100%; height: calc(100% - var(--row)); display: block; touch-action: pan-y pinch-zoom; cursor: grab; outline: none; }
-.story:not(.is-3d) canvas { visibility: hidden; height: calc(var(--screen) * var(--most) - var(--row)); }
-.story canvas:active { cursor: grabbing; }
-.story__stage:has(canvas:focus-visible)::after { content: ""; position: absolute; inset: 4px 4px auto; height: calc(var(--vis) - var(--row) - 8px); outline: 2px solid var(--color-focus); }
+.is-3d .story__view { bottom: auto; height: calc(var(--screen) * var(--most)); } /* town-scene.js clips it to its visible height */
+.story canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.story:not(.is-3d) canvas { visibility: hidden; height: calc(var(--screen) * var(--most)); }
 /* The opening as a picture, framed exactly as the 3D frames it, so the change can't be seen */
-.story__still { --h: calc(var(--stage) - var(--row)); --u: min(var(--h), 108.7vw); position: absolute; top: calc((var(--h) - var(--u)) / 2 + max(0px, 380px - var(--h)) * 0.16); left: calc(50% - var(--u) * 0.7151); width: calc(var(--u) * 1.4302); height: var(--u); background: url("/images/town/tall-light.webp") center / 100% 100% no-repeat; transform: translateY(0.4px); }
+.story__still { --h: var(--stage); --u: min(var(--h), 108.7vw); position: absolute; top: calc((var(--h) - var(--u)) / 2 + max(0px, 380px - var(--h)) * 0.16); left: calc(50% - var(--u) * 0.7151); width: calc(var(--u) * 1.4302); height: var(--u); background: url("/images/town/tall-light.webp") center / 100% 100% no-repeat; transform: translateY(0.4px); }
 [data-theme="dark"] .story__still { background-image: url("/images/town/tall-dark.webp"); }
 .is-3d .story__still { display: none; }
-.story__turn { display: flex; position: absolute; inset: 0 0 auto; height: 52px; padding: 0 var(--gutter); transform: translateY(calc(var(--stage) - 52px)); justify-content: space-between; align-items: center; gap: var(--space-sm); background: var(--color-paper); color: var(--color-muted); font-size: var(--text-sm); white-space: nowrap; pointer-events: none; }
-.story__turn button { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 1px solid var(--color-rule); border-radius: var(--radius-pill); background: var(--color-paper); color: var(--color-ink); cursor: pointer; pointer-events: auto; transition: border-color var(--dur-micro), transform var(--dur-micro) var(--ease-out); }
-.story__turn button:hover { border-color: var(--color-ink); }
-.story__turn button:active { transform: scale(0.96); }
-.story__turn button:focus-visible { box-shadow: 0 0 0 3px var(--color-paper); } /* a ring of page colour keeps the outline clear of dark roofs */
-html:not(.js) .story__turn, .is-flat .story__turn { display: none; }
 
 /* Each part's words hold still in their reading place while its scene plays */
 .story__words { padding: 0 var(--gutter); }
@@ -150,13 +141,11 @@ html:not(.js) .story__turn, .is-flat .story__turn { display: none; }
 .story__more a { display: inline-flex; align-items: center; min-height: 44px; }
 .story__uk { max-width: 26em; margin-top: var(--space-xs); padding-top: var(--space-md); border-top: var(--rule-hair) solid var(--color-rule); color: var(--color-ink-2); }
 
-/* Short screens: the turn buttons sit on the corners of the scene, so the words keep their room */
+/* Short screens: a smaller scene, so the words keep their room */
 @media (max-width: 59.99rem) and (max-height: 45rem) {
-  .story { --row: 0px; --most: 0.56; --share: 0.42; }
+  .story { --most: 0.56; --share: 0.42; }
   .story__part { --stage: calc(var(--screen) * 0.56); }
   .story__part:nth-child(5) { --stage: calc(var(--screen) * 0.42); }
-  .story__turn { padding: 0 var(--space-xs); transform: translateY(calc(var(--stage) - 56px)); background: none; }
-  .story__turn span { display: none; }
   .story__hold { padding: var(--space-sm) 0; }
 }
 @media (min-width: 40rem) and (min-height: 56rem) {
@@ -166,23 +155,21 @@ html:not(.js) .story__turn, .is-flat .story__turn { display: none; }
 }
 /* Side by side. The same test is in town-scene.js */
 @media (min-width: 60rem) and (min-aspect-ratio: 6/5), (min-width: 35rem) and (max-height: 34rem) and (min-aspect-ratio: 3/2) {
-  .story { display: grid; margin-top: calc(-1 * var(--bar)); padding: 0; --screen: 100vh; --stage: 100vh; --most: 1; --row: 0px; --hold: 62vh; --dwell: 74vh; --top: 19vh; --sx: 0.165; --left: max(var(--gutter), (100vw - var(--container)) / 2 + var(--gutter)); }
+  .story { display: grid; margin-top: calc(-1 * var(--bar)); padding: 0; --screen: 100vh; --stage: 100vh; --most: 1; --hold: 62vh; --dwell: 74vh; --top: 19vh; --sx: 0.165; --left: max(var(--gutter), (100vw - var(--container)) / 2 + var(--gutter)); }
   .story__stage, .story__words { grid-area: 1 / 1; }
   .story__stage { z-index: 0; }
   .story__still { --u: min(var(--screen), 62.5vw); top: calc((var(--screen) - var(--u)) * 0.49); left: calc(50% + 100% * var(--sx) - var(--u) * 1.064); width: calc(var(--u) * 1.6); background-image: url("/images/town/wide-light.webp"); mask-image: linear-gradient(90deg, black 98%, transparent); transform: none; } /* the mask softens the picture's own right-hand edge */
   [data-theme="dark"] .story__still { background-image: url("/images/town/wide-dark.webp"); }
-  .story__words { z-index: 1; padding-left: var(--left); pointer-events: none; }
+  .story__words { z-index: 1; padding-left: var(--left); }
   .story__part { scroll-margin-top: calc(var(--top) - var(--space-3xl)); }
   .story__part:nth-child(2) { --dwell: 160vh; }
-  .story__block { width: min(33vw, 34rem, 41vw - var(--left)); pointer-events: auto; } /* the last one keeps very wide windows' words off the scene */
+  .story__block { width: min(33vw, 34rem, 41vw - var(--left)); } /* the last one keeps very wide windows' words off the scene */
   .story h1 { font-size: min(var(--text-display), 14.5cqi); }
   .story h2 { font-size: min(var(--text-display-s), 13cqi); }
   .story__hold { top: var(--top); display: grid; align-items: center; padding: 0; }
   .story__part:first-child { margin-top: var(--top); min-height: calc(var(--hold) + 30vh); }
   .story__part:last-child { margin-bottom: var(--top); }
   .is-3d .story__view { clip-path: none; }
-  .story__turn { inset: auto auto var(--space-lg) var(--left); height: 44px; padding: 0; transform: none; background: none; }
-  .story__turn.is-away:not(:focus-within) { visibility: hidden; } /* while words pass through */
 }
 /* Squarer windows, such as a tablet on its side, see more above and below, so they have a picture of their own */
 @media (min-width: 60rem) and (min-aspect-ratio: 6/5) and (max-aspect-ratio: 3/2) {
@@ -199,8 +186,6 @@ html:not(.js) .story__turn, .is-flat .story__turn { display: none; }
   .story h1 { font-size: clamp(1.75rem, 9vh, 2.5rem); }
   .story .lead { margin-top: var(--space-xs); font-size: var(--text-md); }
   .story__get, .story__note figcaption { margin-top: var(--space-sm); }
-  .story__turn { inset: auto var(--space-md) var(--space-sm) auto; }
-  .story__turn span { display: none; }
 }
 /* Without script there is no 3D to scroll through: the picture, then the words, one after another */
 html:not(.js) .story__stage, html:not(.js) .story__hold { position: static; }
