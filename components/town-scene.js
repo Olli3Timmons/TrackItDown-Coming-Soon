@@ -501,7 +501,7 @@ export async function startTown(story, signal, waited) {
   }))
   // If the device drops the 3D scene, show the drawing until it comes back
   listen(canvas, "webglcontextlost", () => { story.classList.remove("is-3d"); canvas.style.display = "none"; showTo(0) })
-  listen(canvas, "webglcontextrestored", () => { story.classList.add("is-3d"); canvas.style.display = ""; lastVis = 0; stale = true; wake() })
+  listen(canvas, "webglcontextrestored", () => { if (!ready) return; story.classList.add("is-3d"); canvas.style.display = ""; lastVis = 0; stale = true; wake() })
 
   const theme = new MutationObserver(setLook); theme.observe(root, { attributes: true, attributeFilter: ["data-theme"] })
   listen(still, "change", wake)
@@ -545,6 +545,7 @@ export async function startTown(story, signal, waited) {
   hemi.layers.disable(1); sun.layers.disable(1); camera.layers.set(0)
   for (const n of [0, 2, 4]) { pose(n); await pace(); draw(); await settle() }
   place = q = where(); pose(q); draw() // fails here, not later, if this device can't draw it
+  if (gl.isContextLost()) throw new Error("The device dropped the 3D while it was getting ready") // so the picture stays
   ready = true; showTo(lastVis)
 
   return () => { theme.disconnect(); sizes.disconnect(); renderer.dispose(); renderer.forceContextLoss(); canvas.remove() }
