@@ -63,8 +63,9 @@ test.describe("on a small phone", () => {
     await page.mouse.wheel(0, 60)
     await expect(faq).toBeHidden()
     await expect(header.getByLabel("Menu")).toBeFocused()
-    // And it opens again part-way down the page
-    await header.getByLabel("Menu").click()
+    // And it opens again part-way down the page. Pressed by position: click() can scroll to the top first, which closes it
+    const button = (await header.getByLabel("Menu").boundingBox())!
+    await page.mouse.click(button.x + button.width / 2, button.y + button.height / 2)
     await expect(faq).toBeVisible()
   })
 })
