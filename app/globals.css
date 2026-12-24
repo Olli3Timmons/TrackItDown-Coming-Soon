@@ -58,13 +58,14 @@ html { scroll-behavior: smooth; }
 .skip { position: absolute; left: var(--space-md); top: calc(-1 * var(--space-3xl)); z-index: var(--z-toast); padding: var(--space-xs) var(--space-md); background: var(--color-ink); color: var(--color-paper); }
 .skip:focus-visible { top: var(--space-md); }
 
-/* ---------- Chrome: a retracting bar ---------- */
+/* ---------- Chrome: a retracting bar, and on computers two floating boxes (below) ---------- */
 .bar { position: sticky; top: 0; z-index: var(--z-sticky-nav); background: color-mix(in oklab, var(--color-paper) 80%, transparent); -webkit-backdrop-filter: saturate(1.6) blur(16px); backdrop-filter: saturate(1.6) blur(16px); border-bottom: var(--rule-hair) solid var(--color-rule); transition: transform var(--dur-long) var(--ease-out); }
 .bar.is-tucked { transform: translateY(-100%); }
 /* Glass on the chrome only (Apple): solid paper where transparency is reduced or blur is unsupported */
 @media (prefers-reduced-transparency: reduce) { .bar { background: var(--color-paper); -webkit-backdrop-filter: none; backdrop-filter: none; } }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .bar { background: var(--color-paper); } }
 .bar__row { display: flex; align-items: center; gap: var(--space-lg); min-height: 72px; }
+.bar__side { display: contents; } /* a box of its own only on computers */
 .wordmark { display: inline-flex; align-items: center; gap: var(--space-xs); font: 600 var(--text-lg)/1 var(--font-display); letter-spacing: -0.02em; text-decoration: none; }
 .wordmark__tile { display: grid; place-items: center; width: 32px; height: 32px; border-radius: var(--space-xs); background: var(--color-deep); box-shadow: inset 0 0 0 1px var(--color-rule); }
 .bar__links { display: flex; gap: var(--space-xs); margin-left: auto; }
@@ -83,6 +84,26 @@ html { scroll-behavior: smooth; }
 .bar__menu nav { position: absolute; right: 0; top: calc(100% + var(--space-xs)); display: grid; min-width: 200px; padding: var(--space-xs); border-radius: var(--radius-card); background: var(--color-paper-2); box-shadow: var(--shadow-lift); }
 .bar__menu nav a { display: flex; align-items: center; min-height: 48px; padding: 0 var(--space-md); border-radius: var(--radius-pill); text-decoration: none; font-weight: 500; }
 .bar__menu nav a:hover { background: var(--color-paper-3); }
+
+/* Computers: the logo and the links float in two boxes, so the middle of the page stays clear. Once the page is scrolled they
+   get smaller, the name folds away and they slide into the corners, off the words. They grow back only at the top. The bar keeps its 73px throughout, so the page never moves */
+@media (min-width: 60.01rem) {
+  .bar { height: 73px; border: 0; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; pointer-events: none; contain: layout; }
+  .bar.is-tucked { transform: none; }
+  .bar__row { --tall: 60px; --tuck: calc(var(--gutter) - var(--space-md) - var(--space-xs)); justify-content: space-between; min-height: 0; max-width: calc(var(--container) + 2 * var(--space-md)); padding: var(--space-sm) calc(var(--gutter) - var(--space-md)) 0; }
+  .bar.is-small .bar__row { --tall: 48px; }
+  .bar .wordmark, .bar__side { display: flex; align-items: center; height: var(--tall); border-radius: var(--radius-entry); background: color-mix(in oklab, var(--color-paper-2) 92%, transparent); -webkit-backdrop-filter: saturate(1.6) blur(16px); backdrop-filter: saturate(1.6) blur(16px); box-shadow: var(--shadow-lift); pointer-events: auto; transition: height var(--dur-long) var(--ease-out), padding var(--dur-long) var(--ease-out), gap var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out); }
+  .bar .wordmark { padding: 0 var(--space-md); }
+  .bar .wordmark__tile { flex: none; }
+  .bar .wordmark > :last-child { max-width: 8rem; overflow: clip; overflow-clip-margin: 0; line-height: 1.4; transition: max-width var(--dur-long) var(--ease-out); }
+  .bar__side { gap: var(--space-xs); padding: 0 var(--space-xs); }
+  .bar__side .bar__links { gap: 0; margin: 0; }
+  .bar.is-small .wordmark { gap: 0; padding: 0 var(--space-xs); transform: translate(calc(-1 * var(--tuck)), -4px); }
+  .bar.is-small .wordmark > :last-child { max-width: 0; }
+  .bar.is-small .bar__side { gap: 0; padding: 0 var(--space-3xs); transform: translate(var(--tuck), -4px); }
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { @media (min-width: 60.01rem) { .bar .wordmark, .bar__side { background: var(--color-paper-2); } } }
+@media (min-width: 60.01rem) and (prefers-reduced-transparency: reduce) { .bar .wordmark, .bar__side { background: var(--color-paper-2); -webkit-backdrop-filter: none; backdrop-filter: none; } }
 
 .nowrap { white-space: nowrap; }
 
@@ -377,8 +398,8 @@ main:has(.story) + footer .close { padding-block: var(--section-gap-s); }
   .bar__row { gap: var(--space-xs); }
   .bar .wordmark { font-size: clamp(var(--text-md), 5.3vw, var(--text-lg)); }
   .bar__action { padding: 0 var(--space-sm); }
-  .bar__row > .bar__theme { display: none; }
-  .bar__row > .bar__menu { margin: 0 calc(-1 * var(--space-sm)) 0 0; }
+  .bar__side > .bar__theme { display: none; }
+  .bar__side > .bar__menu { margin: 0 calc(-1 * var(--space-sm)) 0 0; }
   .bar__menu nav { right: var(--space-sm); }
   .js .bar__menu .bar__theme { display: flex; justify-content: flex-start; width: 100%; height: 48px; padding: 0 var(--space-md); }
   .bar__menu .bar__theme > span { align-items: center; gap: var(--space-xs); }

@@ -8,8 +8,8 @@ import Link from "next/link"
 import { LogoMark } from "@/components/logo-mark"
 import { SectionLink } from "@/components/section-link"
 
-// nav: a retracting bar. It sticks to the top, slides up while you
-// read down and comes back the moment you scroll up. "/#…" so the links also work from /privacy and /terms.
+// nav: on phones and tablets, a bar that slides up while you read down and comes back the moment you scroll up. On
+// computers, two floating boxes that stay put, get smaller once the page is scrolled and grow back at the top. "/#…" so the links also work from /privacy and /terms.
 // Before launch the main action only scrolls to How it works, so it is a link here and the hero keeps the one button;
 // at launch the bar gains the "Get the app" button.
 const links = [
@@ -44,6 +44,7 @@ export function Header() {
       ticking = true
       requestAnimationFrame(() => {
         const y = window.scrollY
+        bar.current?.classList.toggle("is-small", y > 8)
         const open = bar.current?.querySelector<HTMLDetailsElement>(".bar__menu[open]")
         if (open && y !== last) {
           if (open.contains(document.activeElement)) open.querySelector("summary")?.focus({ preventScroll: true }) // so the keyboard keeps its place
@@ -56,6 +57,7 @@ export function Header() {
         ticking = false
       })
     }
+    onScroll() // for arriving part-way down a page
     window.addEventListener("scroll", onScroll, { passive: true })
     return () => window.removeEventListener("scroll", onScroll)
   }, [])
@@ -72,25 +74,27 @@ export function Header() {
             </span>
             <span>TrackItDown</span>
           </SectionLink>
-          <nav className="bar__links" aria-label="Main">
-            {links.map(({ href, label }) => (
-              <SectionLink key={href} className="bar__link" href={href}>{label}</SectionLink>
-            ))}
-          </nav>
-          {LAUNCHED && <Link className="btn btn--small bar__action" href={MAIN_ACTION.href}>{MAIN_ACTION.label}</Link>}
-          {themeSwitch}
-          {/* Under 60rem the links fold into a native disclosure, so the menu works without script */}
-          <details className="bar__menu">
-            <summary aria-label="Menu">
-              <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 14h14" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" /></svg>
-            </summary>
-            <nav aria-label="Main, small screens">
-              {menu.map(({ href, label }) => (
-                <SectionLink key={href} href={href} onClick={(e) => { e.currentTarget.closest("details")?.removeAttribute("open") }}>{label}</SectionLink>
+          <div className="bar__side">
+            <nav className="bar__links" aria-label="Main">
+              {links.map(({ href, label }) => (
+                <SectionLink key={href} className="bar__link" href={href}>{label}</SectionLink>
               ))}
-              {themeSwitch}
             </nav>
-          </details>
+            {LAUNCHED && <Link className="btn btn--small bar__action" href={MAIN_ACTION.href}>{MAIN_ACTION.label}</Link>}
+            {themeSwitch}
+            {/* Under 60rem the links fold into a native disclosure, so the menu works without script */}
+            <details className="bar__menu">
+              <summary aria-label="Menu">
+                <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 14h14" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" /></svg>
+              </summary>
+              <nav aria-label="Main, small screens">
+                {menu.map(({ href, label }) => (
+                  <SectionLink key={href} href={href} onClick={(e) => { e.currentTarget.closest("details")?.removeAttribute("open") }}>{label}</SectionLink>
+                ))}
+                {themeSwitch}
+              </nav>
+            </details>
+          </div>
         </div>
       </header>
     </>
