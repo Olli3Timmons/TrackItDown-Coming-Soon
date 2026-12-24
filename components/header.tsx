@@ -4,8 +4,8 @@ import { useEffect, useRef } from "react"
 import { LAUNCHED, MAIN_ACTION } from "@/lib/store"
 import { Moon, Sun } from "lucide-react"
 import { useTheme } from "next-themes"
-import Image from "next/image"
 import Link from "next/link"
+import { LogoMark } from "@/components/logo-mark"
 import { SectionLink } from "@/components/section-link"
 
 // nav: a retracting bar. It sticks to the top, slides up while you
@@ -63,7 +63,7 @@ export function Header() {
           <SectionLink className="wordmark" href="/#top" aria-label="TrackItDown home">
             {/* The client's mark is white, so it sits on a dark app-icon tile */}
             <span className="wordmark__tile" aria-hidden="true">
-              <Image src="/images/logo-mark.svg" alt="" width={16} height={16} />
+              <LogoMark />
             </span>
             <span>TrackItDown</span>
           </SectionLink>

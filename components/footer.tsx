@@ -1,6 +1,6 @@
 import { LAUNCHED, platformsFor } from "@/lib/store"
+import { LogoMark } from "@/components/logo-mark"
 import { StoreButtons } from "@/components/store-buttons"
-import Image from "next/image"
 import { SectionLink } from "@/components/section-link"
 import { SafetyLine } from "@/components/safety-line"
 
@@ -35,7 +35,7 @@ export function Footer() {
         <div className="letter__links">
           <div className="letter__brand">
             <SectionLink className="wordmark" href="/#top" aria-label="TrackItDown home">
-              <span className="wordmark__tile" aria-hidden="true"><Image src="/images/logo-mark.svg" alt="" width={16} height={16} /></span>
+              <span className="wordmark__tile" aria-hidden="true"><LogoMark /></span>
               <span>TrackItDown</span>
             </SectionLink>
             <p>Stolen vehicle reports, shared with people nearby</p>

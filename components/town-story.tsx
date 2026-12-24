@@ -1,5 +1,6 @@
 import type { ReactNode } from "react"
 import Link from "next/link"
+import { preload } from "react-dom"
 import { StoreButtons } from "@/components/store-buttons"
 import { TownStage } from "@/components/town-stage"
 
@@ -11,7 +12,17 @@ function Part({ id, children }: { id?: string; children: ReactNode }) {
   return <section className="story__part" id={id}><div className="story__hold"><div className="story__block">{children}</div></div></section>
 }
 
+// The opening's picture is a background in app/globals.css, which a browser finds late, so this asks for it straight away.
+// Each shape of window gets the picture it will show: the same tests as in the styles. Dark mode is only ever a visitor's
+// own choice, so its pictures are already in their browser.
+const PICTURES = {
+  wide: "(min-width: 60rem) and (min-aspect-ratio: 6/5) and (not (max-aspect-ratio: 3/2)), (min-width: 35rem) and (max-height: 34rem) and (min-aspect-ratio: 3/2)",
+  square: "(min-width: 60rem) and (min-aspect-ratio: 6/5) and (max-aspect-ratio: 3/2)",
+  tall: "(not (min-width: 60rem)) and (not ((min-width: 35rem) and (max-height: 34rem) and (min-aspect-ratio: 3/2))), (min-width: 60rem) and (not (min-aspect-ratio: 6/5))",
+}
+
 export function TownStory() {
+  for (const [name, media] of Object.entries(PICTURES)) preload(`/images/town/${name}-light.webp`, { as: "image", fetchPriority: "high", media })
   return (
     <div className="story">
       <TownStage />
@@ -19,7 +30,7 @@ export function TownStory() {
         <Part>
           <h1>Stolen vehicle?<br /> Let your area <span className="nowrap">look out.</span></h1>
           <p className="lead">Report a stolen vehicle in under a minute. People nearby get an alert and send sightings to your map.</p>
-          <div className="story__get"><StoreButtons /></div>
+          <div className="story__get"><StoreButtons first /></div>
         </Part>
         <Part id="how-it-works">
           <h2>You report it</h2>

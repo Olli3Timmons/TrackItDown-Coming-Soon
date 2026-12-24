@@ -4,18 +4,18 @@ import { Smartphone } from "lucide-react"
 import { storeButtons } from "@/lib/store"
 
 // Google’s own badge, unaltered (public/images/badges), as its brand rules require. It links only to the listing.
-function GooglePlayBadge({ href }: { href: string }) {
+function GooglePlayBadge({ href, first }: { href: string; first?: boolean }) {
   return (
     <a className="store-badge" href={href}>
-      <Image src="/images/badges/google-play-en.png" alt="Get it on Google Play" width={646} height={250} unoptimized />
+      <Image src="/images/badges/google-play-en.png" alt="Get it on Google Play" width={646} height={250} unoptimized preload={first} />
     </a>
   )
 }
 
 // The live stores as buttons, then a matching one for a phone the app hasn't reached (owner, 2026-12-23). That one isn't a
 // link, because there is nowhere to go yet, and it is our own design: Apple licenses its logo and badge only for listed
-// apps. Before launch both are buttons to /download.
-export function StoreButtons() {
+// apps. Before launch both are buttons to /download. `first` is for the ones on the opening screen: their badge loads early.
+export function StoreButtons({ first }: { first?: boolean }) {
   const stores = storeButtons()
   return (
     <div className="stores">
@@ -30,7 +30,7 @@ export function StoreButtons() {
           return (
             <li key={name}>
               {!href ? <span className="store">{words}</span>
-                : name === "Google Play" && href.startsWith("http") ? <GooglePlayBadge href={href} />
+                : name === "Google Play" && href.startsWith("http") ? <GooglePlayBadge href={href} first={first} />
                 : href.startsWith("/") ? <Link className="store" href={href}>{words}</Link>
                 : <a className="store" href={href}>{words}</a>}
             </li>
