@@ -433,7 +433,8 @@ Shared pieces in `components/`:
 
 - `header.tsx`, `footer.tsx`, `theme-provider.tsx`: used by `app/layout.tsx`.
 - `town-stage.tsx` and `town-scene.js` (the 3D town), `features-stage.tsx` and `feature-models.js` (the four models), `town-kit.js` (parts they share).
-- `public/images/town/`: stills shown before the 3D loads. Remake them if the opening scene changes.
+- `public/images/town/`: stills shown before the 3D loads. If the opening scene changes, remake them, and `phone-*.webp` (cut from `square-*.webp` for `/download`). (24 December 2026)
+- `town-plan.js`, `town-parts.js`, `town-shapes.js`, `town-pack.js`, `town-load.js`: the town's shapes, worked out ahead of time into `public/town/shapes.bin`. After changing any shape, run `node scripts/bake-town.mjs`. `npm test` fails if you forget. (24 December 2026)
 - `feature-art.tsx` (drawings) and `scroll-scene.tsx` (plays them on scroll).
 - `store-buttons.tsx`, `safety-line.tsx`, `support-form.tsx`, `section-link.tsx`.
 - `ui/`: unused. Don't add to it.
