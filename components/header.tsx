@@ -44,6 +44,11 @@ export function Header() {
       ticking = true
       requestAnimationFrame(() => {
         const y = window.scrollY
+        const open = bar.current?.querySelector<HTMLDetailsElement>(".bar__menu[open]")
+        if (open && y !== last) {
+          if (open.contains(document.activeElement)) open.querySelector("summary")?.focus({ preventScroll: true }) // so the keyboard keeps its place
+          open.open = false
+        }
         // Tucked only past the first screen, going down, and never while something in the bar has focus
         const hide = y > 400 && y > last && !bar.current?.contains(document.activeElement)
         bar.current?.classList.toggle("is-tucked", hide)
