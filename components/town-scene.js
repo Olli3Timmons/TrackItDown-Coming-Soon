@@ -30,6 +30,14 @@ export async function startTown(story, signal, waited) {
   renderer.shadowMap.type = THREE.PCFShadowMap
   renderer.autoClear = false
   const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(26, 1, 1, 400)
+  // The graphics chip draws the page as well, so a pile of work would freeze the scrolling until it had caught up. This
+  // waits until it has finished what it was sent. A chip that never answers is not waited for
+  const gl = renderer.getContext()
+  const settle = async () => {
+    const sent = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0), from = performance.now(); gl.flush()
+    do { await new Promise((next) => setTimeout(next, 4)); signal.throwIfAborted() } while (gl.getSyncParameter(sent, gl.SYNC_STATUS) === gl.UNSIGNALED && performance.now() - from < 1000)
+    gl.deleteSync(sent)
+  }
 
   await pace()
   const shapes = await loadShapes(); signal.throwIfAborted()
@@ -493,7 +501,7 @@ export async function startTown(story, signal, waited) {
   }))
   // If the device drops the 3D scene, show the drawing until it comes back
   listen(canvas, "webglcontextlost", () => { story.classList.remove("is-3d"); canvas.style.display = "none"; showTo(0) })
-  listen(canvas, "webglcontextrestored", () => { story.classList.add("is-3d"); canvas.style.display = ""; lastVis = 0; stale = true; wake() })
+  listen(canvas, "webglcontextrestored", () => { if (!ready) return; story.classList.add("is-3d"); canvas.style.display = ""; lastVis = 0; stale = true; wake() })
 
   const theme = new MutationObserver(setLook); theme.observe(root, { attributes: true, attributeFilter: ["data-theme"] })
   listen(still, "change", wake)
@@ -510,21 +518,34 @@ export async function startTown(story, signal, waited) {
     const m = o.clone(false); m.material = o.customDepthMaterial ??= plain; m.material.side = o.material.side === THREE.DoubleSide ? THREE.DoubleSide : THREE.BackSide; casters.add(m)
   })
   const materials = new Set()
-  const prepare = async (from, into = from) => { const list = []; from.traverse((o) => o.material && list.push(o)); for (const o of list) { for (const m of renderer.compile(o, camera, into)) materials.add(m); await pace() } }
+  // Programs are made four at a time. All together, they would leave no room to draw the page
+  const program = (m) => renderer.properties.get(m).currentProgram, making = () => new Set([...materials].map(program).filter((p) => p && !p.isReady())).size
+  const prepare = async (from, into = from) => { const list = []; from.traverse((o) => o.material && list.push(o)); for (const o of list) { for (const m of renderer.compile(o, camera, into)) materials.add(m); await pace(); while (making() >= 4) { await new Promise((next) => setTimeout(next, 4)); signal.throwIfAborted() } } }
+  await settle()
   renderer.setRenderTarget(film); await prepare(scene); await prepare(casters, scene)
   renderer.setRenderTarget(null); await prepare(lensScene); await prepare(pins)
   // The graphics chip makes the programs by itself. Then what the first drawing would do all at once is done a piece at a time
-  const program = (m) => renderer.properties.get(m).currentProgram
   while ([...materials].some((m) => !program(m).isReady())) { await new Promise((next) => setTimeout(next, 10)); signal.throwIfAborted() }
   for (const m of materials) { program(m).getUniforms(); program(m).getAttributes(); await pace() }
-  for (const t of [...kit.sheets, shine]) { renderer.initTexture(t); await pace() }
+  const WIDE = 1024; let pixels = 0
+  for (const t of [...kit.sheets, shine]) {
+    const { width, height } = t.image, strips = width > WIDE * 2 ? width / WIDE : 0
+    t.source.dataReady = !strips; renderer.initTexture(t) // makes room for a big one (the car's lines and glass), which goes over in strips
+    for (let i = 0; i < strips; i++) {
+      const x = i * WIDE; t.generateMipmaps = i === strips - 1
+      renderer.copyTextureToTexture(t, t, new THREE.Box2(new THREE.Vector2(x, 0), new THREE.Vector2(x + WIDE, height)), new THREE.Vector2(x, 0)); await settle()
+    }
+    t.source.dataReady = true
+    if (!strips && (pixels += width * height) > 5e5) { pixels = 0; await settle() } else await pace()
+  }
   // A few things at a time, each on a layer of its own, so their shapes are handed over in turns as well
   const solid = [], FEW = 5; scene.traverse((o) => o.isMesh && solid.push(o))
   pose(0); hemi.layers.enable(1); sun.layers.enable(1); camera.layers.set(1); renderer.setRenderTarget(film)
-  for (let i = 0; i < solid.length; i += FEW) { const few = solid.slice(i, i + FEW); for (const o of few) o.layers.enable(1); renderer.shadowMap.needsUpdate = true; renderer.render(scene, camera); for (const o of few) o.layers.disable(1); await pace() }
+  for (let i = 0; i < solid.length; i += FEW) { const few = solid.slice(i, i + FEW); for (const o of few) o.layers.enable(1); renderer.shadowMap.needsUpdate = true; renderer.render(scene, camera); for (const o of few) o.layers.disable(1); await settle() }
   hemi.layers.disable(1); sun.layers.disable(1); camera.layers.set(0)
-  for (const n of [0, 2, 4]) { pose(n); await pace(); draw(); await pace() }
+  for (const n of [0, 2, 4]) { pose(n); await pace(); draw(); await settle() }
   place = q = where(); pose(q); draw() // fails here, not later, if this device can't draw it
+  if (gl.isContextLost()) throw new Error("The device dropped the 3D while it was getting ready") // so the picture stays
   ready = true; showTo(lastVis)
 
   return () => { theme.disconnect(); sizes.disconnect(); renderer.dispose(); renderer.forceContextLoss(); canvas.remove() }
