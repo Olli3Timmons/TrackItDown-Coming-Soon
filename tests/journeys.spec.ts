@@ -31,7 +31,7 @@ test.describe("an iPhone", () => {
 })
 
 test("store buttons show what is live: Google Play links, iPhone is coming soon and not a link, no App Store link", async ({ page }) => {
-  for (const path of ["/", "/stolen-car", "/prevent-car-theft", "/stolen-vehicle-alerts"]) {
+  for (const path of ["/", "/stolen-car", "/prevent-car-theft", "/stolen-vehicle-alerts", "/report-a-sighting"]) {
     await page.goto(path)
     const main = page.locator("main")
     await expect(main.getByRole("link", { name: "Get it on Google Play" }).first()).toHaveAttribute("href", PLAY)
@@ -116,7 +116,7 @@ for (const javaScriptEnabled of [true, false]) {
 test.describe("the 3D town on the home page", () => {
   test.slow() // drawn without a graphics card here
   const STEPS = ["You report it", "People nearby get an alert", "Sightings reach your map"]
-  const MORE = ["Message each other", "Choose your alert area", "Others see a rough location", "Stay anonymous"]
+  const MORE = ["Message each other", "Choose your alert area", "Others see a rough location", "Hide your name"]
 
   test("arrives at the first scroll, and still works after leaving and coming back", async ({ page }) => {
     const errors: string[] = []
@@ -164,7 +164,7 @@ test.describe("the 3D town on the home page", () => {
     await page.goto("/")
     await page.locator("#features").scrollIntoViewIfNeeded()
     const model = page.locator(".walk.is-3d canvas")
-    for (const [i, says] of [/back window/, /alert area/i, /About 1 km/, /anonymous/].entries()) {
+    for (const [i, says] of [/back window/, /alert area/i, /About 1 km/, /a spotter/].entries()) {
       await page.locator(".walk__part").nth(i).evaluate((part) => { const r = part.getBoundingClientRect(); scrollTo({ top: scrollY + r.top + r.height * 0.6 - innerHeight / 2, behavior: "instant" }) })
       await expect(model).toHaveAttribute("aria-label", says, { timeout: 45_000 })
       await expect(page.getByRole("heading", { name: MORE[i] })).toBeInViewport({ ratio: 1 })
