@@ -26,6 +26,7 @@ const sides = [
       "If the owner offered a reward and credits your sighting, you can be paid from it.",
       "To be paid, you pass identity checks with Stripe, our payment provider.",
     ],
+    more: { href: "/stolen-vehicle-alerts", label: "How stolen vehicle alerts work" },
   },
 ]
 
