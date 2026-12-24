@@ -68,7 +68,7 @@ export async function startFeatures(section, signal) {
     }
     for (const [n, name, up] of [["walls", "wall", "brick"], ["roof", "roof", "slate"], ["trim", "trim", ""], ["doors", "door", ""]]) solid(merge(parts[n]), name, g, {}, { wall: true, up })
     const mesh = new THREE.InstancedMesh(new THREE.PlaneGeometry(1, 1), town(new THREE.MeshBasicMaterial({ toneMapped: false }), { pane: true }), panes.length); mesh.frustumCulled = false; g.add(mesh)
-    panes.forEach((p, i) => mesh.setMatrixAt(i, p.m))
+    panes.forEach((p, i) => mesh.setMatrixAt(i, p.m)); mesh.setColorAt(0, WHITE)
     let was = ""
     return (cx, cz, reach) => { const now = `${reach},${unlit.r}`; if (now === was) return; was = now; panes.forEach((p, i) => mesh.setColorAt(i, tint.copy(unlit).multiplyScalar(0.7 + p.pick * 0.6).lerp(WHITE, p.lit ? clamp((reach - hypot(p.x - cx, p.z - cz) - p.pick * 0.8) / 0.3) : 0))); mesh.instanceColor.needsUpdate = true }
   }

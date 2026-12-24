@@ -43,8 +43,9 @@ export async function startTown(story, signal) {
   const WHITE = new THREE.Color("#fff"), { homes, panes, trees } = townPlan()
   const sets = []
   const castOnly = [0, 1].map(() => new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking })); castOnly[1].onBeforeCompile = rising
-  const many = (geo, mat, n, { cast = true, parent = bank.south } = {}) => {
+  const many = (geo, mat, n, { cast = true, parent = bank.south, tinted = false } = {}) => {
     const m = new THREE.InstancedMesh(geo, mat, n); m.customDepthMaterial = castOnly[0]; m.castShadow = cast; m.receiveShadow = true; m.frustumCulled = false; parent.add(m)
+    if (tinted) m.setColorAt(0, WHITE) // before its program is prepared, or a second one is needed
     return m
   }
   const tint = new THREE.Color(), T4 = THREE.Matrix4
@@ -67,7 +68,7 @@ export async function startTown(story, signal) {
       const m = add(geo, mat, { cast, parent }); m.customDepthMaterial = castOnly[1]; sets.push(m)
     }
   }
-  const glassSets = [false, true].map((north) => { const list = panes.filter((p) => p.home.north === north); return { list, mesh: many(new THREE.PlaneGeometry(1, 1), town(new THREE.MeshBasicMaterial({ toneMapped: false }), { north, pane: true }), list.length, { cast: false, parent: bank[north ? "north" : "south"] }) } })
+  const glassSets = [false, true].map((north) => { const list = panes.filter((p) => p.home.north === north); return { list, mesh: many(new THREE.PlaneGeometry(1, 1), town(new THREE.MeshBasicMaterial({ toneMapped: false }), { north, pane: true }), list.length, { cast: false, tinted: true, parent: bank[north ? "north" : "south"] }) } })
   const planMats = ["south", "north"].map((side) => add(shapes[`${side}-plan`], std("plan", { transparent: true, depthWrite: false }, {}), { parent: bank[side] }).material)
   // The river's own shade on the map
   const water = add(shapes.water, town(new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false, toneMapped: false })), { receive: false, parent: bank.south })
@@ -79,7 +80,7 @@ export async function startTown(story, signal) {
     g.beginPath(); g.moveTo(w * 0.34 - 999, -30); g.lineTo(w * 0.2 - 999, h); g.lineTo(w * 0.8 - 999, h); g.lineTo(w * 0.66 - 999, -30); g.fill(); g.shadowColor = "transparent"
     const f = g.createLinearGradient(0, 0, 0, h); f.addColorStop(0, "rgba(0,0,0,0)"); f.addColorStop(0.9, "#000"); g.fillStyle = f; g.fillRect(0, 0, w, h)
   })
-  const spill = many(new THREE.PlaneGeometry(1, 1).rotateX(-PI / 2).translate(0, 0, 0.5), new THREE.MeshBasicMaterial({ map: pool, transparent: true, depthWrite: false, toneMapped: false, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor, blendSrcAlpha: THREE.ZeroFactor, blendDstAlpha: THREE.OneFactor }), spills.length, { cast: false }); spill.receiveShadow = false; spill.renderOrder = 2
+  const spill = many(new THREE.PlaneGeometry(1, 1).rotateX(-PI / 2).translate(0, 0, 0.5), new THREE.MeshBasicMaterial({ map: pool, transparent: true, depthWrite: false, toneMapped: false, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor, blendSrcAlpha: THREE.ZeroFactor, blendDstAlpha: THREE.OneFactor }), spills.length, { cast: false, tinted: true }); spill.receiveShadow = false; spill.renderOrder = 2
   for (const p of spills) { const z0 = p.size[3] + (p.size[1] < 0.8 ? 0.02 : 0.2); p.pool = new T4().makeScale(p.size[0] * 2.6, 1, (1.9 - z0) * (0.85 + p.pick * 0.3)).setPosition(p.size[2], 0.014, z0) }
 
   await pause()

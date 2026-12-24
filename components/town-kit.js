@@ -71,7 +71,7 @@ export function townKit(renderer, scene, shapes) {
           outgoingLight = mix(outgoingLight, uPlan * mix(1.0, uTint, inside), uFlat);
           #include <opaque_fragment>`)
     }
-    mat.customProgramCacheKey = () => `town${ground}${north}${wall}${glass}${pane}${rise}${up}`
+    mat.customProgramCacheKey = () => `town${ground}${ground && north}${wall}${glass}${pane}${rise}${up}`
     return mat
   }
   const made = {} // parts that look the same share one material, which saves a phone a lot of work
