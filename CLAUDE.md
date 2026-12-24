@@ -335,7 +335,7 @@ What may animate:
 - Line drawings: they draw and pop into place. This is the main effect.
 - Page blocks: a short upward rise as they arrive.
 - The 3D town and models: they move with the scroll. They can't be turned by hand. (24 December 2026)
-- Controls and header: small hover, press and hide-on-scroll changes.
+- Controls and header: small hover, press and hide-on-scroll changes. On computers the header is two floating boxes that shrink into the corners once scrolled and grow back at the top. (24 December 2026)
 
 How it is triggered:
 
