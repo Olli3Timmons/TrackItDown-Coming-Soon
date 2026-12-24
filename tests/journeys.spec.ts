@@ -187,3 +187,23 @@ test.describe("the 3D town on the home page", () => {
     })
   })
 })
+
+test("the light and dark switch changes every colour at once", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 })
+  await page.goto("/about")
+  const root = page.locator("html")
+  await expect(root).toHaveAttribute("data-theme", "light")
+  // Pressed by script, so no hover colour joins in
+  const fades = await page.locator(".bar__side > .bar__theme").evaluate(async (button: HTMLElement) => {
+    let count = 0
+    document.addEventListener("transitionrun", () => count++)
+    button.click()
+    await new Promise((next) => setTimeout(next, 500))
+    return count
+  })
+  expect(fades).toBe(0)
+  await expect(root).toHaveAttribute("data-theme", "dark")
+  await expect(root).not.toHaveClass(/is-switching/)
+  await page.reload()
+  await expect(root).toHaveAttribute("data-theme", "dark")
+})
