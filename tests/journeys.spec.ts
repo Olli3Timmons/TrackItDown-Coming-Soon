@@ -69,6 +69,23 @@ test.describe("on a small phone", () => {
   })
 })
 
+test("on a computer the bar gets smaller once scrolled, stays, and grows back only at the top", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 })
+  await page.goto("/about")
+  const home = page.getByRole("banner").getByRole("link", { name: "TrackItDown home" })
+  const links = page.getByRole("banner").getByRole("link", { name: "FAQ" }).first()
+  const width = async () => Math.round((await home.boundingBox())!.width)
+  const full = await width()
+  await page.mouse.wheel(0, 500)
+  await expect.poll(width).toBe(48)
+  await expect(links).toBeInViewport()
+  await page.mouse.wheel(0, -200)
+  await page.waitForTimeout(600)
+  expect(await width()).toBe(48)
+  await page.mouse.wheel(0, -1000)
+  await expect.poll(width).toBe(full)
+})
+
 test("a wrong address says so, follows the dark switch and leads on", async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem("theme", "dark"))
   const res = await page.goto("/no-such-page")
