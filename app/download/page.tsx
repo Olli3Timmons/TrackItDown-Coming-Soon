@@ -1,3 +1,4 @@
+import type { ReactNode } from "react"
 import type { Metadata } from "next"
 import { headers } from "next/headers"
 import Image from "next/image"
@@ -24,6 +25,16 @@ export const metadata: Metadata = {
   ...(LAUNCHED ? {} : { robots: { index: false } }),
 }
 
+// The code opens this page, which sends the phone on. Remake it only if this page's address changes.
+function Scan({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <figure className="get__scan">
+      <Image src="/images/download-qr.svg" alt="QR code for trackitdown.co.uk/download" width={296} height={296} />
+      <figcaption><strong>{title}</strong>{children}</figcaption>
+    </figure>
+  )
+}
+
 export default async function DownloadPage() {
   let phone: string | undefined
   if (LAUNCHED) {
@@ -36,36 +47,45 @@ export default async function DownloadPage() {
 
   return (
     <main id="top">
-      <section className="legal-page legal-page--download">
-      <article>
-        {!LAUNCHED ? (
-          <>
-            <h1>TrackItDown is coming to iPhone and Android</h1>
-            <p>
-              The app isn&rsquo;t in the App Store or Google Play yet, and we don&rsquo;t have a launch date. This page will link to both stores as soon as it is.
-            </p>
-            <p><Link className="link" href="/#how-it-works">See how it works</Link></p>
-          </>
-        ) : phone ? (
-          <>
-            <h1>TrackItDown isn&rsquo;t on {phone} yet</h1>
-            <p>Has your car been stolen? <Link className="link" href="/stolen-car">Here&rsquo;s what to do first</Link>.</p>
-            <p>If you have a phone that runs {platformsFor()} too, you can get the app there now.</p>
-            <StoreButtons />
-          </>
-        ) : (
-          <>
-            <h1>Get TrackItDown</h1>
-            {/* The code opens this page, which sends the phone on. Remake it only if this page's address changes. */}
-            <figure className="qr">
-              <Image src="/images/download-qr.svg" alt="QR code for trackitdown.co.uk/download" width={296} height={296} />
-              <figcaption>Scan with your phone&rsquo;s camera to get it on {platformsFor()}.</figcaption>
-            </figure>
-            <StoreButtons />
-          </>
-        )}
-        <p><SafetyLine /></p>
-      </article>
+      <section className="get">
+        <div className="container get__grid">
+          <div className="get__words">
+            {!LAUNCHED ? (
+              <>
+                <h1>TrackItDown is coming to iPhone and Android</h1>
+                <p className="lead">
+                  The app isn&rsquo;t in the App Store or Google Play yet, and we don&rsquo;t have a launch date. This page will link to both stores as soon as it is.
+                </p>
+                <p><Link className="link" href="/#how-it-works">See how it works</Link></p>
+              </>
+            ) : phone ? (
+              <>
+                <h1>TrackItDown isn&rsquo;t on {phone} yet</h1>
+                <p className="lead">It&rsquo;s coming to iPhone. You can get it on {platformsFor()} now.</p>
+                <div className="get__first">
+                  <p>Has your car been stolen?</p>
+                  <Link className="btn btn--primary" href="/stolen-car">Here&rsquo;s what to do first</Link>
+                </div>
+                <Scan title={`Someone with you on ${platformsFor()}?`}>
+                  <span>Let them scan this. It opens TrackItDown in Google Play.</span>
+                </Scan>
+                <StoreButtons first live />
+              </>
+            ) : (
+              <>
+                <h1>Get TrackItDown</h1>
+                <p className="lead">Report a stolen vehicle in under a minute. People nearby get an alert and send sightings to your map.</p>
+                <Scan title="Scan with your phone’s camera">
+                  <span>On {platformsFor()}, it opens TrackItDown in {STORE_URLS.ios ? "your app store" : "Google Play"}.</span>
+                  <span>Or go to <b>trackitdown.co.uk/download</b></span>
+                </Scan>
+                <StoreButtons first />
+              </>
+            )}
+            <p className="get__safety"><SafetyLine /></p>
+          </div>
+          <div className="get__town" role="img" aria-label="A phone with a small town rising out of its screen. The example alert on its lock screen reads: Car stolen in your area. It’s white. Don’t approach it." />
+        </div>
       </section>
     </main>
   )
