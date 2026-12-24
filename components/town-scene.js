@@ -1,31 +1,40 @@
 import * as THREE from "three"
 import { townKit } from "@/components/town-kit"
 import { loadShapes } from "@/components/town-load"
+import { pacer } from "@/components/town-pace"
 import { CAR, CARD, CORNER, G, P, SPOT, SX, SZ, THICK, townPlan } from "@/components/town-plan"
 
 // Builds and runs the scene in `story` (components/town-story.tsx), drawing only while something moves. It is made in short
 // steps, so scrolling stays smooth on a phone while it gets ready. `signal` ends it when the visitor leaves the page.
-export async function startTown(story, signal) {
+export async function startTown(story, signal, waited) {
   const at$ = (name) => story.querySelector(name)
   const view = at$(".story__view"), stage = at$(".story__stage"), root = document.documentElement
   const listen = (target, type, run, options) => target.addEventListener(type, run, { ...options, signal })
-  const pause = async () => { await new Promise((next) => setTimeout(next)); signal.throwIfAborted() }
+  const pace = pacer(signal, waited)
   const F = getComputedStyle(document.body).fontFamily
   await Promise.all([600, 500, 400].map((w) => document.fonts.load(`${w} 20px ${F}`))).catch(() => {})
-  signal.throwIfAborted()
+  signal.throwIfAborted(); await pace()
   const canvas = document.createElement("canvas")
   canvas.tabIndex = 0
   canvas.setAttribute("role", "img")
   const wideScreen = matchMedia("(min-width: 60rem) and (min-aspect-ratio: 6/5), (min-width: 35rem) and (max-height: 34rem) and (min-aspect-ratio: 3/2)") // the same as in the styles
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, alpha: true })
   view.append(canvas)
+  await new Promise((next) => requestAnimationFrame(() => setTimeout(next))); signal.throwIfAborted() // the browser lays the page out by itself first
+  // Made at its full size, because changing that later stops the page until the graphics chip has caught up
+  const sharpest = (w, h) => Math.min(Math.max(devicePixelRatio || 1, 1.5), wideScreen.matches ? 2 : 1.75, Math.sqrt(3.4e6 / (w * h)))
+  { const { width, height } = canvas.getBoundingClientRect(), k = sharpest(width, height); if (width && height) { canvas.width = Math.floor(width * k); canvas.height = Math.floor(height * k) } }
+  const context = canvas.getContext("webgl2", { alpha: true, antialias: false }) ?? undefined
+  await pace()
+  const renderer = new THREE.WebGLRenderer({ canvas, context, antialias: false, alpha: true })
   renderer.shadowMap.enabled = true
   renderer.debug.checkShaderErrors = process.env.NODE_ENV !== "production" // asking holds the page up, and nobody reads the answer
   renderer.shadowMap.type = THREE.PCFShadowMap
   renderer.autoClear = false
   const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(26, 1, 1, 400)
 
+  await pace()
   const shapes = await loadShapes(); signal.throwIfAborted()
+  await pace()
   const kit = townKit(renderer, scene, shapes)
   const { PI, sin, cos, abs, min, max, hypot, clamp, mix, ease, ramp, track, sheet, blob, paint, u, town, rising, std, add } = kit
 
@@ -38,7 +47,7 @@ export async function startTown(story, signal) {
   add(shapes.bridge, std("road", {}, {}), { parent: bank.north })
   add(shapes.rail, std("rail", {}, {}), { cast: true, parent: bank.north })
 
-  await pause()
+  await pace()
   /* ---------- homes ---------- */
   const WHITE = new THREE.Color("#fff"), { homes, panes, trees } = townPlan()
   const sets = []
@@ -50,7 +59,7 @@ export async function startTown(story, signal) {
   }
   const tint = new THREE.Color(), T4 = THREE.Matrix4
   // One shape made of every home's `part` on one bank. `tone` shades each home a little differently
-  const estate = (north, part, tone) => {
+  const estate = async (north, part, tone) => {
     const list = homes.filter((h) => h.north === north).sort((a, b) => a.kind.localeCompare(b.kind)), shape = (h) => shapes[`${h.kind}-${part}`], total = (n) => list.reduce((sum, h) => sum + n(shape(h)), 0), points = total((g) => g.attributes.position.count)
     const [pos, nor, col] = [0, 1, 2].map(() => new Float32Array(points * 3)), far = new Float32Array(points), tri = new Uint32Array(total((g) => (g.index ?? g.attributes.position).count)); let o = 0, t = 0
     for (const h of list) {
@@ -58,14 +67,16 @@ export async function startTown(story, signal) {
       for (let i = 0; i < corners; i++) tri[t++] = first + (geo.index ? geo.index.array[i] : i)
       col.fill(tone?.(h) ?? 1, o, o + p.length); far.fill(h.far, first, first + p.length / 3)
       for (let k = 0; k < p.length; k += 3, o += 3) { pos[o] = p[k] * c + p[k + 2] * s + h.x; pos[o + 1] = p[k + 1] * h.tall + P; pos[o + 2] = p[k + 2] * c - p[k] * s + h.z; nor[o] = n[k] * c + n[k + 2] * s; nor[o + 1] = n[k + 1] / h.tall; nor[o + 2] = n[k + 2] * c - n[k] * s }
+      await pace()
     }
     const g = new THREE.BufferGeometry(); for (const [name, values, size] of [["position", pos, 3], ["normal", nor, 3], ["aFar", far, 1], ...(tone ? [["color", col, 3]] : [])]) g.setAttribute(name, new THREE.BufferAttribute(values, size)); g.setIndex(new THREE.BufferAttribute(tri, 1)); return g
   }
   for (const p of panes) { const [x, y, z, w, h, t] = p.window; p.at = new T4().makeRotationY(t).setPosition(x + sin(t) * 0.022, y, z + cos(t) * 0.022).multiply(new T4().makeScale(w, h, 1)) }
   for (const north of [false, true]) {
     const opt = { north, wall: true, rise: true }, parent = bank[north ? "north" : "south"]
-    for (const [geo, mat, cast] of [[estate(north, "walls", (h) => h.tone), std("wall", { vertexColors: true }, { ...opt, up: "brick" }), true], [estate(north, "roof", (h) => 0.86 + h.when * 0.3), std("roof", { vertexColors: true }, { ...opt, up: "slate" }), true], [estate(north, "trim"), std("trim", {}, opt), !north], [estate(north, "doors"), std("door", { roughness: 0.5 }, opt), false]]) {
-      const m = add(geo, mat, { cast, parent }); m.customDepthMaterial = castOnly[1]; sets.push(m)
+    for (const [geo, mat, cast] of [[() => estate(north, "walls", (h) => h.tone), std("wall", { vertexColors: true }, { ...opt, up: "brick" }), true], [() => estate(north, "roof", (h) => 0.86 + h.when * 0.3), std("roof", { vertexColors: true }, { ...opt, up: "slate" }), true], [() => estate(north, "trim"), std("trim", {}, opt), !north], [() => estate(north, "doors"), std("door", { roughness: 0.5 }, opt), false]]) {
+      const m = add(await geo(), mat, { cast, parent }); m.customDepthMaterial = castOnly[1]; sets.push(m)
+      await pace()
     }
   }
   const glassSets = [false, true].map((north) => { const list = panes.filter((p) => p.home.north === north); return { list, mesh: many(new THREE.PlaneGeometry(1, 1), town(new THREE.MeshBasicMaterial({ toneMapped: false }), { north, pane: true }), list.length, { cast: false, tinted: true, parent: bank[north ? "north" : "south"] }) } })
@@ -83,7 +94,7 @@ export async function startTown(story, signal) {
   const spill = many(new THREE.PlaneGeometry(1, 1).rotateX(-PI / 2).translate(0, 0, 0.5), new THREE.MeshBasicMaterial({ map: pool, transparent: true, depthWrite: false, toneMapped: false, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor, blendSrcAlpha: THREE.ZeroFactor, blendDstAlpha: THREE.OneFactor }), spills.length, { cast: false, tinted: true }); spill.receiveShadow = false; spill.renderOrder = 2
   for (const p of spills) { const z0 = p.size[3] + (p.size[1] < 0.8 ? 0.02 : 0.2); p.pool = new T4().makeScale(p.size[0] * 2.6, 1, (1.9 - z0) * (0.85 + p.pick * 0.3)).setPosition(p.size[2], 0.014, z0) }
 
-  await pause()
+  await pace()
   /* ---------- trees, garden walls, lamps ---------- */
   for (const side of ["south", "north"]) planMats.push(add(shapes[`${side}-planTree`], std("planTree", { transparent: true, depthWrite: false }, {}), { parent: bank[side] }).material) // round trees on the map
   const { crown, trunk } = kit
@@ -98,6 +109,7 @@ export async function startTown(story, signal) {
     return f
   })
 
+  await pace()
   // Soft darkness on the ground around everything that stands on it
   u.uAo.value = sheet(512, 1096, (g, w, h) => {
     g.fillStyle = "#000"; g.fillRect(0, 0, w, h); const k = w / 14
@@ -108,11 +120,11 @@ export async function startTown(story, signal) {
   })
   u.uAo.value.colorSpace = THREE.NoColorSpace
 
-  await pause()
+  await pace()
   /* ---------- the car ---------- */
-  const { car, under, uGone } = kit.makeCar(); car.position.set(CAR.x, G, CAR.z); car.rotation.y = CAR.turn; car.scale.setScalar(0.42); scene.add(car)
+  const { car, under, uGone } = await kit.makeCar(pace); car.position.set(CAR.x, G, CAR.z); car.rotation.y = CAR.turn; car.scale.setScalar(0.42); scene.add(car)
 
-  await pause()
+  await pace()
   /* ---------- the phone ---------- */
   add(shapes.frame, std("metal", { roughness: 0.24, metalness: 1 }))
   add(shapes.back, std("back", { roughness: 0.35 }))
@@ -130,7 +142,7 @@ export async function startTown(story, signal) {
   const uBase = { value: new THREE.Vector2() } // where that edge is, and how far above it the shadow is full
   table.material.onBeforeCompile = (s) => { s.uniforms.uBase = uBase; s.fragmentShader = s.fragmentShader.replace("#include <common>", "#include <common>\nuniform vec2 uBase;").replace("#include <opaque_fragment>", "diffuseColor.a *= smoothstep(uBase.x, uBase.x + uBase.y, gl_FragCoord.y);\n#include <opaque_fragment>") }
 
-  await pause()
+  await pace()
   /* ---------- the lock screen: the time and the alert stand up off the glass to face you ---------- */
   const TILT = 0.4
   const clock = show(8, 2.88, sheet(1000, 360, (g, w) => { g.textAlign = "center"; g.fillStyle = "#fff"; g.font = `600 370px ${F}`; g.letterSpacing = "-10px"; g.fillText("22:06", w / 2, 310) }))
@@ -151,7 +163,7 @@ export async function startTown(story, signal) {
     Object.assign(new THREE.Mesh(new THREE.PlaneGeometry(NW, NH).translate(0, NH / 2, 0.005), new THREE.MeshBasicMaterial({ map: cardFace, transparent: true, toneMapped: false })), { renderOrder: 4 }),
   )
 
-  await pause()
+  await pace()
   /* ---------- the alert area's edge, drawn on the ground ---------- */
   const line = (depthFunc) => {
     const m = new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false, depthFunc, toneMapped: false, side: THREE.DoubleSide })
@@ -168,7 +180,7 @@ export async function startTown(story, signal) {
   ring.renderOrder = hidden.renderOrder = 5
   const setRing = (r, w) => { for (let i = 0; i <= 256; i++) { const a = (i / 128) * PI; ringPos.set([cos(a) * r, 0, sin(a) * r, cos(a) * (r + w), 0, sin(a) * (r + w)], i * 6) } ringGeo.attributes.position.needsUpdate = true }
 
-  await pause()
+  await pace()
   /* ---------- light: a low evening sun, and a small studio for the glass, metal and paint to reflect ---------- */
   const hemi = new THREE.HemisphereLight(0xffffff, 0x777777, 1), sun = new THREE.DirectionalLight(0xffffff, 2)
   renderer.shadowMap.autoUpdate = false; sun.castShadow = true; sun.shadow.mapSize.setScalar(2048); sun.shadow.bias = -0.0006; sun.shadow.normalBias = 0.02; sun.shadow.radius = 2.2
@@ -179,7 +191,7 @@ export async function startTown(story, signal) {
   shine.mapping = THREE.CubeUVReflectionMapping; shine.colorSpace = THREE.SRGBColorSpace; shine.generateMipmaps = false; shine.minFilter = THREE.LinearFilter
   for (const n of ["metal", "back", "car", "rim", "lens"]) for (const m of paint[n]) m.envMap = shine
 
-  await pause()
+  await pace()
   /* ---------- lens: a shallow focus, like a photograph of a small model ---------- */
   const film = new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, samples: 4, depthTexture: new THREE.DepthTexture(4, 4, THREE.UnsignedIntType) })
   const lens = { tC: { value: film.texture }, tD: { value: film.depthTexture }, px: { value: new THREE.Vector2() }, near: { value: 1 }, far: { value: 100 }, focus: { value: 10 }, open: { value: 0 }, most: { value: 12 } }
@@ -213,7 +225,7 @@ export async function startTown(story, signal) {
       }`,
     depthTest: false, depthWrite: false, blending: THREE.NoBlending, toneMapped: false,
   })
-  await pause()
+  await pace()
   /* ---------- map pins: always face you, always the same size on screen, drawn last. Buildings hide the stem and the dot, never the label ---------- */
   const pins = new THREE.Scene(), LABEL = 39
   let reshade = false, tick = 0
@@ -425,20 +437,20 @@ export async function startTown(story, signal) {
   function sharpen(k) {
     if (ratio === finest * k) return
     ratio = finest * k
-    renderer.setPixelRatio(ratio); renderer.setSize(W, H, false); film.setSize(Math.floor(W * ratio), Math.floor(H * ratio)); lens.px.value.set(1 / (W * ratio), 1 / (H * ratio))
+    const w = Math.floor(W * ratio), h = Math.floor(H * ratio); if (canvas.width !== w || canvas.height !== h) renderer.setSize(w, h, false)
+    film.setSize(w, h); lens.px.value.set(1 / (W * ratio), 1 / (H * ratio))
   }
   function measure() {
     const rect = canvas.getBoundingClientRect(), wide = wideScreen.matches, px = (el, name) => parseFloat(getComputedStyle(el).getPropertyValue(name)) || 0
     strip = px(story, "--row")
-    // On phones each section has its own stage height, lower still if its words need the room
-    const heights = parts.map((p, i) => {
-      const el = i ? p : story; el.style.removeProperty("--stage"); if (wide) return 0
-      const screen = px(el, "--screen") || innerHeight, s = Math.round(min(px(el, "--stage"), max(screen * 0.3, screen - p.querySelector(".story__block").offsetHeight - (i ? 44 : 32))))
-      el.style.setProperty("--stage", `${s}px`); return s
-    })
+    // On phones each section has its own stage height, lower still if its words need the room. All are cleared, then all read,
+    // then all set, because going back and forth makes the browser lay the page out again each time
+    const owners = parts.map((p, i) => (i ? p : story)); for (const el of owners) el.style.removeProperty("--stage")
+    const heights = wide ? parts.map(() => 0) : owners.map((el, i) => { const screen = px(el, "--screen") || innerHeight; return Math.round(min(px(el, "--stage"), max(screen * 0.3, screen - blocks[i].offsetHeight - (i ? 44 : 32)))) })
+    if (!wide) owners.forEach((el, i) => el.style.setProperty("--stage", `${heights[i]}px`))
     lowEdge = [[0, heights[0]], [0.55, heights[1]], ...heights.slice(1).map((h, i) => [i + 1, h])]
     if (rect.width && rect.height && (rect.width !== W || rect.height !== H)) {
-      W = rect.width; H = rect.height; finest = min(max(devicePixelRatio || 1, 1.5), wideScreen.matches ? 2 : 1.75, Math.sqrt(3.4e6 / (W * H)))
+      W = rect.width; H = rect.height; finest = sharpest(W, H)
       ratio = 0; sharpen(1); lastVis = 0
     }
     stops = parts.map((p, i) => { const h = p.firstElementChild, b = p.getBoundingClientRect(); return i === 0 ? 0 : b.top + scrollY - parseFloat(getComputedStyle(h).top) + (b.height - h.offsetHeight) * 0.5 })
@@ -528,21 +540,31 @@ export async function startTown(story, signal) {
   listen(still, "change", wake)
   const sizes = new ResizeObserver(measure); sizes.observe(document.body); sizes.observe(canvas)
   listen(window, "resize", measure)
-  setLook(); measure()
+  await pace()
+  setLook(); await pace(); measure(); await pace()
   // Gets every scene ready before any is shown, so nothing stutters on the first scroll
-  await pause()
+  await pace()
   // Shadows, the lens and the pins too: a program first met while drawing stops the page until it is ready
   const casters = new THREE.Scene(), plain = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking })
   scene.traverse((o) => {
     if (!o.castShadow || !o.isMesh) return
     const m = o.clone(false); m.material = o.customDepthMaterial ??= plain; m.material.side = o.material.side === THREE.DoubleSide ? THREE.DoubleSide : THREE.BackSide; casters.add(m)
   })
-  renderer.setRenderTarget(film)
-  const programs = [renderer.compileAsync(scene, camera), renderer.compileAsync(casters, camera, scene)]
-  renderer.setRenderTarget(null)
-  await Promise.all([...programs, renderer.compileAsync(lensScene, lensCam), renderer.compileAsync(pins, camera)])
-  for (const n of [0, 2, 4]) { await pause(); pose(n); draw() }
-  await pause()
+  const materials = new Set()
+  const prepare = async (from, into = from) => { const list = []; from.traverse((o) => o.material && list.push(o)); for (const o of list) { for (const m of renderer.compile(o, camera, into)) materials.add(m); await pace() } }
+  renderer.setRenderTarget(film); await prepare(scene); await prepare(casters, scene)
+  renderer.setRenderTarget(null); await prepare(lensScene); await prepare(pins)
+  // The graphics chip makes the programs by itself. Then what the first drawing would do all at once is done a piece at a time
+  const program = (m) => renderer.properties.get(m).currentProgram
+  while ([...materials].some((m) => !program(m).isReady())) { await new Promise((next) => setTimeout(next, 10)); signal.throwIfAborted() }
+  for (const m of materials) { program(m).getUniforms(); program(m).getAttributes(); await pace() }
+  for (const t of [...kit.sheets, shine]) { renderer.initTexture(t); await pace() }
+  // A few things at a time, each on a layer of its own, so their shapes are handed over in turns as well
+  const solid = [], FEW = 5; scene.traverse((o) => o.isMesh && solid.push(o))
+  pose(0); hemi.layers.enable(1); sun.layers.enable(1); camera.layers.set(1); renderer.setRenderTarget(film)
+  for (let i = 0; i < solid.length; i += FEW) { const few = solid.slice(i, i + FEW); for (const o of few) o.layers.enable(1); renderer.shadowMap.needsUpdate = true; renderer.render(scene, camera); for (const o of few) o.layers.disable(1); await pace() }
+  hemi.layers.disable(1); sun.layers.disable(1); camera.layers.set(0)
+  for (const n of [0, 2, 4]) { pose(n); await pace(); draw(); await pace() }
   place = q = where(); pose(q); draw() // fails here, not later, if this device can't draw it
   ready = true; showTo(lastVis)
 

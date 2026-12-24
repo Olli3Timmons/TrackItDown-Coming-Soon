@@ -7,14 +7,16 @@ const { PI, sin, cos, abs, min, max, hypot } = Math, { carBody, wheelAt } = part
 // One shape from several with their corners already shared
 const join = (geos) => {
   const out = new THREE.BufferGeometry(), all = (name) => { const l = geos.map((g) => g.attributes[name].array), x = new Float32Array(l.reduce((n, a) => n + a.length, 0)); let o = 0; for (const a of l) { x.set(a, o); o += a.length } return new THREE.BufferAttribute(x, 3) }
-  let first = 0; const index = geos.flatMap((g) => { const from = first; first += g.attributes.position.count; return Array.from(g.index ? g.index.array : { length: g.attributes.position.count }, (v, i) => from + (g.index ? v : i)) })
-  out.setAttribute("position", all("position")); out.setAttribute("normal", all("normal")); out.setIndex(index); return out
+  const index = new Uint32Array(geos.reduce((n, g) => n + (g.index ?? g.attributes.position).count, 0)); let first = 0, o = 0
+  for (const g of geos) { const points = g.attributes.position.count, corners = g.index?.count ?? points; for (let i = 0; i < corners; i++) index[o++] = first + (g.index ? g.index.array[i] : i); first += points }
+  out.setAttribute("position", all("position")); out.setAttribute("normal", all("normal")); out.setIndex(new THREE.BufferAttribute(index, 1)); return out
 }
 
 // What the 3D scenes are made of: shapes, materials, homes, trees and the car. Shared by the town at the top of the home
 // page (town-scene.js) and the models in "More in the app" (feature-models.js).
 export function townKit(renderer, scene, shapes) {
-  const sheet = (w, h, draw) => { const c = document.createElement("canvas"); c.width = w; c.height = h; draw(c.getContext("2d"), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = renderer.capabilities.getMaxAnisotropy(); return t }
+  const sheets = [] // every picture drawn here, to hand to the graphics chip ahead of time
+  const sheet = (w, h, draw) => { const c = document.createElement("canvas"); c.width = w; c.height = h; draw(c.getContext("2d"), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = renderer.capabilities.getMaxAnisotropy(); sheets.push(t); return t }
   const blob = (w, h, r, blur) => sheet(w, h, (g) => { g.shadowColor = "#000"; g.shadowBlur = blur; g.shadowOffsetX = 5000; g.beginPath(); g.roundRect(blur - 5000, blur, w - 2 * blur, h - 2 * blur, r); g.fill() })
 
   /* ---------- materials: every town surface knows the alert area, and darkens softly near the ground ---------- */
@@ -79,7 +81,7 @@ export function townKit(renderer, scene, shapes) {
   const mint = (name, opts, kind) => { const m = new THREE.MeshStandardMaterial({ roughness: 0.92, ...opts }); (paint[name] ??= []).push(m); return kind ? town(m, kind) : m }
   const add = (geo, mat, { cast = false, receive = true, parent = scene } = {}) => { const m = new THREE.Mesh(geo, mat); m.castShadow = cast; m.receiveShadow = receive; m.frustumCulled = false; parent.add(m); return m }
 
-  function makeCar() {
+  async function makeCar(pace) {
     /* ---------- the car: white, no badge, blank plates. One smooth body in metres, nose towards +x, with its glass, lines and lamps drawn on ---------- */
     const car = new THREE.Group(); 
     // Decals: left half is the side view, right half holds the view from above, the front and the back
@@ -116,6 +118,7 @@ export function townKit(renderer, scene, shapes) {
         g.restore()
       }
     })
+    await pace()
     const uGone = { value: 0 }
     const wipe = "float here = smoothstep(uGone * 4.9 - 2.75, uGone * 4.9 - 2.15, vCar.x);" // it goes from tail to nose, and its shadow with it
     const vary = (s) => {
@@ -127,13 +130,13 @@ export function townKit(renderer, scene, shapes) {
       vary(s)
       s.fragmentShader = s.fragmentShader.replace("#include <common>", "#include <common>\nvarying vec3 vCar; uniform float uGone;").replace("#include <clipping_planes_fragment>", `#include <clipping_planes_fragment>\n${wipe}\nif (here < 0.5) discard;`)
     }
-    for (const [geo, name, opts, decals] of [
-      [carBody(), "car", { roughness: 0.3 }, true],
-      [shapes["car-tyres"], "tyre", { roughness: 0.8, side: THREE.DoubleSide }],
-      [join(wheelAt(shapes["car-rim"])), "rim", { roughness: 0.35, metalness: 0.6 }],
-      [shapes["car-mirrors"], "car", { roughness: 0.35 }],
+    for (const [shape, name, opts, decals] of [
+      [carBody, "car", { roughness: 0.3 }, true],
+      [() => shapes["car-tyres"], "tyre", { roughness: 0.8, side: THREE.DoubleSide }],
+      [() => join(wheelAt(shapes["car-rim"])), "rim", { roughness: 0.35, metalness: 0.6 }],
+      [() => shapes["car-mirrors"], "car", { roughness: 0.35 }],
     ]) {
-      const mat = std(name, { transparent: true, ...opts })
+      const geo = shape(), mat = std(name, { transparent: true, ...opts })
       mat.customProgramCacheKey = () => `car${!!decals}`
       mat.onBeforeCompile = (s) => {
         vary(s)
@@ -151,11 +154,12 @@ export function townKit(renderer, scene, shapes) {
       const pre = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ colorWrite: false, transparent: true })); pre.renderOrder = 1
       const m = new THREE.Mesh(geo, mat); m.renderOrder = 2; m.castShadow = true; m.receiveShadow = !decals; m.customDepthMaterial = shade
       car.add(pre, m)
+      await pace()
     }
     // A soft pool of shade right under the car
     const under = add(new THREE.PlaneGeometry(5.2, 3).rotateX(-PI / 2).translate(0, 0.03, 0), new THREE.MeshBasicMaterial({ map: blob(260, 150, 30, 34), transparent: true, depthWrite: false }), { receive: false, parent: car })
     return { car, under, uGone }
   }
 
-  return { PI, sin, cos, abs, min, max, hypot, ...parts, rnd: seeded(), sheet, blob, paint, u, town, rising, std, add, crown: shapes.crown, trunk: shapes.trunk, makeCar }
+  return { PI, sin, cos, abs, min, max, hypot, ...parts, rnd: seeded(), sheet, sheets, blob, paint, u, town, rising, std, add, crown: shapes.crown, trunk: shapes.trunk, makeCar }
 }

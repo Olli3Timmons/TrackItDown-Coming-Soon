@@ -112,6 +112,19 @@ export const ball = (r, x, y, z) => new THREE.IcosahedronGeometry(r, 3).translat
 export const trees = () => ({ crown: merge([ball(0.42, 0, 0.92, 0), ball(0.3, 0.24, 0.72, 0.12), ball(0.29, -0.22, 0.74, 0.1), ball(0.27, 0.02, 0.76, -0.26)]), trunk: new THREE.CylinderGeometry(0.04, 0.06, 0.6, 8).translate(0, 0.3, 0) })
 
 /* ---------- the car, in metres, nose towards +x. Its paint is in town-kit.js ---------- */
+// What three's computeVertexNormals works out, on plain lists, which is several times quicker
+function slopes(pos, id) {
+  const n = new Float32Array(pos.length)
+  for (let i = 0; i < id.length; i += 3) {
+    const a = id[i] * 3, b = id[i + 1] * 3, c = id[i + 2] * 3
+    const x1 = pos[c] - pos[b], y1 = pos[c + 1] - pos[b + 1], z1 = pos[c + 2] - pos[b + 2], x2 = pos[a] - pos[b], y2 = pos[a + 1] - pos[b + 1], z2 = pos[a + 2] - pos[b + 2]
+    const x = y1 * z2 - z1 * y2, y = z1 * x2 - x1 * z2, z = x1 * y2 - y1 * x2
+    for (const v of [a, b, c]) { n[v] += x; n[v + 1] += y; n[v + 2] += z }
+  }
+  for (let i = 0; i < n.length; i += 3) { const l = Math.hypot(n[i], n[i + 1], n[i + 2]) || 1; n[i] /= l; n[i + 1] /= l; n[i + 2] /= l }
+  return n
+}
+
 export function carBody() {
   const curve = (keys) => { // smooth curve through [x, y] pairs, without overshoot
     const n = keys.length, m = []
@@ -141,7 +154,7 @@ export function carBody() {
     for (const [z, y] of loop) pos.push(x, y, z)
     if (i) for (let k = 0; k < K; k++) { const a = (i - 1) * K + k, b = (i - 1) * K + ((k + 1) % K); id.push(a, a + K, b, b, a + K, b + K) }
   }
-  const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(id); g.computeVertexNormals(); return g
+  const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(id); g.setAttribute("normal", new THREE.BufferAttribute(slopes(pos, id), 3)); return g
 }
 
 // The same part at all four wheels

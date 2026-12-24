@@ -4,12 +4,12 @@ import { useEffect, useRef } from "react"
 import { preload } from "react-dom"
 import { ArrowLeft, ArrowRight } from "lucide-react"
 
-// What a visitor does before the 3D is worth loading
+// The first sign that a visitor is on the move
 const SIGNS = ["scroll", "pointerdown", "pointermove", "touchstart", "wheel", "keydown"] as const
 
 // The 3D town's place in the story. A picture of the opening shows first, so the page is quick to load; the 3D
-// (components/town-scene.js) is fetched and built at the visitor's first move, then takes the picture's place. If it can't
-// run, the picture stays and the words carry on without it.
+// (components/town-scene.js) is fetched and built while the visitor reads, a little at a time, then takes the
+// picture's place. If they move first, it hurries. If it can't run, the picture stays and the words carry on without it.
 export function TownStage() {
   const stage = useRef<HTMLDivElement>(null)
 
@@ -19,25 +19,35 @@ export function TownStage() {
     const page = new AbortController()
     const waiting = new AbortController()
     let stop: (() => void) | undefined
+    let begun = false
     const start = async () => {
-      if (waiting.signal.aborted) return
-      waiting.abort()
+      if (begun || page.signal.aborted) return
+      begun = true
       // Fetched alongside the code that uses them, not after it
       preload("/town/shapes.bin", { as: "fetch", crossOrigin: "anonymous" })
       preload("/images/town/studio.webp", { as: "image", crossOrigin: "anonymous" })
       try {
+        // In two parts, because reading all the 3D code at once holds a slow phone up
+        const { loadShapes } = await import("@/components/town-load")
+        await Promise.all([loadShapes(), new Promise((next) => setTimeout(next))])
         const { startTown } = await import("@/components/town-scene")
         page.signal.throwIfAborted()
-        stop = await startTown(story, page.signal)
+        stop = await startTown(story, page.signal, () => !waiting.signal.aborted)
         story.classList.add("is-3d")
       } catch {
         story.querySelector("canvas")?.remove()
         if (!page.signal.aborted) story.classList.add("is-flat")
       }
     }
-    for (const sign of SIGNS) addEventListener(sign, start, { passive: true, signal: waiting.signal })
-    // Arriving part-way down (a link to a section, or the back button)
-    if (scrollY > 0) start()
+    const hurry = () => { waiting.abort(); start() }
+    for (const sign of SIGNS) addEventListener(sign, hurry, { passive: true, signal: waiting.signal })
+    // Everything else on the page comes first. Someone saving data gets the 3D only when they move
+    const saving = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData
+    // A second after arriving, the browser clears the last page away, and stalls if the graphics chip is busy then
+    const soon = () => setTimeout(start, Math.max(200, 1300 - performance.now()))
+    if (scrollY > 0) hurry() // arriving part-way down (a link to a section, or the back button)
+    else if (!saving && document.readyState === "complete") soon()
+    else if (!saving) addEventListener("load", soon, { once: true, signal: page.signal })
     return () => {
       waiting.abort()
       page.abort()

@@ -100,6 +100,21 @@ test.describe("the 3D town on the home page", () => {
     expect(errors).toEqual([])
   })
 
+  test("gets ready by itself, before the visitor moves", async ({ page }) => {
+    await page.goto("/")
+    await expect(page.locator(".story.is-3d canvas")).toBeVisible({ timeout: 45_000 })
+    expect(await page.evaluate(() => scrollY)).toBe(0)
+    await expect(page.locator(".story__still")).toBeHidden()
+    await expect(page.getByRole("heading", { level: 1 })).toBeInViewport({ ratio: 1 })
+  })
+
+  test("works the town's shapes out itself if their file can't be had", async ({ page }) => {
+    await page.route("**/town/shapes.bin", (route) => route.abort())
+    await page.goto("/")
+    await page.mouse.wheel(0, 400)
+    await expect(page.locator(".story.is-3d")).toBeVisible({ timeout: 45_000 })
+  })
+
   test("keeps the picture and the words when 3D can't run", async ({ page }) => {
     await page.addInitScript(() => { HTMLCanvasElement.prototype.getContext = () => null })
     await page.goto("/")
