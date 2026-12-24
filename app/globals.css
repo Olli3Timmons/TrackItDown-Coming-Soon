@@ -340,7 +340,7 @@ main:has(.story) + footer .close { padding-block: var(--section-gap-s); }
 .page__links { margin: var(--space-sm) 0 0; padding: 0; list-style: none; }
 .page__links a { display: inline-flex; align-items: center; min-height: 44px; }
 
-/* ---------- /download, /privacy, /terms ---------- */
+/* ---------- /privacy, /terms ---------- */
 .legal-page { padding-block: var(--space-2xl) var(--section-gap-s); }
 .legal-page:has(+ .legal-page--body) { padding-bottom: 0; }
 .legal-page--body { padding-top: var(--space-xl); }
@@ -401,8 +401,8 @@ main:has(.story) + footer .close { padding-block: var(--section-gap-s); }
   :root[data-theme="dark"] .bar__menu .to-light, :root:not([data-theme="dark"]) .bar__menu .to-dark { display: flex; }
 }
 
-/* /download already says the app is coming, so the shared close band would only repeat it; /support stays a plain help page */
-main:has(.legal-page--download, .support) + footer .close { display: none; }
+/* /download is the download page, so the shared close band would only repeat it; /support stays a plain help page */
+main:has(.get, .support) + footer .close { display: none; }
 
 /* ---------- More in the app: a swipe row on phones ----------
    The next card peeks in, so there is visibly more to see. */
@@ -410,14 +410,34 @@ main:has(.legal-page--download, .support) + footer .close { display: none; }
   .section :is(.features__head, .safety__head, .faq__head) { margin-bottom: var(--space-xl); }
 }
 
-/* ---------- A street grid behind /download, fading out from the words ---------- */
-/* On white in both modes, or a phone can't read it */
-.qr { display: flex; align-items: center; gap: var(--space-lg); margin: 0; }
-.qr img { width: 148px; height: 148px; border-radius: var(--radius-card); box-shadow: var(--shadow-card); }
-.qr figcaption { max-width: 24ch; }
-.legal-page--download { min-height: 70vh; padding-bottom: var(--space-3xl); }
-.legal-page--download { position: relative; isolation: isolate; --grid-at: 50% 35%; }
-.legal-page--download::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background-image: linear-gradient(var(--color-grid-strong) 1px, transparent 1px), linear-gradient(90deg, var(--color-grid-strong) 1px, transparent 1px); background-size: 48px 48px; background-position: center top; -webkit-mask-image: radial-gradient(85% 80% at var(--grid-at), black 45%, transparent); mask-image: radial-gradient(85% 80% at var(--grid-at), black 45%, transparent); }
+/* ---------- /download: the code beside the town on a phone ----------
+   phone-*.webp are cut from square-*.webp, and phones use the opening's tall-*.webp: remake them with it. */
+.get { overflow: clip; border-bottom: var(--rule-hair) solid var(--color-rule); }
+.get__grid { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 7fr); gap: var(--space-xl); min-height: min(46rem, calc(100svh - 73px)); padding-block: var(--space-xl); }
+.get__words { display: grid; gap: var(--space-lg); justify-items: start; align-content: center; }
+.get h1 { font-size: var(--text-display-s); }
+.get .lead { max-width: 34ch; color: var(--color-ink-2); }
+.get__first { display: grid; gap: var(--space-sm); justify-items: start; }
+.get__first p { font-weight: 600; }
+.get__scan { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-lg); margin: 0; }
+/* White in both modes, or a phone can't read it. The file has its own quiet margin. */
+.get__scan img { flex: none; width: 176px; height: 176px; border-radius: var(--radius-card); box-shadow: var(--shadow-card); }
+.get__scan figcaption { display: grid; flex: 1 1 0; gap: var(--space-2xs); min-width: min-content; max-width: 36ch; color: var(--color-ink-2); }
+.get__scan strong { font-size: var(--text-lg); line-height: 1.25; color: var(--color-ink); }
+.get__scan b { font-weight: 600; color: var(--color-ink); white-space: nowrap; }
+.get__safety { max-width: 52ch; font-size: var(--text-sm); color: var(--color-muted); }
+.get__safety strong { color: var(--color-ink); font-weight: 600; }
+.get__town { place-self: center end; width: 108%; max-width: 39rem; aspect-ratio: 960 / 953; margin-right: -6%; background: url("/images/town/phone-light.webp") center / contain no-repeat; }
+[data-theme="dark"] .get__town { background-image: url("/images/town/phone-dark.webp"); }
+@media (max-width: 60rem) {
+  .get__grid { grid-template-columns: minmax(0, 1fr); min-height: 0; padding-bottom: 0; }
+  .get__town { place-self: stretch; width: auto; max-width: none; height: min(92vw, 34rem); aspect-ratio: auto; margin: calc(-1 * var(--space-2xl)) calc(-1 * var(--gutter)) 0; background: url("/images/town/tall-light.webp") center / auto 100% no-repeat; }
+  [data-theme="dark"] .get__town { background-image: url("/images/town/tall-dark.webp"); }
+}
+@media (max-width: 40rem) {
+  .get__scan { gap: var(--space-md); }
+  .get__scan img { width: 132px; height: 132px; }
+}
 
 .faq__row summary { display: flex; align-items: center; justify-content: space-between; gap: var(--space-md); min-height: 64px; padding-block: var(--space-sm); cursor: pointer; list-style: none; }
 .faq__row summary::-webkit-details-marker { display: none; }

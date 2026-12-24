@@ -15,8 +15,9 @@ function GooglePlayBadge({ href, first }: { href: string; first?: boolean }) {
 // The live stores as buttons, then a matching one for a phone the app hasn't reached (owner, 2026-12-23). That one isn't a
 // link, because there is nowhere to go yet, and it is our own design: Apple licenses its logo and badge only for listed
 // apps. Before launch both are buttons to /download. `first` is for the ones on the opening screen: their badge loads early.
-export function StoreButtons({ first }: { first?: boolean }) {
-  const stores = storeButtons()
+// `live` leaves out a store that isn't open yet, where the words beside it already say so.
+export function StoreButtons({ first, live }: { first?: boolean; live?: boolean }) {
+  const stores = storeButtons().filter(({ href }) => href || !live)
   return (
     <div className="stores">
       <ul className="stores__list">

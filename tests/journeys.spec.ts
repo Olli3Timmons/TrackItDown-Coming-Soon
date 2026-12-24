@@ -13,6 +13,7 @@ test("an Android phone goes from /download straight to Google Play", async ({ re
 test("a computer gets a QR code and the Google Play badge", async ({ page }) => {
   await page.goto("/download")
   await expect(page.getByRole("img", { name: /QR code/ })).toBeVisible()
+  await expect(page.locator("main").getByText("trackitdown.co.uk/download")).toBeVisible()
   await expect(page.locator("main").getByRole("link", { name: "Get it on Google Play" })).toHaveAttribute("href", PLAY)
 })
 
@@ -22,6 +23,8 @@ test.describe("an iPhone", () => {
   test("is told the app isn't on iPhone yet, and where to go next", async ({ page }) => {
     await page.goto("/download")
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("TrackItDown isn’t on iPhone yet")
+    await expect(page.locator("main").getByRole("img", { name: /QR code/ })).toBeVisible()
+    await expect(page.locator("main").getByText("Coming soon on iPhone")).toHaveCount(0) // the heading says it
     await page.getByRole("link", { name: "Here’s what to do first" }).click()
     await expect(page).toHaveURL("/stolen-car")
   })
