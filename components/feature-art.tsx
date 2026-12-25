@@ -156,9 +156,9 @@ export function AnonArt() {
       <g transform="translate(99 174)">
         <rect className="scene__chip" width="162" height="36" rx="18" />
         <text className="scene__text scene__text--soft" x="22" y="23">From:</text>
-        {/* A name, drawn as a bar, slides away and "anonymous" takes its place */}
+        {/* A name, drawn as a bar, slides away and "a spotter" takes its place */}
         <g className="a-name" style={at(2000)}><rect className="scene__name" x="66" y="13" width="74" height="10" rx="5" /></g>
-        <g className="a-pop" style={at(2400)}><text className="scene__text" x="66" y="23">anonymous</text></g>
+        <g className="a-pop" style={at(2400)}><text className="scene__text" x="66" y="23">a spotter</text></g>
       </g>
     </Scene>
   )

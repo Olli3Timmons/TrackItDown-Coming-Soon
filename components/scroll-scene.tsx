@@ -29,7 +29,7 @@ export function ScrollScene({ className, length = 1000, children }: { className:
     // Starts as the drawing's top nears the bottom of the window, ends when it reaches the middle. Below 0 means hidden.
     const target = () => {
       const { top, height } = el.getBoundingClientRect()
-      if (!height) return -1
+      if (!height || top > innerHeight * 2) return -1 // still far off: starting it now would only slow the page's first moments
       const start = innerHeight * 0.92
       const end = innerHeight * 0.5 - height / 2
       return clamp((start - top) / (start - end))

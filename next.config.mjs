@@ -1,5 +1,8 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // Next.js would otherwise write its own AGENTS.md into the project whenever the dev server runs. CLAUDE.md does that job
+  agentRules: false,
+  experimental: { agentUpgrade: false },
   // A stray package-lock.json in the user's home folder made Next pick the wrong root (broke CSS hot reload)
   turbopack: {
     root: import.meta.dirname,

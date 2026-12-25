@@ -21,7 +21,7 @@ export const faqs = [
   },
   {
     q: "Can I report a sighting anonymously?",
-    a: "Yes. Turn on anonymous mode in the app's settings, or switch it on when you send a sighting, and the owner sees your sighting, not who sent it.",
+    a: "You can hide your name from the owner. Choose “Hide my name” when you send a sighting, or in the app's settings. We still know which account sent it.",
   },
   {
     q: "How do sightings reach the police?",
@@ -52,6 +52,7 @@ const groups = [
 const more: Record<number, { href: string; label: string }> = {
   1: { href: "/stolen-car", label: "What to do first if your car is stolen" },
   3: { href: "/app/terms", label: "Read the app’s terms" },
+  4: { href: "/report-a-sighting", label: "How to report a sighting" },
   6: { href: "/app/privacy", label: "Read the app’s privacy policy" },
   7: { href: "/download", label: "Get the app" },
 }

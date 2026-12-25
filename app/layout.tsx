@@ -22,7 +22,7 @@ export const metadata: Metadata = {
     default: 'TrackItDown: stolen vehicle alerts near you (UK)',
     template: '%s | Trackitdown',
   },
-  description: 'Report a stolen car, van or bike in under a minute. People nearby get an alert, and their sightings appear on a map you can share with the police.',
+  description: 'Report a stolen car, van or motorbike in under a minute. People nearby get an alert, and their sightings appear on a map you can share with the police.',
   openGraph: {
     title: 'TrackItDown: stolen vehicle? Let your area look out.',
     description: 'Report a stolen vehicle in under a minute. People nearby get an alert and send sightings to your map.',
@@ -55,8 +55,9 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: js }} />
       </head>
       <body>
-        {/* Light until the visitor chooses; the choice is kept in their browser */}
-        <ThemeProvider attribute="data-theme" defaultTheme="light" enableSystem={false} disableTransitionOnChange>
+        {/* Light until the visitor chooses; the choice is kept in their browser. Not `disableTransitionOnChange`: it restyles
+            the whole page twice on every visit, so the switch in the header does that job when it is pressed */}
+        <ThemeProvider attribute="data-theme" defaultTheme="light" enableSystem={false}>
           <Header />
           {children}
           <Footer />
