@@ -6,9 +6,11 @@ import { StoreButtons } from "@/components/store-buttons"
 import { LAUNCHED, platformsFor } from "@/lib/store"
 import { share } from "@/lib/share"
 
-// Every tip comes from the pages in SOURCES (read 11 December 2026). If you add one, it needs a source there.
+// Every tip comes from the pages in SOURCES (read 29 December 2026). If you add one, it needs a source there.
 const SOURCES = {
   scotland: "https://www.scotland.police.uk/what-s-happening/news/2024/march/advice-to-motorists-following-vehicle-thefts-in-ayrshire",
+  scotlandAdvice: "https://www.scotland.police.uk/advice/car-and-van-theft/",
+  gloucestershire: "https://www.gloucestershire.police.uk/cp/crime-prevention/keeping-vehicles-safe/preventing-car-vehicle-theft/",
   avon: "https://www.avonandsomerset.police.uk/crime-prevention-advice/keep-your-vehicles-safe/prevent-vehicle-theft/",
   greenwich: "https://www.royalgreenwich.gov.uk/news/2024/tips-how-prevent-car-theft",
 }
@@ -32,7 +34,7 @@ const jsonLd = {
   description: DESCRIPTION,
   image: `${SITE}/opengraph-image`,
   datePublished: "2026-12-11", // the day the page first went into the repo (git history)
-  dateModified: "2026-12-11", // the "We checked this page" date at the foot of the page
+  dateModified: "2026-12-29", // the "We checked this page" date at the foot of the page
   mainEntityOfPage: `${SITE}/prevent-car-theft`,
   author: publisher,
   publisher,
@@ -68,6 +70,8 @@ export default function PreventCarTheftPage() {
               <li>Keep your key, and any spare, away from your car, doors and windows.</li>
               <li>Put it in a signal-blocking pouch, also called a Faraday pouch.</li>
               <li>If you can turn off your key&rsquo;s wireless signal, do that when you&rsquo;re not using it.</li>
+              <li>Check the pouch still works every few months.</li>
+              <li>If you buy a second-hand car, have its keys reprogrammed.</li>
             </ul>
           </div>
         </section>
@@ -80,6 +84,9 @@ export default function PreventCarTheftPage() {
               <li>
                 An alarm and an immobiliser, which stops the car starting without the right key. If your car has neither,
                 think about getting them fitted. Look for a Thatcham rating.
+              </li>
+              <li>
+                A cover or lock for the diagnostic port, the socket garages plug into. Thieves can use it to start some cars.
               </li>
               <li>A tracker, which can help the police find your car quickly if it&rsquo;s taken.</li>
             </ul>
@@ -100,6 +107,10 @@ export default function PreventCarTheftPage() {
           <h2>What shouldn&rsquo;t I leave in my car?</h2>
           <div className="page__body">
             <ul>
+              <li>
+                Your keys, even for a minute. Turn the engine off and take them with you, even if you&rsquo;re defrosting the
+                car.
+              </li>
               <li>Your logbook and service history. Keep them at home, because they make a stolen car easier to sell.</li>
               <li>Bags, wallets, sat-navs and other valuables.</li>
             </ul>
@@ -134,10 +145,12 @@ export default function PreventCarTheftPage() {
           <div className="page__body">
             <ul>
               <li><a href={SOURCES.scotland}>Police Scotland</a></li>
+              <li><a href={SOURCES.scotlandAdvice}>Police Scotland: car and van theft</a></li>
               <li><a href={SOURCES.avon}>Avon and Somerset Police</a></li>
+              <li><a href={SOURCES.gloucestershire}>Gloucestershire Constabulary</a></li>
               <li><a href={SOURCES.greenwich}>Royal Borough of Greenwich</a></li>
             </ul>
-            <p>We checked this page against them on 11 December 2026.</p>
+            <p>We checked this page against them on 29 December 2026.</p>
           </div>
         </section>
       </article>
