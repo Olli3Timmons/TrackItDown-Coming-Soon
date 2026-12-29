@@ -20,6 +20,12 @@ const CLAIMS = {
   police: "https://www.askthe.police.uk/faq/?id=8573fc5d-317d-ec11-8d21-6045bd0e67bf",
   ombudsman: "https://www.financial-ombudsman.org.uk/consumers/complaints-can-help/insurance/motor-insurance/vehicle-theft",
 }
+// Finding a car: number plate cameras (used by police across the UK), and devices left inside that can be tracked. Never
+// suggest looking for the car, or going to where a device says it is.
+const FINDING = {
+  psni: "https://www.psni.police.uk/about-us/our-policies-and-procedures/automatic-number-plate-recognition",
+  college: "https://www.college.police.uk/guidance/residential-burglary/initial-response",
+}
 // Collecting a found car: GOV.UK doesn't cover it, so these are the police forces' own pages, checked the same day.
 const FOUND = {
   met: "https://www.met.police.uk/advice/advice-and-information/vr/vehicle-recovery/lost-stolen/lost-or-stolen-vehicles/",
@@ -121,12 +127,24 @@ export default function StolenCarPage() {
           </div>
         </section>
         <section className="page__row">
-          <h2><span className="page__num">3.</span> Ask people to look out for it</h2>
+          <h2><span className="page__num">3.</span> Help find your stolen car</h2>
           <div className="page__body">
             <p>
-              Ask neighbours and nearby businesses whether their cameras caught anything, and pass what you find to the
-              police. If you or anyone else spots your car, don&rsquo;t approach it. Note where and when, and tell the police.
+              Leave the searching to the police. They have cameras that read number plates, which can help them spot stolen
+              vehicles. Here&rsquo;s how you can help:
             </p>
+            <ul>
+              <li>
+                Ask neighbours and nearby businesses whether their cameras caught anything. Pass what you find to the police.
+              </li>
+              <li>
+                If you left a phone, or anything else you can track, in the car, tell the police where it is. Don&rsquo;t go
+                there yourself.
+              </li>
+              <li>
+                If you or anyone else spots your car, don&rsquo;t approach it. Note where and when, and tell the police.
+              </li>
+            </ul>
             <p>
               TrackItDown, our app, {LAUNCHED ? "is on" : "is coming to"} {platformsFor()}. It lets you report a stolen
               vehicle so people nearby get an alert, and their sightings appear on a map you can share with the police. It
@@ -200,7 +218,9 @@ export default function StolenCarPage() {
               <a href={FOUND.psni}>Police Service of Northern Ireland</a>. The advice on trackers, and on
               checking whether it&rsquo;s been towed, comes from <a href={TOWED}>Thames Valley Police</a>. The advice on
               insurance claims comes from <a href={CLAIMS.police}>Ask the Police</a> and the{" "}
-              <a href={CLAIMS.ombudsman}>Financial Ombudsman Service</a>. We checked this page against them on 29 December 2026.
+              <a href={CLAIMS.ombudsman}>Financial Ombudsman Service</a>. The advice on finding a car comes from
+              the <a href={FINDING.psni}>Police Service of Northern Ireland</a> and the{" "}
+              <a href={FINDING.college}>College of Policing</a>. We checked this page against them on 29 December 2026.
             </p>
             <p>
               To protect your next car, read <Link href="/prevent-car-theft">how to stop your car being stolen</Link>.
