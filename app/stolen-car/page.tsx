@@ -7,8 +7,14 @@ import { LAUNCHED, platformsFor } from "@/lib/store"
 import { share } from "@/lib/share"
 
 // The official steps come from GOV.UK, "What to do if your vehicle has been stolen" (linked at the foot of the page,
-// checked 10 December 2026). If that guidance changes, change this page and the date with it.
+// checked 29 December 2026). If that guidance changes, change this page and the date with it.
 const GOVUK = "https://www.gov.uk/what-to-do-if-your-vehicle-has-been-stolen"
+// Collecting a found car: GOV.UK doesn't cover it, so these are the police forces' own pages, checked the same day.
+const FOUND = {
+  met: "https://www.met.police.uk/advice/advice-and-information/vr/vehicle-recovery/lost-stolen/lost-or-stolen-vehicles/",
+  scotland: "https://www.scotland.police.uk/contact-us/vehicle-recovery-scheme/",
+  psni: "https://www.psni.police.uk/safety-and-support/roads-and-driving/recovering-stolen-vehicles",
+}
 
 const HEADLINE = "What to do if your car is stolen"
 const DESCRIPTION = "Your car has been stolen: report it to the police, get a crime reference number, tell your insurer, then DVLA. The steps in order, for UK drivers."
@@ -29,7 +35,7 @@ const jsonLd = {
   description: DESCRIPTION,
   image: `${SITE}/opengraph-image`,
   datePublished: "2026-12-10", // the day the page first went into the repo (git history)
-  dateModified: "2026-12-10", // the "We checked this page" date at the foot of the page
+  dateModified: "2026-12-29", // the "We checked this page" date at the foot of the page
   mainEntityOfPage: `${SITE}/stolen-car`,
   author: publisher,
   publisher,
@@ -52,7 +58,8 @@ export default function StolenCarPage() {
             </p>
             <p>
               If your car has been stolen, report it to the police on 101 and get a crime reference number. Then call your
-              insurer, and tell DVLA if they pay out. Here are the steps in order, for cars and vans in the UK.
+              insurer, and tell DVLA if they pay out. Here are the steps in order, and what to do if the police find it, for
+              cars and vans in the UK.
             </p>
           </div>
           <div className="ink page__art" aria-hidden="true"><StolenArt /></div>
@@ -107,6 +114,31 @@ export default function StolenCarPage() {
           </div>
         </section>
         <section className="page__row">
+          <h2>How to recover your car if the police find it</h2>
+          <div className="page__body">
+            <p>
+              Don&rsquo;t go and get it yourself. If you know where your car is, leave it there and tell the police. If they
+              find it, they&rsquo;ll usually have it moved somewhere safe. You&rsquo;ll then be told where it is and how to
+              collect it, often by letter.
+            </p>
+            <ul>
+              <li>
+                If you&rsquo;ve made a claim, speak to your insurer before you arrange collection. They may want to collect
+                the car themselves.
+              </li>
+              <li>
+                Call before you travel. Ask which documents and keys to bring, and whether there&rsquo;s anything to pay.
+              </li>
+              <li>
+                Don&rsquo;t leave it long. Some police forces charge for storage, and some dispose of cars that aren&rsquo;t
+                collected within days.
+              </li>
+              <li>Have a garage check the car before you drive it. It may have been damaged.</li>
+            </ul>
+            <p>The rules vary between police forces, so follow the instructions you&rsquo;re given.</p>
+          </div>
+        </section>
+        <section className="page__row">
           <h2>If you have a private number plate</h2>
           <div className="page__body">
             <p>
@@ -127,8 +159,11 @@ export default function StolenCarPage() {
           <h2>Where this advice comes from</h2>
           <div className="page__body">
             <p>
-              Check the full rules in the <a href={GOVUK}>GOV.UK guide to stolen vehicles</a>. We checked this page against
-              it on 10 December 2026.
+              Check the full rules in the <a href={GOVUK}>GOV.UK guide to stolen vehicles</a>. The advice on collecting a
+              found car comes from the <a href={FOUND.met}>Metropolitan Police</a>,{" "}
+              <a href={FOUND.scotland}>Police Scotland</a> and the{" "}
+              <a href={FOUND.psni}>Police Service of Northern Ireland</a>. We checked this page against them on 29 December
+              2026.
             </p>
             <p>
               To protect your next car, read <Link href="/prevent-car-theft">how to stop your car being stolen</Link>.
