@@ -11,7 +11,8 @@ import { share } from "@/lib/share"
 const GOVUK = "https://www.gov.uk/what-to-do-if-your-vehicle-has-been-stolen"
 // Links to online reporting for all four UK nations. The guide above only mentions 101, so 101 stays first.
 const REPORT = "https://www.gov.uk/report-crime"
-// An English force, so the page says "In England". Who tows cars in the other nations hasn't been checked.
+// Towing and trackers. An English force, so the page says "In England" for towing: who tows cars in the other nations
+// hasn't been checked.
 const TOWED = "https://www.thamesvalley.police.uk/ro/report/lsv/report-lost-or-stolen-vehicle/"
 // Collecting a found car: GOV.UK doesn't cover it, so these are the police forces' own pages, checked the same day.
 const FOUND = {
@@ -86,6 +87,10 @@ export default function StolenCarPage() {
             <p>
               You&rsquo;ll get a crime reference number. Keep it, because your insurer will need it. The police tell DVLA
               about the theft, and tell DVLA if the vehicle is found.
+            </p>
+            <p>
+              If your car has a tracker, call the tracking company straight away too. Don&rsquo;t go to where it says the car
+              is. Tell the police instead.
             </p>
           </div>
         </section>
@@ -172,9 +177,9 @@ export default function StolenCarPage() {
               Check the full rules in the <a href={GOVUK}>GOV.UK guide to stolen vehicles</a>. The advice on collecting a
               found car comes from the <a href={FOUND.met}>Metropolitan Police</a>,{" "}
               <a href={FOUND.scotland}>Police Scotland</a> and the{" "}
-              <a href={FOUND.psni}>Police Service of Northern Ireland</a>. The advice on checking whether it&rsquo;s been
-              towed comes from <a href={TOWED}>Thames Valley Police</a>. We checked this page against them on 29 December
-              2026.
+              <a href={FOUND.psni}>Police Service of Northern Ireland</a>. The advice on trackers, and on
+              checking whether it&rsquo;s been towed, comes from <a href={TOWED}>Thames Valley Police</a>. We checked this
+              page against them on 29 December 2026.
             </p>
             <p>
               To protect your next car, read <Link href="/prevent-car-theft">how to stop your car being stolen</Link>.
