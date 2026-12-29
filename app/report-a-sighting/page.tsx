@@ -43,6 +43,7 @@ export default function ReportASightingPage() {
               <li>Choose &ldquo;Hide my name&rdquo;, then send it.</li>
             </ol>
             <p>If you can&rsquo;t take a photo safely, don&rsquo;t take one. Tell the police what you saw instead.</p>
+            <p><a href="/app/safety">Read the safety rules</a> before you report a sighting.</p>
           </div>
         </section>
         <section className="page__row">
