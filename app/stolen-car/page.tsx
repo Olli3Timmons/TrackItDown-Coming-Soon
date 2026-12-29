@@ -14,6 +14,12 @@ const REPORT = "https://www.gov.uk/report-crime"
 // Towing and trackers. An English force, so the page says "In England" for towing: who tows cars in the other nations
 // hasn't been checked.
 const TOWED = "https://www.thamesvalley.police.uk/ro/report/lsv/report-lost-or-stolen-vehicle/"
+// Insurance claims. Never say what an insurer will pay, accept or refuse. The ombudsman isn't one of the usual official
+// sources (CLAUDE.md, section 7): Oliver approved it on 29 December 2026.
+const CLAIMS = {
+  police: "https://www.askthe.police.uk/faq/?id=8573fc5d-317d-ec11-8d21-6045bd0e67bf",
+  ombudsman: "https://www.financial-ombudsman.org.uk/consumers/complaints-can-help/insurance/motor-insurance/vehicle-theft",
+}
 // Collecting a found car: GOV.UK doesn't cover it, so these are the police forces' own pages, checked the same day.
 const FOUND = {
   met: "https://www.met.police.uk/advice/advice-and-information/vr/vehicle-recovery/lost-stolen/lost-or-stolen-vehicles/",
@@ -95,9 +101,23 @@ export default function StolenCarPage() {
           </div>
         </section>
         <section className="page__row">
-          <h2><span className="page__num">2.</span> Tell your insurance company</h2>
+          <h2><span className="page__num">2.</span> Claim on your car insurance</h2>
           <div className="page__body">
-            <p>Call them straight away with your crime reference number. They&rsquo;ll tell you how to make a claim.</p>
+            <p>
+              Call your insurer straight away with your crime reference number. They&rsquo;ll tell you how to make a claim and
+              what they need from you.
+            </p>
+            <ul>
+              <li>
+                Check what your policy says about theft, including any rules about keys or leaving the car unattended.
+              </li>
+              <li>Tell your insurer if anything changes, such as the police finding the car.</li>
+            </ul>
+            <p>
+              If you&rsquo;re unhappy with how they handle your claim, complain to them first. You can go to the{" "}
+              <a href={CLAIMS.ombudsman}>Financial Ombudsman Service</a> if you don&rsquo;t agree with their final response, or
+              don&rsquo;t get one within eight weeks.
+            </p>
           </div>
         </section>
         <section className="page__row">
@@ -178,8 +198,9 @@ export default function StolenCarPage() {
               found car comes from the <a href={FOUND.met}>Metropolitan Police</a>,{" "}
               <a href={FOUND.scotland}>Police Scotland</a> and the{" "}
               <a href={FOUND.psni}>Police Service of Northern Ireland</a>. The advice on trackers, and on
-              checking whether it&rsquo;s been towed, comes from <a href={TOWED}>Thames Valley Police</a>. We checked this
-              page against them on 29 December 2026.
+              checking whether it&rsquo;s been towed, comes from <a href={TOWED}>Thames Valley Police</a>. The advice on
+              insurance claims comes from <a href={CLAIMS.police}>Ask the Police</a> and the{" "}
+              <a href={CLAIMS.ombudsman}>Financial Ombudsman Service</a>. We checked this page against them on 29 December 2026.
             </p>
             <p>
               To protect your next car, read <Link href="/prevent-car-theft">how to stop your car being stolen</Link>.
