@@ -9,6 +9,10 @@ import { share } from "@/lib/share"
 // The official steps come from GOV.UK, "What to do if your vehicle has been stolen" (linked at the foot of the page,
 // checked 29 December 2026). If that guidance changes, change this page and the date with it.
 const GOVUK = "https://www.gov.uk/what-to-do-if-your-vehicle-has-been-stolen"
+// Links to online reporting for all four UK nations. The guide above only mentions 101, so 101 stays first.
+const REPORT = "https://www.gov.uk/report-crime"
+// An English force, so the page says "In England". Who tows cars in the other nations hasn't been checked.
+const TOWED = "https://www.thamesvalley.police.uk/ro/report/lsv/report-lost-or-stolen-vehicle/"
 // Collecting a found car: GOV.UK doesn't cover it, so these are the police forces' own pages, checked the same day.
 const FOUND = {
   met: "https://www.met.police.uk/advice/advice-and-information/vr/vehicle-recovery/lost-stolen/lost-or-stolen-vehicles/",
@@ -57,17 +61,23 @@ export default function StolenCarPage() {
               <strong>If your car is being stolen right now, call 999.</strong>{" "}Don&rsquo;t try to stop the thieves yourself.
             </p>
             <p>
-              If your car has been stolen, report it to the police on 101 and get a crime reference number. Then call your
-              insurer, and tell DVLA if they pay out. Here are the steps in order, and what to do if the police find it, for
-              cars and vans in the UK.
+              If your car has been stolen, report it to the police on 101 or online, and get a crime reference number. Then
+              call your insurer, and tell DVLA if they pay out. Here are the steps in order, and what to do if the police
+              find it, for cars and vans in the UK.
             </p>
           </div>
           <div className="ink page__art" aria-hidden="true"><StolenArt /></div>
         </div>
         <section className="page__row">
-          <h2><span className="page__num">1.</span> Report it to the police</h2>
+          <h2><span className="page__num">1.</span> Report your stolen car to the police</h2>
           <div className="page__body">
-            <p>Dial 101 and ask for your local police. Have these ready:</p>
+            <p>
+              First, check where you parked and whether it&rsquo;s been towed away. In England, ask the local council.
+            </p>
+            <p>
+              If it&rsquo;s been stolen, call 101 and ask for your local police, or{" "}
+              <a href={REPORT}>report it online</a>. Have these ready:
+            </p>
             <ul>
               <li>registration number</li>
               <li>make and model</li>
@@ -94,8 +104,8 @@ export default function StolenCarPage() {
             </p>
             <p>
               TrackItDown, our app, {LAUNCHED ? "is on" : "is coming to"} {platformsFor()}. It lets you report a stolen
-              vehicle so people nearby get an alert, and their sightings appear on a map you can share with the police.{" "}
-              <Link href="/#how-it-works">See how it works</Link>.
+              vehicle so people nearby get an alert, and their sightings appear on a map you can share with the police. It
+              doesn&rsquo;t report the theft to the police, so do step 1 first. <Link href="/#how-it-works">See how it works</Link>.
             </p>
             <p>
               <SafetyLine />
@@ -162,7 +172,8 @@ export default function StolenCarPage() {
               Check the full rules in the <a href={GOVUK}>GOV.UK guide to stolen vehicles</a>. The advice on collecting a
               found car comes from the <a href={FOUND.met}>Metropolitan Police</a>,{" "}
               <a href={FOUND.scotland}>Police Scotland</a> and the{" "}
-              <a href={FOUND.psni}>Police Service of Northern Ireland</a>. We checked this page against them on 29 December
+              <a href={FOUND.psni}>Police Service of Northern Ireland</a>. The advice on checking whether it&rsquo;s been
+              towed comes from <a href={TOWED}>Thames Valley Police</a>. We checked this page against them on 29 December
               2026.
             </p>
             <p>
