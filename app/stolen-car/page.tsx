@@ -26,6 +26,16 @@ const FINDING = {
   psni: "https://www.psni.police.uk/about-us/our-policies-and-procedures/automatic-number-plate-recognition",
   college: "https://www.college.police.uk/guidance/residential-burglary/initial-response",
 }
+// Stolen or copied number plates, and break-ins, checked the same day.
+const PLATES = {
+  stolen: "https://www.gov.uk/report-stolen-number-plate",
+  supplier: "https://www.gov.uk/number-plate-supplier",
+  cloned: "https://www.gov.uk/report-cloned-number-plate",
+}
+const BREAK_IN = {
+  police: "https://www.askthe.police.uk/faq/?id=3cff62b1-1184-ec11-8d21-6045bd0f03e3",
+  scotland: "https://www.scotland.police.uk/advice/car-and-van-theft/",
+}
 // Collecting a found car: GOV.UK doesn't cover it, so these are the police forces' own pages, checked the same day.
 const FOUND = {
   met: "https://www.met.police.uk/advice/advice-and-information/vr/vehicle-recovery/lost-stolen/lost-or-stolen-vehicles/",
@@ -167,6 +177,23 @@ export default function StolenCarPage() {
           </div>
         </section>
         <section className="page__row">
+          <h2>Can I track my stolen car?</h2>
+          <div className="page__body">
+            <p>Only if the car, or something inside it, already had a tracking device.</p>
+            <ul>
+              <li>If your car has a tracker, call the tracking company straight away, and tell the police.</li>
+              <li>Not sure if tracking was built in? Ask the company that made your car.</li>
+              <li>
+                If you left a phone or another device you can track in the car, tell the police where it&rsquo;s showing.
+              </li>
+            </ul>
+            <p>
+              Don&rsquo;t go there yourself. TrackItDown doesn&rsquo;t track your car. It alerts people nearby, and their
+              sightings appear on a map you can share with the police.
+            </p>
+          </div>
+        </section>
+        <section className="page__row">
           <h2>How to recover your car if the police find it</h2>
           <div className="page__body">
             <p>
@@ -209,6 +236,40 @@ export default function StolenCarPage() {
           </div>
         </section>
         <section className="page__row">
+          <h2>What if only my number plates were stolen?</h2>
+          <div className="page__body">
+            <p>
+              Report it to the police and get a crime reference number. Then write to DVLA with that number and your
+              registration number. <a href={PLATES.stolen}>GOV.UK has the address</a>.
+            </p>
+            <p>
+              You&rsquo;ll need new plates before you can drive the car. Get them from
+              a <a href={PLATES.supplier}>registered number plate supplier</a>. They&rsquo;ll need to see original documents,
+              such as your passport and log book (V5C).
+            </p>
+            <p>
+              If you&rsquo;re sent a fine for something you didn&rsquo;t do, someone may be using your registration number.
+              Follow the <a href={PLATES.cloned}>GOV.UK steps for cloned number plates</a>.
+            </p>
+          </div>
+        </section>
+        <section className="page__row">
+          <h2>What if my car was broken into, but not taken?</h2>
+          <div className="page__body">
+            <p>
+              If it&rsquo;s happening now, call 999. If not, <a href={REPORT}>report it to the police online</a> or on 101,
+              even if you don&rsquo;t plan to claim on your insurance.
+            </p>
+            <p>
+              If the thief may have touched something, ask the police about fingerprints. Until then, handle it as little as
+              you can, and wear gloves.
+            </p>
+            <p>
+              Then call your insurer. Check what you&rsquo;re covered for, and ask if you should replace the locks.
+            </p>
+          </div>
+        </section>
+        <section className="page__row">
           <h2>Where this advice comes from</h2>
           <div className="page__body">
             <p>
@@ -220,7 +281,12 @@ export default function StolenCarPage() {
               insurance claims comes from <a href={CLAIMS.police}>Ask the Police</a> and the{" "}
               <a href={CLAIMS.ombudsman}>Financial Ombudsman Service</a>. The advice on finding a car comes from
               the <a href={FINDING.psni}>Police Service of Northern Ireland</a> and the{" "}
-              <a href={FINDING.college}>College of Policing</a>. We checked this page against them on 29 December 2026.
+              <a href={FINDING.college}>College of Policing</a>.
+            </p>
+            <p>
+              The advice on number plates comes from GOV.UK, linked in that section. The advice on break-ins comes
+              from <a href={BREAK_IN.police}>Ask the Police</a>{" "}
+              and <a href={BREAK_IN.scotland}>Police Scotland</a>. We checked this page against them all on 29 December 2026.
             </p>
             <p>
               To protect your next car, read <Link href="/prevent-car-theft">how to stop your car being stolen</Link>.
