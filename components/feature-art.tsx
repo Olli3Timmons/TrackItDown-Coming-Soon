@@ -266,6 +266,26 @@ export function StolenArt() {
   )
 }
 
+// Checking a car before you buy: the number in the log book is the number on the car. The number is only marks
+export function LogBookArt() {
+  const vin = "h7 m5 0 h7 m5 0 h3 m5 0 h7 m5 0 h7 m5 0 h3 m5 0 h7"
+  return (
+    <Scene>
+      <Line d="M-20 208 H380" />
+      <Line className="ln--white" d={box(14, 14, 138, 160, 10)} />
+      <text className="scene__text scene__text--dark" x="28" y="42">Log book</text>
+      <path className="ln ln--thin" d="M28 60 h108 M28 76 h84 M28 92 h96" />
+      <text className="scene__text scene__text--dark" x="28" y="126">VIN</text>
+      <path className="ln" d={`M28 148 ${vin}`} />
+      <g transform="translate(166 138) scale(0.9)"><Car /></g>
+      <Line className="ln--thin" d="M262 92 V146" />
+      <Line className="ln--white" d={box(196, 22, 138, 70, 10)} />
+      <text className="scene__text scene__text--dark" x="210" y="50">VIN on the car</text>
+      <path className="ln" d={`M210 72 ${vin}`} />
+    </Scene>
+  )
+}
+
 // A key in a signal-blocking pouch, and the car parked under a street light
 export function PouchArt() {
   return (

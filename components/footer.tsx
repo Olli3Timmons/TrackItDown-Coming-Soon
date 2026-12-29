@@ -15,6 +15,7 @@ const links = [
   { href: "/prevent-car-theft", label: "Prevent theft" },
   { href: "/stolen-vehicle-alerts", label: "Stolen vehicle alerts" },
   { href: "/report-a-sighting", label: "Report a sighting" },
+  { href: "/check-if-a-car-is-stolen", label: "Check a car" },
   { href: "/about", label: "About" },
   { href: "/support", label: "Support" },
   { href: "/privacy", label: "Privacy" },

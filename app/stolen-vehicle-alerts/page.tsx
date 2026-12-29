@@ -58,6 +58,10 @@ export default function StolenVehicleAlertsPage() {
               Vehicles that people report on TrackItDown, in the area you chose. It won&rsquo;t show every theft near you. We
               don&rsquo;t check that a listed vehicle was stolen.
             </p>
+            <p>
+              If you&rsquo;re checking a car before you buy it, see{" "}
+              <Link href="/check-if-a-car-is-stolen">how to check if a car is stolen</Link>.
+            </p>
             <p>TrackItDown is independent. It isn&rsquo;t connected to any police force.</p>
           </div>
         </section>

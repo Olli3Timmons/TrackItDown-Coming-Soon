@@ -31,7 +31,7 @@ test.describe("an iPhone", () => {
 })
 
 test("store buttons show what is live: Google Play links, iPhone is coming soon and not a link, no App Store link", async ({ page }) => {
-  for (const path of ["/", "/stolen-car", "/prevent-car-theft", "/stolen-vehicle-alerts", "/report-a-sighting"]) {
+  for (const path of ["/", "/stolen-car", "/prevent-car-theft", "/stolen-vehicle-alerts", "/report-a-sighting", "/check-if-a-car-is-stolen"]) {
     await page.goto(path)
     const main = page.locator("main")
     await expect(main.getByRole("link", { name: "Get it on Google Play" }).first()).toHaveAttribute("href", PLAY)
