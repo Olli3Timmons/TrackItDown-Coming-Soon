@@ -1,11 +1,9 @@
-// The app is app-only and both stores go live at launch. Until then both links stay null: the store buttons say
-// "coming soon" and open /download. They are our own design: Apple and Google license their badges for listed apps.
-// TODO(founder): at launch, paste the two store listing URLs here. That one change points the store buttons at the
-// stores, adds "Get the app" to the nav, and turns on /download's store links and phone redirect.
+// The app's two store listings: Android since 21 December 2026, iPhone since 30 December 2026. Set one back to null if a
+// store takes the app down: its button then says "Coming soon on" that phone, and /download stops sending phones there.
 // "referrer" tells Google Play the visit came from this site, so Play Console can count it (owner, 2026-12-21). The same
 // for everyone: it says nothing about the visitor.
 export const STORE_URLS: { ios: string | null; android: string | null } = {
-  ios: null,
+  ios: "https://apps.apple.com/gb/app/trackitdown/id6837738609",
   android: "https://play.google.com/store/apps/details?id=com.olliet97.trackitdown&referrer=utm_source%3Dtrackitdown.co.uk%26utm_medium%3Dwebsite",
 }
 
@@ -23,12 +21,12 @@ export const MAIN_ACTION = LAUNCHED
   : { label: "See how it works", href: "/#how-it-works" }
 
 // The two stores. Before launch both open /download, which says the app isn't out. If one store lists first, the other
-// has no link: its button says "Coming soon on" that phone, and can't be pressed.
+// has no link: its button says "Coming soon on" that phone, and can't be pressed. Apple's rules put its badge first.
 export function storeButtons(urls: typeof STORE_URLS = STORE_URLS) {
   const soon = urls.ios || urls.android ? null : "/download"
   return [
-    { name: "Google Play", phone: "Android", lead: urls.android ? "Get it on" : "Coming soon to", href: urls.android ?? soon },
     { name: "App Store", phone: "iPhone", lead: urls.ios ? "Download on the" : "Coming soon to the", href: urls.ios ?? soon },
+    { name: "Google Play", phone: "Android", lead: urls.android ? "Get it on" : "Coming soon to", href: urls.android ?? soon },
   ]
 }
 

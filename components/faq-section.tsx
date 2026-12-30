@@ -35,8 +35,8 @@ export const faqs = [
   },
   {
     q: "Where can I get the app?",
-    // TODO(founder): iPhone launch date, once known. Never say or imply the app is free (owner, 2026-12-14)
-    a: "On Google Play, for Android. It's coming to iPhone, but we don't have a date yet.",
+    // Never say or imply the app is free (owner, 2026-12-14)
+    a: "On the App Store, for iPhone, and on Google Play, for Android.",
   },
 ]
 
