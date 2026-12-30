@@ -4,8 +4,9 @@
 // The safety words must be in the page's own content (<main>): the footer repeats them, so a loss could hide there.
 const base = (process.argv[2] ?? "http://localhost:3000").replace(/\/$/, "")
 const PLAY = "https://play.google.com/store/apps/details?id=com.olliet97.trackitdown"
-// An iPhone, because /download sends Android phones on to Google Play
-const headers = { "user-agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 Mobile/15E148" }
+const APPLE = "https://apps.apple.com/gb/app/trackitdown/id6837738609"
+// A computer, because /download sends phones on to their store
+const headers = { "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36" }
 
 const words = (html) =>
   html.replace(/<script[\s\S]*?<\/script>/g, " ").replace(/<[^>]+>/g, " ").replace(/&(rsquo|#x27|#39);/g, "'").replace(/’/g, "'").replace(/\s+/g, " ")
@@ -37,11 +38,11 @@ await Promise.all([...SAFETY, "/privacy", "/terms"].map(async (path) => {
   // No prices. The one amount allowed is DVLA's own fee on /stolen-car.
   const money = (html.match(/£\s?[\d,]+/g) ?? []).filter((m) => !(path === "/stolen-car" && m === "£80"))
   check(path, !money.length, `shows money: ${[...new Set(money)].join(", ")}`)
-  // Store buttons: Google Play is live, the App Store isn't
-  check(path, !/apps\.apple\.com/.test(html), "links to the App Store, but the app isn't on it")
+  // Store buttons: both stores are live
+  check(path, !/coming (soon )?(to|on) |isn't on (iPhone|Android) yet/i.test(words(html)), "says a store is still to come")
   if (path === "/" || path === "/download") {
     check(path, part(html, "main").includes(PLAY), "no link to the Google Play listing")
-    check(path, /coming (soon )?(to|on) (the App Store|iPhone)|isn't on iPhone yet/i.test(main), "doesn't say iPhone is still to come")
+    check(path, part(html, "main").includes(APPLE), "no link to the App Store listing")
   }
   if (path === "/stolen-car") check(path, main.indexOf("999") < main.indexOf("101"), "mentions 101 before 999")
   if (path === "/support") check(path, html.includes('id="delete-account"'), "no #delete-account section (Google Play links to it)")

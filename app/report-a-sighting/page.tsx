@@ -6,7 +6,7 @@ import { share } from "@/lib/share"
 
 // What the owner sees, and the photo rule, come from the app's report steps (NameStep and reportSightingFlow in the app
 // repo, read 24 December 2026) and its privacy page: change them together. Never call this "anonymous": the app still
-// knows who sent the sighting. When the iPhone app is out, reword the first paragraph.
+// knows who sent the sighting.
 const TITLE = "Report a stolen car sighting, name hidden"
 const DESCRIPTION = "Seen a stolen car, van or motorbike in the UK? If it's listed on TrackItDown, you can send the owner a sighting and hide your name from them."
 
@@ -26,7 +26,7 @@ export default function ReportASightingPage() {
             <h1>Report a stolen car sighting and hide your name</h1>
             <p>
               If the vehicle is listed on TrackItDown, you can send its owner a sighting and hide your name. The owner sees
-              &ldquo;A spotter&rdquo; instead. TrackItDown is an Android app for the UK.
+              &ldquo;A spotter&rdquo; instead. TrackItDown is a UK app for iPhone and Android.
             </p>
             <p><strong>If a crime is happening, call 999 first.</strong> Never approach a stolen vehicle.</p>
           </div>

@@ -6,9 +6,9 @@ import { StoreButtons } from "@/components/store-buttons"
 import { share } from "@/lib/share"
 
 // Every fact comes from the home page, the FAQ, or the app's terms and privacy pages (public/app/*.html): change them
-// together. When the iPhone app is out, reword the title, the first paragraph and the last question.
-const TITLE = "Stolen car alerts on Android, UK-wide"
-const DESCRIPTION = "Get an alert on Android when a car, van or motorbike is reported stolen in the area you choose. Works across the UK, including Scotland and Northern Ireland."
+// together.
+const TITLE = "Stolen car alerts on iPhone and Android, UK-wide"
+const DESCRIPTION = "Get an alert on iPhone or Android when a car, van or motorbike is reported stolen in the area you choose. Works across the UK, including Scotland and Northern Ireland."
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -25,7 +25,7 @@ export default function StolenVehicleAlertsPage() {
           <div className="page__intro">
             <h1>Get an alert when a car is stolen near you</h1>
             <p>
-              TrackItDown is an Android app for the UK. Choose an area, and you get an alert when someone reports a vehicle
+              TrackItDown is a UK app for iPhone and Android. Choose an area, and you get an alert when someone reports a vehicle
               stolen there. It covers cars, vans and motorbikes.
             </p>
           </div>
@@ -35,7 +35,7 @@ export default function StolenVehicleAlertsPage() {
           <h2>How do I get alerts?</h2>
           <div className="page__body">
             <ol>
-              <li>Get TrackItDown from Google Play.</li>
+              <li>Get TrackItDown from the App Store or Google Play.</li>
               <li>Create an account. You need to be 18 or over and live in the UK.</li>
               <li>Choose your alert area.</li>
               <li>Allow notifications on your phone.</li>
@@ -106,7 +106,7 @@ export default function StolenVehicleAlertsPage() {
         <section className="page__row">
           <h2>Can I get it on iPhone?</h2>
           <div className="page__body">
-            <p>Not yet. It&rsquo;s coming to iPhone, but we don&rsquo;t have a date yet.</p>
+            <p>Yes. TrackItDown is on the App Store for iPhone, and on Google Play for Android.</p>
             <p>
               <SafetyLine />
             </p>

@@ -1,6 +1,7 @@
 import { test, expect } from "@playwright/test"
 
 const PLAY = /^https:\/\/play\.google\.com\/store\/apps\/details\?id=com\.olliet97\.trackitdown/
+const APPLE = "https://apps.apple.com/gb/app/trackitdown/id6837738609"
 const IPHONE = "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 Mobile/15E148"
 const ANDROID = "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 Chrome/131.0 Mobile Safari/537.36"
 
@@ -10,35 +11,30 @@ test("an Android phone goes from /download straight to Google Play", async ({ re
   expect(res.headers().location).toMatch(PLAY)
 })
 
-test("a computer gets a QR code and the Google Play badge", async ({ page }) => {
+test("an iPhone goes from /download straight to the App Store", async ({ request }) => {
+  const res = await request.get("/download", { headers: { "user-agent": IPHONE }, maxRedirects: 0 })
+  expect(res.status()).toBe(307)
+  expect(res.headers().location).toBe(APPLE)
+})
+
+test("a computer gets a QR code and both store badges", async ({ page }) => {
   await page.goto("/download")
   await expect(page.getByRole("img", { name: /QR code/ })).toBeVisible()
   await expect(page.locator("main").getByText("trackitdown.co.uk/download")).toBeVisible()
+  await expect(page.locator("main").getByRole("link", { name: "Download on the App Store" })).toHaveAttribute("href", APPLE)
   await expect(page.locator("main").getByRole("link", { name: "Get it on Google Play" })).toHaveAttribute("href", PLAY)
 })
 
-test.describe("an iPhone", () => {
-  test.use({ userAgent: IPHONE, viewport: { width: 375, height: 812 } })
-
-  test("is told the app isn't on iPhone yet, and where to go next", async ({ page }) => {
-    await page.goto("/download")
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText("TrackItDown isn’t on iPhone yet")
-    await expect(page.locator("main").getByRole("img", { name: /QR code/ })).toBeVisible()
-    await expect(page.locator("main").getByText("Coming soon on iPhone")).toHaveCount(0) // the heading says it
-    await page.getByRole("link", { name: "Here’s what to do first" }).click()
-    await expect(page).toHaveURL("/stolen-car")
-  })
-})
-
-test("store buttons show what is live: Google Play links, iPhone is coming soon and not a link, no App Store link", async ({ page }) => {
+test("both store badges show and link on every page with store buttons, App Store first", async ({ page }) => {
   for (const path of ["/", "/stolen-car", "/prevent-car-theft", "/stolen-vehicle-alerts", "/report-a-sighting", "/check-if-a-car-is-stolen"]) {
     await page.goto(path)
-    const main = page.locator("main")
-    await expect(main.getByRole("link", { name: "Get it on Google Play" }).first()).toHaveAttribute("href", PLAY)
-    const iphone = main.locator(".stores").first().getByText("Coming soon on iPhone")
-    await expect(iphone).toBeVisible()
-    await expect(main.getByRole("link", { name: /iPhone/ })).toHaveCount(0)
-    await expect(page.locator('a[href*="apps.apple.com"]')).toHaveCount(0)
+    const badges = page.locator("main .stores").first().getByRole("link")
+    await expect(badges).toHaveCount(2)
+    await expect(badges.nth(0)).toHaveAccessibleName("Download on the App Store")
+    await expect(badges.nth(0)).toHaveAttribute("href", APPLE)
+    await expect(badges.nth(1)).toHaveAccessibleName("Get it on Google Play")
+    await expect(badges.nth(1)).toHaveAttribute("href", PLAY)
+    await expect(page.getByText(/coming soon|coming to iPhone/i)).toHaveCount(0)
   }
 })
 

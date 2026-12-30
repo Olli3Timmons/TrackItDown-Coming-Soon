@@ -112,7 +112,7 @@ export default function CheckIfACarIsStolenPage() {
           <h2>Can I search a number plate on TrackItDown?</h2>
           <div className="page__body">
             <p>
-              Yes, in our Android app. Type the whole number plate into the search box. The app looks across the UK for vehicles
+              Yes, in our app. Type the whole number plate into the search box. The app looks across the UK for vehicles
               that people have listed on TrackItDown. You don&rsquo;t need an account.
             </p>
             <p>
