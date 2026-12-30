@@ -22,7 +22,7 @@ Last compiled: 16 December 2026, from an interview with Oliver. Updated 22 Decem
 The one action:
 
 - "Get the app". Android has been live on Google Play since 21 December 2026.
-- iPhone is still to come, with no date. A plain "Coming soon on iPhone" button sits beside Google's badge and isn't a link. (23 December 2026)
+- The iPhone app has been on the App Store since 30 December 2026. Apple's official badge comes before Google's, as Apple's rules ask. (30 December 2026)
 
 Other things visitors can do: read the advice pages, contact me through the form on `/support`, and read About, Privacy and Terms.
 
@@ -161,7 +161,7 @@ Without JavaScript:
 
 Known exceptions:
 
-- `/download` sends Android phones straight to Google Play, so test it as an iPhone or a computer.
+- `/download` sends iPhones to the App Store and Android phones to Google Play, so test the page itself on a computer.
 - Locally, the Vercel analytics script returns 404 and logs a console error.
 
 Run Lighthouse on affected pages when layout, images, fonts or scripts change.
@@ -179,7 +179,6 @@ Run Lighthouse on affected pages when layout, images, fonts or scripts change.
 
 - Any police partnership, endorsement or "working with the police".
 - Anything that looks official: police imagery, livery, badges or blue-and-yellow patterns.
-- A launch date for iPhone.
 - That the app or a listing is free.
 - Statistics, user numbers or recovery rates.
 - Testimonials, reviews or press logos. None exist.
@@ -198,14 +197,15 @@ Run Lighthouse on affected pages when layout, images, fonts or scripts change.
 Also:
 
 - No visible email address. Contact is through `/support` only. The generated app legal pages in `public/app/` show a `@trackitdown.co.uk` address. That is an existing exception: don't copy it anywhere else.
-- Google's official badge is in use, unaltered. No Apple badge until the iPhone app is listed. (21 December 2026)
+- Apple's and Google's official badges are in use, unaltered. (30 December 2026)
+- Still never: "free", pricing, download numbers or ratings we can't evidence.
 
 ### Allowed claims
 
 - Report a stolen car, van or bike in under a minute (timed).
 - People nearby get an alert and send sightings, which appear on a map the owner can share with the police.
 - Anonymous reporting is optional, not the default.
-- UK-wide, including Scotland and Northern Ireland. On Android now, coming to iPhone.
+- UK-wide, including Scotland and Northern Ireland. On iPhone and Android.
 - Owners and spotters can message and block each other. People choose an alert area.
 - Others see only a rough last-seen location unless it was a street or car park.
 
@@ -410,7 +410,7 @@ Values: reuse, don't invent.
 Pages:
 
 - `/`: advert for the app. `app/page.tsx`
-- `/download`: Android phones go to Google Play, iPhones are told it's still to come, computers get a QR code. `app/download/page.tsx`
+- `/download`: iPhones go to the App Store, Android phones go to Google Play, computers get a QR code. `app/download/page.tsx`
 - `/stolen-car`: what to do if your car is stolen. `app/stolen-car/page.tsx`
 - `/prevent-car-theft`: how to stop your car being stolen. `app/prevent-car-theft/page.tsx`
 - `/about`: why TrackItDown started. `app/about/page.tsx`
@@ -466,7 +466,7 @@ Things the app and app stores depend on:
 - `public/.well-known/` (`apple-app-site-association`, `assetlinks.json`) and their headers.
 - `public/app/*.html`: generated from the app repo with `npm run legal:export`, run there. Change them there.
 - The `/app/privacy`, `/app/terms` and `/app/safety` addresses and their rewrites in `next.config.mjs`.
-- `STORE_URLS` in `lib/store.ts`: Google Play is set. Adding the App Store link is the iPhone launch switch.
+- `STORE_URLS` in `lib/store.ts`: both store links are set.
 
 Words that are mine or legal:
 
@@ -581,26 +581,10 @@ Accounts:
 - Supabase and Stripe belong to the app. Don't use them for website work.
 - Gmail, Calendar and TikTok are not part of this project.
 
-## 14. iPhone launch checklist
-
-- [ ] The App Store listing is public and its link opens.
-- [ ] Add its URL to `STORE_URLS` in `lib/store.ts`.
-- [ ] `components/faq-section.tsx`: rewrite "It's coming to iPhone, but we don't have a date yet." (also shown on `/support` and in search data).
-- [ ] `components/store-buttons.tsx`: use Apple's official badge, downloaded from Apple and left unaltered.
-- [ ] `scripts/check-must-survive.mjs` and `tests/journeys.spec.ts`: both expect no App Store link. Update them.
-- [ ] Search the site for "iPhone", "coming", "soon" and "yet" to catch anything left.
-- [ ] Check that headlines name both platforms, and that `/download` sends an iPhone to the App Store.
-- [ ] Run the usual checks and screenshots, then ask me before opening a pull request. Merge when I say.
-- [ ] On the live site, test on a real iPhone and Android phone.
-- [ ] Propose the edit to this file that removes the "coming to iPhone" rules.
-
-Still never: "free", pricing, download numbers or ratings we can't evidence.
-
-## 15. Open questions for Oliver
+## 14. Open questions for Oliver
 
 Not yet decided. Ask before any task that depends on one.
 
-- Which version of Apple's badge is used when the iPhone app launches?
 - How long are support messages kept? The Privacy page should say.
 - Do the advice-page sources cover Scotland and Northern Ireland on every point? Not yet checked.
 - The word list in section 6 and the priority order in section 4 are drafts awaiting sign-off.
